@@ -2,39 +2,33 @@
 _Last synced: 2026-12-26 @ 50616dc · built from: my requests (chat) + GitHub issues (none exist yet)_
 
 ## 🎯 Final Goal
-An "intelligence button for health professionals" on the Ministry of Health's HR site: a guide buddy that knows the current open contests for my profession, gives quick access to the relevant websites, and shows statistics like a statistics professor would, but easy to read. It covers contests, exams, mutations, promotions and management posts, for the central administration and the 12 regions. Beside it, an archive keeps what the site published, documents included, and later turns them into a database.
+An "intelligence button for health professionals" on the Ministry of Health's HR site: a guide buddy that knows the current open contests for my profession, gives quick access to the relevant websites, and shows statistics like a statistics professor would, but easy to read. It covers contests, exams, mutations, promotions and management posts, for the central administration and the 12 regions. It shows current and past years, fed by a snapshot without names that comes from the private archive (`drh-sante-docs`).
 
 **Done when:**
 - [ ] The button works on the live site, on the pages of all 5 sections.
 - [ ] Every section is read exactly, checked against its real pages.
 - [ ] A doctor, pharmacist, nurse or technician sees only what concerns them, and what is still open comes first.
 - [ ] Anyone can install it from GitHub in one click and receive updates.
-- [ ] Every notice still online is copied, and anyone can search the archive.
-- [ ] The documents, in Arabic and French, are readable as data, for current and past years.
+- [ ] Past years removed from the site are still in the statistics, thanks to the snapshot.
 
 ## ✅ To Do
 
 ### Now
 - [ ] **T001** — Try the script on the live site — so far it has only run on saved pages; the Guide tab has a diagnostic to copy · `(CONTEXT §7)`
-- [ ] **T018** — Copy the 512 documents without names into `docs/` from a computer in Morocco — links are already breaking, so this cannot wait · `(chat)`
-- [ ] **T019** — Save the missing pages: the end of 9 cut lists and the 11 region pages — old years are the first to disappear · `(chat, docs/snapshots/2026-12-26/STATS.md)`
 
 ### Next
-- [ ] **T020** — Turn on GitHub Pages for the search page — the archive is only useful if people can open it · `(chat)`
-- [ ] **T021** — Choose a private place for the 1,870 candidate lists and results — they hold names, so they stay out of this public repo · `(chat)`
-- [ ] **T006** — Check the 11 region pages never seen — only Dakhla was compared with its source; done together with T019 · `(chat, CONTEXT §6)`
+- [ ] **T006** — Check the 11 region pages never seen — only Dakhla was compared with its source; the pages come from the private archive · `(chat, CONTEXT §6)`
 - [ ] **T002** — Tag the versions — `main` has the script, but there is no tag to go back to · `(chat)`
 
 ### Later
-- [ ] **T022** — OCR the documents, mainly Arabic and French, into a database: conditions, closing dates, posts per hospital, for current and past years · start when: T018 is done · `(chat)`
-- [ ] **T023** — Statistics per year from that database, current and old — the site alone only shows the last rows · start when: T022 has read one full section · `(chat)`
-- [ ] **T024** — Let the script open the archived copy when an official link is broken, and add the years the site no longer shows — idea taken from the author's thesis script · start when: T018 is done · `(chat)`
-- [ ] **T025** — Read `Concours_Ex_D` instead of 13 pages for the current contests — fewer requests on a fragile server · start when: T001 shows it lists the same contests · `(docs/snapshots/2026-12-26)`
+- [ ] **T028** — Let the script use `snapshot/` for the years the site no longer shows — old rows disappear from the site · start when: T001 is done · `(chat)`
+- [ ] **T029** — Show real closing dates and posts per place, read by OCR in the private archive — the site never shows them · start when: the archive has checked facts for one full section · `(chat)`
+- [ ] **T025** — Read `Concours_Ex_D` instead of 13 pages for the current contests — fewer requests on a fragile server · start when: T001 shows it lists the same contests · `(chat)`
 - [ ] **T007** — Add the medical council (`cnom.ma`) to the useful websites — its hosting was suspended on 2026-12-26 · start when: the site works again · `(chat, 4f3ad05)`
 
 ## ✔️ Done (latest 10)
 - [x] **T026** — Choose specific regions and see only their data · `(50616dc)`
-- [x] **T027** — Keep a dated backup of the site's data in the repo, organised by family · `(07ce068)`
+- [x] **T027** — Keep a dated backup of the site's data; moved to the private repo, with a snapshot without names here · `(07ce068)`
 - [x] **T005** — Mutation history: `MA_D_Medical`, `MA_D_Paramedical`, `MA_D_Admin` and `MA_Details` read correctly from real copies · `(07ce068)`
 - [x] **T004** — Exam history: `EAP_D_Paramedical` and `EAP_D_D` read correctly from real copies · `(07ce068)`
 - [x] **T003** — "Avancement au choix" (`AAC_D`) read correctly from its real copy · `(07ce068)`
@@ -45,10 +39,12 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 - [x] **T013** — Examens d'aptitude professionnelle (`EAP_D`, medical history) · `(4f3ad05)`
 
 ## ❌ Won't Do
-_Nothing rejected so far._
+- **T018, T019, T022, T023** — Copying documents, saving missing pages, OCR and its database: moved to the private repo `drh-sante-docs`, as D001 to D008.
+- **T020** — Public search page: the archive is private because it holds lists of people.
+- **T021** — Private place for the lists: settled, it is `drh-sante-docs`.
+- **T024** — Opening the archived copy from the script: visitors can't read a private repo. T028 covers the figures.
 
 ## ❓ Questions for me
-- Which broken link did you mean? Your message ended at "like this one :". It would show how links break.
 - Contests count by exam date, exams by publication date. Should contests also use the publication date? It would move all the January 2027 contests into 2026.
 - Should the button also appear on other websites? It would need an extra permission in the browser.
 - After you asked how to improve the script, three ideas were offered and never answered: exact closing dates from emploi-public.ma, a deadline calendar, news from the home page. Keep any?

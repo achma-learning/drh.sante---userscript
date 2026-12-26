@@ -14,7 +14,7 @@ The official site announces contests, promotion exams, transfers and management 
 
 It runs in your browser, on that site only. It has no account, no server and no dependency, and it sends nothing anywhere. Your profession and regions stay in your browser.
 
-This repository also keeps an [archive](./docs/README.md) of what the site published, because old pages disappear and links break. `index.html` is a page to search it.
+[`snapshot/`](./snapshot/STATS.md) keeps the figures the site showed on 26 December 2026: 583 announcements and the posts per year, without any name. Old pages disappear, so this is the memory.
 
 It is an independent project, not an official ministry tool. **Only the official notice is authoritative.**
 
@@ -83,7 +83,6 @@ _No license chosen yet._
 
 ## See also
 
-- [`docs/README.md`](./docs/README.md) — what the archive holds and how to add a day
 - [`CONTEXT.md`](./CONTEXT.md) — for AI assistants joining the project
 - [`CHANGELOG.md`](./CHANGELOG.md) — what shipped when
 - [`TRAJECTORY.md`](./TRAJECTORY.md) — the final goal and the to-do list
