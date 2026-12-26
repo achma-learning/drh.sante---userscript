@@ -20,9 +20,14 @@ _Changes since the last version._
 ## 2026-12-26 — tests, demo and project docs
 
 ### Added
+- `README.md`: what the script does, how to install it, and a real screenshot. It only held the repository's name. `(34fa186)`
+- `TRAJECTORY.md`: the final goal and the to-do list, built from the requests made so far. `(c98f29d)`
 - `CONTEXT.md`: what the project is, how to run it, and what not to break, for the next AI assistant. `(2683e61)`
 - Offline demo (`demo/`): the unmodified script runs on rows taken from the saved real pages by `demo/extract.js`. The site cannot be reached from the development machine. `(ded5e6a)`
 - 68 tests in 6 files. `real` and `assistant` run on real pages saved on 2026-12-26 (`test/fixtures/`), against totals counted by hand. ✅ verified (c734f9f): `node --test test/*.test.js`, 68 of 68 pass. `(c734f9f)`
+
+### Fixed
+- The demo showed 73 240 exam posts for doctors in 2025 — caused by a dropped line break that glued `720` and `30 TTA`. The script itself was right. ✅ verified (e1610ff): 69 of 69 tests pass. `(e1610ff, ded5e6a)`
 
 ---
 

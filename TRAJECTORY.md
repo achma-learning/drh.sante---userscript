@@ -1,5 +1,5 @@
 # TRAJECTORY
-_Last synced: 2026-12-26 @ 5ced5ae · built from: my requests (chat) + GitHub issues (none exist yet)_
+_Last synced: 2026-12-26 @ 34fa186 · built from: my requests (chat) + GitHub issues (none exist yet)_
 
 ## 🎯 Final Goal
 An "intelligence button for health professionals" on the Ministry of Health's HR site: a guide buddy that knows the current open contests for my profession, gives quick access to the relevant websites, and shows statistics like a statistics professor would, but easy to read. It covers contests, exams, mutations, promotions and management posts, for the central administration and the 12 regions.

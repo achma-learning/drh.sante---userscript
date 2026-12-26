@@ -1,5 +1,5 @@
 # DRH Santé Assistant — AI Context File
-_Last synced: 2026-12-26 @ ded5e6a_
+_Last synced: 2026-12-26 @ 34fa186_
 
 ## 1. What This Is (Plain English)
 - **In one sentence:** a button added to the HR website of Morocco's Ministry of Health that tells a doctor, pharmacist, nurse or technician which contests and exams are still open for them, and how many posts usually come up each year.
@@ -15,7 +15,7 @@ _Last synced: 2026-12-26 @ ded5e6a_
   sh demo/build.sh && python3 -m http.server -d demo/dist 8765
   ```
   Then open http://127.0.0.1:8765.
-- **Run the tests:** `node --test test/*.test.js` (68 tests, about 10 seconds).
+- **Run the tests:** `node --test test/*.test.js` (69 tests, about 10 seconds).
 - **Build / deploy:** none. The `.user.js` file is the product. Userscript managers update from the raw file on `main` (`@updateURL`), and only when `@version` goes up.
 - **Required env vars:** none. No keys, no accounts.
 
