@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DRH Santé – Assistant et statistiques
 // @namespace    drh-concours-stats
-// @version      3.3.1
+// @version      3.4.0
 // @description  Assistant pour les professionnels de santé sur le site de la DRH : ce qui est ouvert en ce moment pour votre métier, statistiques par rubrique, accès rapides et guide.
 // @homepageURL  https://github.com/achma-learning/drh.sante---userscript
 // @updateURL    https://raw.githubusercontent.com/achma-learning/drh.sante---userscript/main/drh-concours-stats.user.js
@@ -63,11 +63,107 @@ const Core = (() => {
   const noticeOf = (r) => (r.kind === 'eap' && EAP_NOTICES.find((x) => x[0] === r.session && x[1] === r.gradeKey && x[2] === r.posts)) || null;
   /** « ministère 350, GST Rabat 70… » : chacun concourt pour les postes de son employeur. '' si inconnu. */
   const sharesOf = (r) => (noticeOf(r)?.[4] || []).map((n, i) => `${EAP_SHARES[i]} ${n}`).join(', ');
+  /**
+   * Faits médicaux relus dans les avis et résultats scannés, recopiés de snapshot/faits-medicaux.csv (un test compare les deux).
+   * Examens : épreuve, date limite, puis par grade [postes de l'avis, admis, convoqués]. Les convoqués sont un compte automatique : toujours « environ ».
+   * Concours : épreuve, date limite, région, grades.
+   */
+  const EXAM_FACTS = [
+    ['2020-12-27', '2020-12-23', { 'medecin-principal': [540, 482], 'medecin-exceptionnel': [1200, 976], 'medecin-hors': [380, 312], 'pharmacien-principal': [17, 13], 'pharmacien-exceptionnel': [49, 40], 'pharmacien-hors': [13, 8], 'dentiste-principal': [38, 33], 'dentiste-exceptionnel': [53, 47], 'dentiste-hors': [23, 19] }],
+    ['2021-12-26', '2021-12-20', { 'medecin-principal': [425, 362, 371], 'medecin-exceptionnel': [120, 26, 30], 'medecin-hors': [410, 320, 321], 'pharmacien-principal': [12, 7, 7], 'pharmacien-exceptionnel': [7, 1, 1], 'pharmacien-hors': [24, 16, 16], 'dentiste-principal': [15, 9, 9], 'dentiste-exceptionnel': [6, 2, 2], 'dentiste-hors': [35, 22, 22] }],
+    ['2022-12-04', '2022-11-29', { 'medecin-principal': [341, 309, 321], 'medecin-exceptionnel': [642, 498, 492], 'pharmacien-principal': [18, 14, 14], 'pharmacien-exceptionnel': [27, 19, 19], 'dentiste-principal': [31, 26, 26], 'dentiste-exceptionnel': [44, 31, 31] }],
+    ['2023-01-22', '2023-01-17', { 'medecin-hors': [816, 673, 679], 'pharmacien-hors': [153, 135, 134], 'dentiste-hors': [97, 81, 82] }],
+    ['2023-10-22', '2023-10-13', { 'medecin-principal': [642, 551, 544], 'medecin-exceptionnel': [220, 191, 192], 'pharmacien-principal': [26, 16, 17], 'pharmacien-exceptionnel': [20, 14, 14], 'dentiste-principal': [22, 18, 19], 'dentiste-exceptionnel': [25, 17, 17] }],
+    ['2024-10-27', '2024-10-18', { 'medecin-exceptionnel': [261, 180, 190], 'medecin-hors': [30, 15, 18], 'pharmacien-exceptionnel': [11, 5, 5], 'pharmacien-hors': [26, 3, 7], 'dentiste-exceptionnel': [17, 9, 9], 'dentiste-hors': [11, 3, 5] }],
+    ['2024-12-29', '2024-12-23', { 'medecin-principal': [600, 402, 505], 'pharmacien-principal': [16, 9, 9], 'dentiste-principal': [20, 11, 12] }],
+    ['2025-10-12', '2025-10-06', { 'medecin-exceptionnel': [462, 352, 367], 'medecin-hors': [748, 631, 642], 'pharmacien-exceptionnel': [17, 10, 10], 'pharmacien-hors': [42, 35, 37], 'dentiste-exceptionnel': [40, 19, 19], 'dentiste-hors': [55, 42, 42] }],
+    ['2025-12-21', '2025-12-16', { 'medecin-principal': [750, 594, 610], 'pharmacien-principal': [45, 26, 25], 'dentiste-principal': [60, 44, 45] }],
+    ['2026-12-20', '2026-12-15', { 'medecin-principal': [660, null, 465], 'pharmacien-principal': [55, null, 35], 'dentiste-principal': [51, null, 24] }],
+    ['2027-01-10', '2027-01-05', { 'medecin-exceptionnel': [645], 'medecin-hors': [580], 'pharmacien-exceptionnel': [40], 'pharmacien-hors': [55], 'dentiste-exceptionnel': [60], 'dentiste-hors': [80] }],
+  ];
+  const CONTEST_FACTS = [
+    ['2023-05-07', '2023-04-28', 'Administration centrale', 'pharmacien1'],
+    ['2024-04-21', '2024-04-15', 'Dakhla-Oued Ed-Dahab', 'medecin1'],
+    ['2024-10-20', '2024-10-11', 'Dakhla-Oued Ed-Dahab', 'dentiste1 medecin1 pharmacien1'],
+    ['2024-11-03', '2024-11-01', 'Fès-Meknès', 'dentiste1'],
+    ['2024-11-24', '2024-11-15', 'Tanger-Tétouan-Al Hoceïma', 'pharmacien1'],
+    ['2025-01-05', '2024-12-30', 'Souss-Massa', 'medecin1'],
+    ['2025-02-02', '2025-01-21', "L'Oriental", 'dentiste1'],
+    ['2025-02-02', '2025-01-24', 'Drâa-Tafilalet', 'medecin1'],
+    ['2025-02-09', '2025-01-31', 'Laâyoune-Sakia El Hamra', 'medecin1'],
+    ['2025-02-16', '2025-02-07', 'Casablanca-Settat', 'medecin1'],
+    ['2025-02-16', '2025-02-12', 'Dakhla-Oued Ed-Dahab', 'medecin1 pharmacien1'],
+    ['2025-02-23', '2025-02-20', 'Marrakech-Safi', 'medecin1'],
+    ['2025-04-13', '2025-03-28', 'Guelmim-Oued Noun', 'medecin1'],
+    ['2025-04-13', '2025-04-11', 'Marrakech-Safi', 'medecin1'],
+    ['2025-04-13', '2025-04-07', 'Souss-Massa', 'medecin1'],
+    ['2025-04-13', '2025-04-04', 'Tanger-Tétouan-Al Hoceïma', 'medecin1'],
+    ['2025-04-20', '2025-04-14', 'Dakhla-Oued Ed-Dahab', 'dentiste1 medecin1 pharmacien1'],
+    ['2025-04-20', '2025-04-16', 'Fès-Meknès', 'medecin1'],
+    ['2025-05-11', '2025-05-05', 'Drâa-Tafilalet', 'medecin1'],
+    ['2025-05-11', '2025-05-06', "L'Oriental", 'medecin1'],
+    ['2025-06-15', '2025-06-10', 'Béni Mellal-Khénifra', 'medecin1'],
+    ['2025-06-15', '2025-06-10', 'Drâa-Tafilalet', 'medecin1'],
+    ['2025-07-27', '2025-07-22', 'Drâa-Tafilalet', 'medecin1'],
+    ['2025-10-05', '2025-10-03', 'Béni Mellal-Khénifra', 'medecin1'],
+    ['2025-10-05', '2025-09-16', 'Laâyoune-Sakia El Hamra', 'pharmacien1'],
+    ['2025-10-12', '2025-10-09', 'Fès-Meknès', 'dentiste1'],
+    ['2025-10-12', '2025-10-06', 'Drâa-Tafilalet', 'medecin1'],
+    ['2025-10-12', '2025-10-08', 'Marrakech-Safi', 'medecin1'],
+    ['2025-10-12', '2025-09-29', 'Souss-Massa', 'medecin1'],
+    ['2025-10-19', '2025-10-06', 'Administration centrale', 'dentiste1'],
+    ['2025-10-19', '2025-09-30', "L'Oriental", 'dentiste1'],
+    ['2025-10-26', '2025-10-17', 'Rabat-Salé-Kénitra', 'medecin1'],
+    ['2025-11-16', '2025-11-05', 'Béni Mellal-Khénifra', 'medecin1'],
+    ['2025-11-16', '2025-11-10', 'Casablanca-Settat', 'medecin1'],
+    ['2025-12-14', '2025-12-05', 'Guelmim-Oued Noun', 'medecin1'],
+    ['2026-01-18', '2026-01-07', 'Drâa-Tafilalet', 'medecin1'],
+    ['2026-01-18', '2026-01-16', 'Fès-Meknès', 'medecin1'],
+    ['2026-01-18', '2026-01-09', "L'Oriental", 'medecin1'],
+    ['2026-02-22', '2026-02-16', 'Rabat-Salé-Kénitra', 'medecin1'],
+    ['2026-03-01', '2026-02-23', 'Drâa-Tafilalet', 'medecin1'],
+    ['2026-03-08', '2026-03-05', 'Dakhla-Oued Ed-Dahab', 'medecin1'],
+    ['2026-03-15', '2026-03-09', "L'Oriental", 'medecin1'],
+    ['2026-04-05', '2026-03-17', 'Laâyoune-Sakia El Hamra', 'medecin1'],
+    ['2026-04-12', '2026-04-10', 'Marrakech-Safi', 'medecin1'],
+    ['2026-05-24', '2026-05-21', "L'Oriental", 'medecin1'],
+    ['2026-06-21', '2026-06-19', 'Béni Mellal-Khénifra', 'medecin1'],
+    ['2026-06-21', '2026-06-17', 'Marrakech-Safi', 'medecin1'],
+    ['2026-07-12', '2026-07-08', 'Fès-Meknès', 'medecin1'],
+    ['2026-07-19', '2026-07-15', 'Souss-Massa', 'dentiste1'],
+    ['2026-07-26', '2026-07-21', 'Drâa-Tafilalet', 'medecin1'],
+    ['2026-07-26', '2026-07-23', 'Marrakech-Safi', 'medecin1'],
+    ['2026-12-13', '2026-12-10', 'Drâa-Tafilalet', 'medecin1'],
+    ['2026-12-20', '2026-12-16', 'Dakhla-Oued Ed-Dahab', 'medecin1 pharmacien1'],
+    ['2026-12-27', '2026-12-24', 'Béni Mellal-Khénifra', 'medecin1'],
+    ['2027-01-03', '2026-12-30', 'Drâa-Tafilalet', 'dentiste1 pharmacien1'],
+    ['2027-01-03', '2026-12-18', 'Administration centrale', 'medecin1 pharmacien1'],
+    ['2027-01-10', '2027-01-04', 'Guelmim-Oued Noun', 'dentiste1 medecin1 pharmacien1'],
+  ];
+  /** Dernier examen du même grade dont le résultat est connu, avant l'épreuve de `r`. */
+  const lastResult = (r) => (r.kind === 'eap' && EXAMS.find((x) => x.gradeKey === r.gradeKey && x.session < r.session && x.admitted !== null)) || null;
+  /** Admis et postes additionnés, seulement sur les examens dont le résultat est connu. */
+  function admission(list) {
+    const done = list.filter((x) => x.admitted !== null);
+    const sum = (k) => done.reduce((n, x) => n + x[k], 0);
+    return done.length ? { exams: done.length, admitted: sum('admitted'), posts: sum('posts'), share: Math.round((100 * sum('admitted')) / sum('posts')) } : null;
+  }
+  /**
+   * Date limite lue dans l'avis d'une épreuve passée. Pas pour une épreuve à venir : elle peut être reportée ou changer de postes,
+   * et `noticeOf` et CLOSING exigent alors que les postes correspondent.
+   */
+  function pastClosing(r) {
+    if (!r.session || r.session > CLOSING_READ) return null;
+    if (r.kind === 'eap') return EXAMS.find((x) => x.session === r.session && x.gradeKey === r.gradeKey)?.closing || null;
+    return (r.kind === 'concours' && CONTEST_FACTS.find((x) => x[0] === r.session && x[2] === r.region && x[3].split(' ').includes(r.gradeKey))?.[1]) || null;
+  }
   /** Date limite d'une annonce : celle du site s'il en donne une, sinon celle de l'avis ou d'emploi-public.ma. null si inconnue. */
   function closingOf(r) {
     if (r.deadline) return { date: r.deadline, href: null };
     const own = noticeOf(r);
     if (own) return { date: own[3], href: null };
+    const past = pastClosing(r);
+    if (past) return { date: past, href: null };
     const c = r.kind === 'concours' && CLOSING.find((x) => x[0] === r.session && x[1] === r.gradeKey && x[2] === r.posts);
     return c ? { date: c[3], href: c[4] ? `https://www.emploi-public.ma/fr/concours/details/${c[4]}` : null, read: CLOSING_READ } : null;
   }
@@ -173,6 +269,11 @@ const Core = (() => {
     ['-hors', 'hors grade', /\bhors.grade\b/],
     ['-principal', 'grade principal', /\bprincipal/],
   ];
+  /** Une ligne par examen et par grade, la plus récente d'abord. Inconnu = null, jamais 0. */
+  const EXAMS = EXAM_FACTS.flatMap(([session, closing, grades]) => Object.entries(grades).map(([gradeKey, [posts, admitted = null, invited = null]]) => {
+    const [job, level] = [PROFS, LEVELS].map((list) => list.find((x) => (list === PROFS ? gradeKey.startsWith(x[0]) : gradeKey.endsWith(x[0])))[1]);
+    return { kind: 'eap', corps: 'Médical', title: '', session, closing, gradeKey, gradeLabel: `${job} ${level}`, posts, admitted, invited };
+  })).reverse();
   /** Regroupe les variantes d'écriture d'un même grade. */
   function classify(rawGrade, rawSpec) {
     // « (N.S) » distingue deux écritures du même grade : on l'ignore. Les libellés tout en capitales sont adoucis.
@@ -873,7 +974,7 @@ const Core = (() => {
     return '\ufeff' + [head, ...body].map((l) => l.map(esc).join(';')).join('\r\n');
   }
 
-  return { GAP_MAX, CLOSING, CLOSING_READ, closingOf, EAP_NOTICES, sharesOf, RECENT, PROFILES, NO_CORPS, CENTRAL, LINKS, REGION_NAMES: REGIONS.map((x) => x[0]), ROLE_CORPS, nextScreen, related, fullPage, historyCorps, shortTables, fullYears, yearIsClosed, detailOf, hubLinks, originOf, pageKey, fileName, setOrigins, forRole, LADDERS, ladderOf, stepOf, forGrade, inRegions, trend, yearStats, reliability, profileOf, corpsOf, decode, STATUS, NO_REGION, MONTHS, clean, norm, textOf, parseDate, parsePosts,
+  return { GAP_MAX, CLOSING, CLOSING_READ, closingOf, EAP_NOTICES, sharesOf, EXAM_FACTS, CONTEST_FACTS, EXAMS, lastResult, admission, RECENT, PROFILES, NO_CORPS, CENTRAL, LINKS, REGION_NAMES: REGIONS.map((x) => x[0]), ROLE_CORPS, nextScreen, related, fullPage, historyCorps, shortTables, fullYears, yearIsClosed, detailOf, hubLinks, originOf, pageKey, fileName, setOrigins, forRole, LADDERS, ladderOf, stepOf, forGrade, inRegions, trend, yearStats, reliability, profileOf, corpsOf, decode, STATUS, NO_REGION, MONTHS, clean, norm, textOf, parseDate, parsePosts,
     findRegion, pageRegion, classify, parseDoc, isPaged, dedupe, statusOf, daysBetween, todayMorocco,
     yearOf, report, toCsv, safeUrl };
 })();
@@ -1031,7 +1132,7 @@ function startApp() {
   if (document.getElementById('drh-stats-host') || !document.body || document.contentType !== 'text/html') return;
 
   const HERE = location.href.split(/[?#]/)[0];
-  const VERSION = '3.3.1';
+  const VERSION = '3.4.0';
   const P = Core.profileOf(HERE); // null hors des rubriques : l'assistant fonctionne quand même, sans rapport
   const T = P && TEXTS[P.id];
   const CACHE = `drh-concours-stats:v3:${P?.id}`;
@@ -1577,7 +1678,10 @@ function startApp() {
   }
 
   /** Une annonce, avec de quoi décider : où, combien de postes, dans combien de temps, quel lien. */
+  /** « 352 admis pour 462 postes » */
+  const admitted = (x) => `${plural(x.admitted, 'admis', 'admis')} pour ${plural(x.posts, 'poste')}`;
   function item(r, mixed = false) {
+    const last = Core.lastResult(r);
     const X = TEXTS[r.kind];
     const listed = Core.statusOf(r, today) === 'listed';
     const end = Core.closingOf(r);
@@ -1587,6 +1691,7 @@ function startApp() {
       h('div', null, h('strong', null, r.gradeLabel), Core.stepOf(r) && h('span', { class: 'hint' }, ` ${stepText(Core.stepOf(r))}`), r.region !== Core.NO_REGION && !/^(eap|avancement)$/.test(r.kind) && ` · ${r.region}`, mixed && isNew(r) && h('span', { class: 'new' }, 'Nouveau')),
       (mixed || r.title) && h('div', { class: 'hint' }, [mixed && X.short, r.title].filter(Boolean).join(' · ')),
       Core.sharesOf(r) && h('div', { class: 'hint' }, `Postes par employeur : ${Core.sharesOf(r)}.`),
+      last && h('div', { class: 'hint' }, `Dernier résultat connu (${frDate(last.session)}) : ${admitted(last)}.`),
       h('div', { class: 'meta' }, !listed && chip(r),
         posts && h('span', null, r.posts === null ? 'postes : ?' : plural(r.posts, 'poste')),
         h('span', null, end && !listed ? `dépôt jusqu'au ${frDate(end.date)}, ${X.date} ${frDate(r.session)}` : `${X.date} ${frDate(r.session)}${r.session > today ? ` (dans ${Core.daysBetween(today, r.session)} j)` : ''}`),
@@ -1595,6 +1700,26 @@ function startApp() {
         !listed && open(end?.href, 'Fiche emploi-public.ma')));
   }
   const closingNote = `Les dates limites viennent des avis et d'emploi-public.ma (relevé du ${frDate(Core.CLOSING_READ)}). Sans date affichée, le statut est une estimation. Seul l'avis fait foi.`;
+  /** Admis et postes par épreuve : le site ne donne que les postes, le reste vient des avis et des listes scannés. */
+  function examResults() {
+    if (P.id !== 'eap' || state.region) return null;
+    const g = gradePick();
+    const list = Core.EXAMS.filter((x) => Core.forRole(x, state.role) && (g === 'all' || (g === 'mine' ? Core.forGrade(x, state.mine) : x.gradeKey === g)));
+    const sum = Core.admission(list);
+    if (!sum) return null;
+    const RECENT_ROWS = 6;
+    const grid = (rows) => h('div', { class: 'scroll' }, h('table', { class: 'exams' },
+      h('thead', null, h('tr', null, ['Épreuve', 'Grade', 'Admis / postes', 'Convoqués', 'Date limite'].map((t) => h('th', { scope: 'col' }, t)))),
+      h('tbody', null, rows.map((x) => h('tr', null, h('th', { scope: 'row' }, frDate(x.session)), h('td', null, x.gradeLabel),
+        h('td', null, `${x.admitted === null ? '?' : num(x.admitted)} / ${num(x.posts)}`),
+        h('td', null, x.invited === null ? '—' : `environ ${num(x.invited)}`), h('td', null, frDate(x.closing)))))));
+    const old = list.slice(RECENT_ROWS);
+    return [h('h3', null, 'Admis et postes, examen par examen'),
+      h('p', null, `${admitted(sum)}, soit ${sum.share} %, sur ${plural(sum.exams, 'résultat connu', 'résultats connus')} depuis décembre 2020.`),
+      grid(list.slice(0, RECENT_ROWS)),
+      old.length > 0 && h('details', null, h('summary', null, `Voir ${old.length > 1 ? `les ${old.length} lignes plus anciennes` : 'la ligne plus ancienne'}`), grid(old)),
+      h('p', { class: 'hint' }, `Médecins, pharmaciens et chirurgiens-dentistes seulement. Postes, admis et dates limites relus dans les documents officiels (relevé du ${frDate(Core.CLOSING_READ)}). « ? » : résultat pas encore connu. Les convoqués sont un compte automatique, approximatif : il peut même être un peu sous le nombre d'admis. Les postes de l'avis peuvent dépasser ceux du site, qui oublie parfois ceux des GST.`)];
+  }
   /** Le site de la DRH ne montre pas ce que publient les GST : le dire là où la région choisie est concernée. */
   const out = (href, text) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
   const gstNote = () => {
@@ -1819,7 +1944,7 @@ function startApp() {
       h('h3', null, T.live),
       rep.live.length
         ? [h('ul', { class: 'live' }, rep.live.map((r) => item(r))),
-        isConcours ? h('p', { class: 'hint' }, closingNote) : rep.live.some((r) => !r.deadline) && h('p', { class: 'hint' }, T.hint)]
+        isConcours ? h('p', { class: 'hint' }, closingNote) : rep.live.some((r) => !Core.closingOf(r)) && h('p', { class: 'hint' }, T.hint)]
         : h('p', { class: 'hint' }, T.none),
       isConcours && gstNote(),
       rep.listed.length > 0 && [h('h3', null, 'Dépôt clos, épreuve à venir'),
@@ -1829,6 +1954,8 @@ function startApp() {
       h('div', { class: 'scroll' }, h('table', null,
         h('thead', null, h('tr', null, [T.group, ...cols.map((c) => c[0])].map((t) => h('th', { scope: 'col' }, t)))),
         h('tbody', null, rep.grades.map((g) => h('tr', null, h('th', { scope: 'row' }, g.label), cols.map((c) => h('td', null, c[1](g)))))))),
+
+      examResults(),
 
       h('h3', null, `${P.posts ? 'Postes' : cap(T.many)} par an`),
       h('div', { class: 'charts' }, shown.map((g) => yearChart(g, allYears, g.years || rep.years))),
@@ -1857,7 +1984,7 @@ function startApp() {
       } }, 'Exporter en CSV (Excel)'), h('span', { class: 'hint' }, plural(list.length, 'ligne'))),
       h('div', { class: 'scroll' }, h('table', { class: P.posts ? 'data' : 'data plain' },
         h('thead', null, h('tr', null, ['Session', T.group, T.facet, P.posts ? 'Postes' : null, 'Statut'].filter(Boolean).map((t) => h('th', { scope: 'col' }, t)))),
-        h('tbody', null, list.map((r) => h('tr', null, h('td', null, frDate(r.session)),
+        h('tbody', null, list.map((r) => h('tr', null, h('td', null, frDate(r.session), Core.closingOf(r) && h('div', { class: 'hint' }, `dépôt jusqu'au ${frDate(Core.closingOf(r).date)}`)),
           h('td', null, r.href ? h('a', { href: r.href, target: '_blank', rel: 'noopener' }, r.gradeLabel) : r.gradeLabel,
             r.title && h('div', { class: 'hint' }, r.title)),
           h('td', null, r.region), P.posts && h('td', null, num(r.posts)), h('td', null, chip(r))))))),
@@ -2044,8 +2171,9 @@ textarea{box-sizing:border-box;width:100%;margin-top:8px;padding:8px;border:1px 
 .lab,.note,.hint{color:var(--ink2);font-size:13px} .val{font-size:26px;font-weight:650;line-height:1.25}
 .scroll{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;vertical-align:top}
+table.exams td:nth-child(2){white-space:normal} .scroll+details{margin-top:8px} details+.hint{margin-top:8px}
 thead th{color:var(--ink2);font-weight:500;font-size:13px} tbody th{font-weight:500} table:not(.data) td{white-space:nowrap}
-th:first-child,td:first-child,.data th:not(:nth-child(4)),.data td:not(:nth-child(4)),.plain th,.plain td{text-align:left}
+th:first-child,td:first-child,.exams :is(th,td):nth-child(2),.data th:not(:nth-child(4)),.data td:not(:nth-child(4)),.plain th,.plain td{text-align:left}
 a{color:var(--act)}
 .quick+.hint{margin-top:8px} .quick{display:flex;flex-wrap:wrap;gap:8px} .btn{display:inline-flex;align-items:center;min-height:38px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none} a.btn:hover,a.card:hover{background:var(--soft)}
 .btn.on{background:var(--soft);font-weight:600} .btn.mine{border-color:var(--act)}

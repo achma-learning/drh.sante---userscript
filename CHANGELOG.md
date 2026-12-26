@@ -23,6 +23,20 @@ _Changes since the last version._
 
 ---
 
+## [v3.4.0] — 2026-12-26
+_Checked on saved pages, not yet on the live site._
+
+### Added
+- Exam report, for doctors, pharmacists and dentists: people admitted and posts for each exam since December 2020, with the closing date and the approximate number of people invited. It follows the chosen profession and grade.
+- "En ce moment": the last known result for the same grade, such as "352 admis pour 462 postes".
+- "Données" and the CSV export: real closing dates of past medical exams and contests.
+- `snapshot/faits-medicaux.csv`: these facts, without names, written by the private repo's export. A test proves the script says the same.
+
+### Fixed
+- The exam report still said that the status was an estimate when every closing date shown was known.
+
+---
+
 ## [v3.3.1] — 2026-12-26
 _✅ v3.3.0 checked on the live site: all 17 pages read, no failure. v3.3.1 itself checked on saved pages._
 

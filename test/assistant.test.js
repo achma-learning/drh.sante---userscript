@@ -173,8 +173,11 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       eq.equal(await text(p, '[data-id=mygrade]'), 'Grade : grade principal, étape 2/4');
       await long(p, 'grade-principal');
       await p.getByRole('tab', { name: 'Rapport' }).click();
-      const rows = () => p.locator('main tbody th').allTextContents();
+      const rows = () => p.locator('main table:not(.exams) tbody th').allTextContents();
       eq.deepEqual(await rows(), ['Médecin grade exceptionnel']);
+      const results = () => p.locator('.exams tbody tr').evaluateAll((l) => l.map((tr) => [...tr.cells].map((c) => c.textContent.replace(/[\u202f\u00a0]/g, ' ')).join(' | ')));
+      eq.deepEqual((await results()).slice(0, 2), ['10/01/2027 | Médecin grade exceptionnel | ? / 645 | — | 05/01/2027', '12/10/2025 | Médecin grade exceptionnel | 352 / 462 | environ 367 | 06/10/2025']);
+      eq.equal((await results()).length, 7, 'seulement le grade visé');
       const select = p.locator('select[data-id=grade]');
       eq.equal(await select.inputValue(), 'mine');
       const options = await select.locator('option').allTextContents();
@@ -329,8 +332,18 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       eq.ok(p.seen.includes('EAP_D_Medical'));
       eq.equal(await line(p, 'Médecin grade principal'), '3 848 | 7 | 0 | 549,7 | 570 | 341 – 750'.replace(/ (?=848)/, '\u202f'));
       await long(p, 'eap-medecin');
+      const main = (await p.locator('main').innerText()).replace(/[\u202f\u00a0]/g, ' ');
+      for (const s of ['Dernier résultat connu (12/10/2025) : 352 admis pour 462 postes.', '6 874 admis pour 8 587 postes, soit 80 %, sur 17 résultats connus', 'compte automatique, approximatif']) eq.ok(main.includes(s), s);
+      eq.ok(!main.includes('Le statut est estimé'), 'les deux dates limites sont connues');
+      await p.getByRole('tab', { name: 'Données' }).click();
+      eq.ok((await p.locator('.data tbody tr', { hasText: '21/12/2025' }).first().innerText()).includes("dépôt jusqu'au 16/12/2025"));
       await p.getByRole('tab', { name: 'Liens' }).click();
       eq.deepEqual(await p.locator('.quick').first().locator('.btn').allTextContents(), ['Toutes les sessions : Médical', 'Toutes les sessions : Paramédical', 'Toutes les sessions : Administratif et technique']);
+      await p.locator('button', { hasText: 'Métier : ' }).click();
+      await p.locator('.choose button', { hasText: 'Infirmier' }).click();
+      await p.locator('.choose button', { hasText: 'Pas encore recruté' }).click();
+      await p.getByRole('tab', { name: 'Rapport' }).click();
+      eq.equal(await p.locator('.exams').count(), 0, 'rien pour le paramédical : ces chiffres ne sont pas encore exportés');
       eq.deepEqual(p.errors, []);
     }),
     t.test('EAP_D_Medical_Ts : la page complète est lue à la place des écrans', async () => {
@@ -377,6 +390,7 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
         for (const tab of ['Liens', 'Guide', 'Données', 'Rapport', 'En ce moment']) {
           await p.getByRole('tab', { name: tab }).click();
           eq.ok(await fits(p), `${colorScheme} ${tab}`);
+          if (tab === 'Rapport') { await p.locator('.exams').first().scrollIntoViewIfNeeded(); await long(p, `mobile-rapport-${colorScheme}`); }
           if (tab === 'Liens') await long(p, `mobile-liens-${colorScheme}`);
         }
       }
