@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DRH Santé – Assistant et statistiques
 // @namespace    drh-concours-stats
-// @version      3.4.0
+// @version      3.5.0
 // @description  Assistant pour les professionnels de santé sur le site de la DRH : ce qui est ouvert en ce moment pour votre métier, statistiques par rubrique, accès rapides et guide.
 // @homepageURL  https://github.com/achma-learning/drh.sante---userscript
 // @updateURL    https://raw.githubusercontent.com/achma-learning/drh.sante---userscript/main/drh-concours-stats.user.js
@@ -65,13 +65,13 @@ const Core = (() => {
   const sharesOf = (r) => (noticeOf(r)?.[4] || []).map((n, i) => `${EAP_SHARES[i]} ${n}`).join(', ');
   /**
    * Faits médicaux relus dans les avis et résultats scannés, recopiés de snapshot/faits-medicaux.csv (un test compare les deux).
-   * Examens : épreuve, date limite, puis par grade [postes de l'avis, admis, convoqués]. Les convoqués sont un compte automatique : toujours « environ ».
-   * Concours : épreuve, date limite, région, grades.
+   * Épreuve, date limite, (région,) puis par grade [postes de l'avis, admis, convoqués]. Absent ou null = inconnu ; 0 = le document dit « personne ».
+   * En dernier, les grades que l'avis ouvre mais que le site n'annonce pas.
    */
   const EXAM_FACTS = [
     ['2020-12-27', '2020-12-23', { 'medecin-principal': [540, 482], 'medecin-exceptionnel': [1200, 976], 'medecin-hors': [380, 312], 'pharmacien-principal': [17, 13], 'pharmacien-exceptionnel': [49, 40], 'pharmacien-hors': [13, 8], 'dentiste-principal': [38, 33], 'dentiste-exceptionnel': [53, 47], 'dentiste-hors': [23, 19] }],
     ['2021-12-26', '2021-12-20', { 'medecin-principal': [425, 362, 371], 'medecin-exceptionnel': [120, 26, 30], 'medecin-hors': [410, 320, 321], 'pharmacien-principal': [12, 7, 7], 'pharmacien-exceptionnel': [7, 1, 1], 'pharmacien-hors': [24, 16, 16], 'dentiste-principal': [15, 9, 9], 'dentiste-exceptionnel': [6, 2, 2], 'dentiste-hors': [35, 22, 22] }],
-    ['2022-12-04', '2022-11-29', { 'medecin-principal': [341, 309, 321], 'medecin-exceptionnel': [642, 498, 492], 'pharmacien-principal': [18, 14, 14], 'pharmacien-exceptionnel': [27, 19, 19], 'dentiste-principal': [31, 26, 26], 'dentiste-exceptionnel': [44, 31, 31] }],
+    ['2022-12-04', '2022-11-29', { 'medecin-principal': [341, 309, 312], 'medecin-exceptionnel': [642, 498, 501], 'pharmacien-principal': [18, 14, 14], 'pharmacien-exceptionnel': [27, 19, 19], 'dentiste-principal': [31, 26, 26], 'dentiste-exceptionnel': [44, 31, 31] }],
     ['2023-01-22', '2023-01-17', { 'medecin-hors': [816, 673, 679], 'pharmacien-hors': [153, 135, 134], 'dentiste-hors': [97, 81, 82] }],
     ['2023-10-22', '2023-10-13', { 'medecin-principal': [642, 551, 544], 'medecin-exceptionnel': [220, 191, 192], 'pharmacien-principal': [26, 16, 17], 'pharmacien-exceptionnel': [20, 14, 14], 'dentiste-principal': [22, 18, 19], 'dentiste-exceptionnel': [25, 17, 17] }],
     ['2024-10-27', '2024-10-18', { 'medecin-exceptionnel': [261, 180, 190], 'medecin-hors': [30, 15, 18], 'pharmacien-exceptionnel': [11, 5, 5], 'pharmacien-hors': [26, 3, 7], 'dentiste-exceptionnel': [17, 9, 9], 'dentiste-hors': [11, 3, 5] }],
@@ -82,63 +82,64 @@ const Core = (() => {
     ['2027-01-10', '2027-01-05', { 'medecin-exceptionnel': [645], 'medecin-hors': [580], 'pharmacien-exceptionnel': [40], 'pharmacien-hors': [55], 'dentiste-exceptionnel': [60], 'dentiste-hors': [80] }],
   ];
   const CONTEST_FACTS = [
-    ['2023-05-07', '2023-04-28', 'Administration centrale', 'pharmacien1'],
-    ['2024-04-21', '2024-04-15', 'Dakhla-Oued Ed-Dahab', 'medecin1'],
-    ['2024-10-20', '2024-10-11', 'Dakhla-Oued Ed-Dahab', 'dentiste1 medecin1 pharmacien1'],
-    ['2024-11-03', '2024-11-01', 'Fès-Meknès', 'dentiste1'],
-    ['2024-11-24', '2024-11-15', 'Tanger-Tétouan-Al Hoceïma', 'pharmacien1'],
-    ['2025-01-05', '2024-12-30', 'Souss-Massa', 'medecin1'],
-    ['2025-02-02', '2025-01-21', "L'Oriental", 'dentiste1'],
-    ['2025-02-02', '2025-01-24', 'Drâa-Tafilalet', 'medecin1'],
-    ['2025-02-09', '2025-01-31', 'Laâyoune-Sakia El Hamra', 'medecin1'],
-    ['2025-02-16', '2025-02-07', 'Casablanca-Settat', 'medecin1'],
-    ['2025-02-16', '2025-02-12', 'Dakhla-Oued Ed-Dahab', 'medecin1 pharmacien1'],
-    ['2025-02-23', '2025-02-20', 'Marrakech-Safi', 'medecin1'],
-    ['2025-04-13', '2025-03-28', 'Guelmim-Oued Noun', 'medecin1'],
-    ['2025-04-13', '2025-04-11', 'Marrakech-Safi', 'medecin1'],
-    ['2025-04-13', '2025-04-07', 'Souss-Massa', 'medecin1'],
-    ['2025-04-13', '2025-04-04', 'Tanger-Tétouan-Al Hoceïma', 'medecin1'],
-    ['2025-04-20', '2025-04-14', 'Dakhla-Oued Ed-Dahab', 'dentiste1 medecin1 pharmacien1'],
-    ['2025-04-20', '2025-04-16', 'Fès-Meknès', 'medecin1'],
-    ['2025-05-11', '2025-05-05', 'Drâa-Tafilalet', 'medecin1'],
-    ['2025-05-11', '2025-05-06', "L'Oriental", 'medecin1'],
-    ['2025-06-15', '2025-06-10', 'Béni Mellal-Khénifra', 'medecin1'],
-    ['2025-06-15', '2025-06-10', 'Drâa-Tafilalet', 'medecin1'],
-    ['2025-07-27', '2025-07-22', 'Drâa-Tafilalet', 'medecin1'],
-    ['2025-10-05', '2025-10-03', 'Béni Mellal-Khénifra', 'medecin1'],
-    ['2025-10-05', '2025-09-16', 'Laâyoune-Sakia El Hamra', 'pharmacien1'],
-    ['2025-10-12', '2025-10-09', 'Fès-Meknès', 'dentiste1'],
-    ['2025-10-12', '2025-10-06', 'Drâa-Tafilalet', 'medecin1'],
-    ['2025-10-12', '2025-10-08', 'Marrakech-Safi', 'medecin1'],
-    ['2025-10-12', '2025-09-29', 'Souss-Massa', 'medecin1'],
-    ['2025-10-19', '2025-10-06', 'Administration centrale', 'dentiste1'],
-    ['2025-10-19', '2025-09-30', "L'Oriental", 'dentiste1'],
-    ['2025-10-26', '2025-10-17', 'Rabat-Salé-Kénitra', 'medecin1'],
-    ['2025-11-16', '2025-11-05', 'Béni Mellal-Khénifra', 'medecin1'],
-    ['2025-11-16', '2025-11-10', 'Casablanca-Settat', 'medecin1'],
-    ['2025-12-14', '2025-12-05', 'Guelmim-Oued Noun', 'medecin1'],
-    ['2026-01-18', '2026-01-07', 'Drâa-Tafilalet', 'medecin1'],
-    ['2026-01-18', '2026-01-16', 'Fès-Meknès', 'medecin1'],
-    ['2026-01-18', '2026-01-09', "L'Oriental", 'medecin1'],
-    ['2026-02-22', '2026-02-16', 'Rabat-Salé-Kénitra', 'medecin1'],
-    ['2026-03-01', '2026-02-23', 'Drâa-Tafilalet', 'medecin1'],
-    ['2026-03-08', '2026-03-05', 'Dakhla-Oued Ed-Dahab', 'medecin1'],
-    ['2026-03-15', '2026-03-09', "L'Oriental", 'medecin1'],
-    ['2026-04-05', '2026-03-17', 'Laâyoune-Sakia El Hamra', 'medecin1'],
-    ['2026-04-12', '2026-04-10', 'Marrakech-Safi', 'medecin1'],
-    ['2026-05-24', '2026-05-21', "L'Oriental", 'medecin1'],
-    ['2026-06-21', '2026-06-19', 'Béni Mellal-Khénifra', 'medecin1'],
-    ['2026-06-21', '2026-06-17', 'Marrakech-Safi', 'medecin1'],
-    ['2026-07-12', '2026-07-08', 'Fès-Meknès', 'medecin1'],
-    ['2026-07-19', '2026-07-15', 'Souss-Massa', 'dentiste1'],
-    ['2026-07-26', '2026-07-21', 'Drâa-Tafilalet', 'medecin1'],
-    ['2026-07-26', '2026-07-23', 'Marrakech-Safi', 'medecin1'],
-    ['2026-12-13', '2026-12-10', 'Drâa-Tafilalet', 'medecin1'],
-    ['2026-12-20', '2026-12-16', 'Dakhla-Oued Ed-Dahab', 'medecin1 pharmacien1'],
-    ['2026-12-27', '2026-12-24', 'Béni Mellal-Khénifra', 'medecin1'],
-    ['2027-01-03', '2026-12-30', 'Drâa-Tafilalet', 'dentiste1 pharmacien1'],
-    ['2027-01-03', '2026-12-18', 'Administration centrale', 'medecin1 pharmacien1'],
-    ['2027-01-10', '2027-01-04', 'Guelmim-Oued Noun', 'dentiste1 medecin1 pharmacien1'],
+    ['2023-05-07', '2023-04-28', 'Administration centrale', { pharmacien1: [30, 30, 76] }],
+    ['2024-04-21', '2024-04-15', 'Dakhla-Oued Ed-Dahab', { medecin1: [6, 2, 5] }],
+    ['2024-10-20', '2024-10-11', 'Dakhla-Oued Ed-Dahab', { medecin1: [4, 1, 5], pharmacien1: [1, 1, 3], dentiste1: [1, 1, 17] }],
+    ['2024-11-03', '2024-11-01', 'Fès-Meknès', { medecin1: [30], pharmacien1: [2, 2, 16], dentiste1: [2, 2, 49] }, 'medecin1'],
+    ['2024-11-24', '2024-11-15', 'Tanger-Tétouan-Al Hoceïma', { medecin1: [45, 20, 45], pharmacien1: [6, 6, 33], dentiste1: [5, 5, 79] }],
+    ['2025-01-05', '2024-12-30', 'Souss-Massa', { medecin1: [37, 6, 16] }],
+    ['2025-01-26', '2024-09-20', 'Rabat-Salé-Kénitra', { medecin1: [30, 30, 89] }],
+    ['2025-02-02', '2025-01-21', "L'Oriental", { medecin1: [38, 34, 55], pharmacien1: [3, 1, 9], dentiste1: [3, 3, 20] }],
+    ['2025-02-02', '2025-01-24', 'Drâa-Tafilalet', { medecin1: [26, 5, 16] }],
+    ['2025-02-09', '2025-01-31', 'Laâyoune-Sakia El Hamra', { medecin1: [8, 1, 9] }],
+    ['2025-02-16', '2025-02-07', 'Casablanca-Settat', { medecin1: [55, 55, 142] }],
+    ['2025-02-16', '2025-02-12', 'Dakhla-Oued Ed-Dahab', { medecin1: [4, 4, 12], pharmacien1: [1, 0, 4] }],
+    ['2025-02-23', '2025-02-20', 'Marrakech-Safi', { medecin1: [8, 8, 64] }],
+    ['2025-04-13', '2025-03-28', 'Guelmim-Oued Noun', { medecin1: [10, 1, 10], pharmacien1: [4, 2, 5], dentiste1: [4, 4, 25] }],
+    ['2025-04-13', '2025-04-11', 'Marrakech-Safi', { medecin1: [20, 20, 34] }],
+    ['2025-04-13', '2025-04-07', 'Souss-Massa', { medecin1: [31, 8, 26] }],
+    ['2025-04-13', '2025-04-04', 'Tanger-Tétouan-Al Hoceïma', { medecin1: [36, 36, 86] }],
+    ['2025-04-20', '2025-04-14', 'Dakhla-Oued Ed-Dahab', { medecin1: [4, 2, 7], pharmacien1: [2, 2, 4], dentiste1: [4, 4, 23] }],
+    ['2025-04-20', '2025-04-16', 'Fès-Meknès', { medecin1: [26, 26, 63], pharmacien1: [1, 1, 12], dentiste1: [1, 1, 28] }],
+    ['2025-05-11', '2025-05-05', 'Drâa-Tafilalet', { medecin1: [24, 3, 12] }],
+    ['2025-05-11', '2025-05-06', "L'Oriental", { medecin1: [23, 23, 38], pharmacien1: [2, 1, 4] }],
+    ['2025-06-15', '2025-06-10', 'Béni Mellal-Khénifra', { medecin1: [30, 13, 33], pharmacien1: [4, 4, 21], dentiste1: [6, 6, 60] }],
+    ['2025-06-15', '2025-06-10', 'Drâa-Tafilalet', { medecin1: [21, 0, 2] }],
+    ['2025-07-27', '2025-07-22', 'Drâa-Tafilalet', { medecin1: [45, 1, 8], pharmacien1: [10, 5, 10], dentiste1: [7, 7, 36] }, 'dentiste1 pharmacien1'],
+    ['2025-10-05', '2025-10-03', 'Béni Mellal-Khénifra', { medecin1: [28, 6, 12] }],
+    ['2025-10-05', '2025-09-16', 'Laâyoune-Sakia El Hamra', { medecin1: [10, 1, 9], pharmacien1: [3, 2, 12] }],
+    ['2025-10-12', '2025-10-09', 'Fès-Meknès', { medecin1: [25, 11, 24], pharmacien1: [2, 2, 11], dentiste1: [2, 2, 36] }],
+    ['2025-10-12', '2025-10-08', 'Marrakech-Safi', { medecin1: [30, 27, 47], pharmacien1: [5, 5, 27], dentiste1: [3, 3, 63] }, 'pharmacien1'],
+    ['2025-10-12', '2025-09-29', 'Souss-Massa', { medecin1: [40, 5, 13], pharmacien1: [10, 10, 18], dentiste1: [10, 10, 72] }, 'dentiste1 pharmacien1'],
+    ['2025-10-12', '2025-10-06', 'Drâa-Tafilalet', { medecin1: [45, 4, 6] }],
+    ['2025-10-19', '2025-10-06', 'Administration centrale', { dentiste1: [10, 10, 120] }],
+    ['2025-10-19', '2025-09-30', "L'Oriental", { medecin1: [30, 3, 8], pharmacien1: [3, 3, 8], dentiste1: [3, 3, 44] }, 'medecin1 pharmacien1'],
+    ['2025-10-26', '2025-10-17', 'Rabat-Salé-Kénitra', { medecin1: [43, 43, 92] }],
+    ['2025-11-16', '2025-11-05', 'Béni Mellal-Khénifra', { medecin1: [30, 6, 20] }],
+    ['2025-11-16', '2025-11-10', 'Casablanca-Settat', { medecin1: [65, 65, 105] }],
+    ['2025-12-14', '2025-12-05', 'Guelmim-Oued Noun', { medecin1: [2, 2, 10], pharmacien1: [4, 4, 17], dentiste1: [2, 2, 29] }],
+    ['2026-01-18', '2026-01-07', 'Drâa-Tafilalet', { medecin1: [43, 2, 12], pharmacien1: [5, 3, 11], dentiste1: [1, 1, 28] }, 'dentiste1 pharmacien1'],
+    ['2026-01-18', '2026-01-16', 'Fès-Meknès', { medecin1: [20, 13, 24] }],
+    ['2026-01-18', '2026-01-09', "L'Oriental", { medecin1: [91, 23, 32] }],
+    ['2026-02-22', '2026-02-16', 'Rabat-Salé-Kénitra', { medecin1: [38, 38, 86] }],
+    ['2026-03-01', '2026-02-23', 'Drâa-Tafilalet', { medecin1: [41, 3, 18], pharmacien1: [2, 2, 11], dentiste1: [3, 3, 35] }, 'dentiste1 pharmacien1'],
+    ['2026-03-08', '2026-03-05', 'Dakhla-Oued Ed-Dahab', { medecin1: [6, null, 0] }],
+    ['2026-03-15', '2026-03-09', "L'Oriental", { medecin1: [76, 22, 43] }],
+    ['2026-04-05', '2026-03-17', 'Laâyoune-Sakia El Hamra', { medecin1: [5, 4, 9], pharmacien1: [2, 2, 10], dentiste1: [3, 3, 51] }],
+    ['2026-04-12', '2026-04-10', 'Marrakech-Safi', { medecin1: [39, 24, 51] }],
+    ['2026-05-24', '2026-05-21', "L'Oriental", { medecin1: [60, 24, 38] }],
+    ['2026-06-21', '2026-06-19', 'Béni Mellal-Khénifra', { medecin1: [24, 24, 37], pharmacien1: [4, 4, 28], dentiste1: [2, 2, 58] }],
+    ['2026-06-21', '2026-06-17', 'Marrakech-Safi', { medecin1: [5, 2, 21] }],
+    ['2026-07-12', '2026-07-08', 'Fès-Meknès', { medecin1: [24, 24, 65], pharmacien1: [4, 4, 17], dentiste1: [2, 2, 46] }],
+    ['2026-07-19', '2026-07-15', 'Souss-Massa', { medecin1: [22, 8, 26], pharmacien1: [4, 4, 17], dentiste1: [4, 4, 58] }],
+    ['2026-07-26', '2026-07-21', 'Drâa-Tafilalet', { medecin1: [30, 5, 22] }],
+    ['2026-07-26', '2026-07-23', 'Marrakech-Safi', { medecin1: [10, 10, 47] }],
+    ['2026-12-13', '2026-12-10', 'Drâa-Tafilalet', { medecin1: [10, 4, 16] }],
+    ['2026-12-20', '2026-12-16', 'Dakhla-Oued Ed-Dahab', { medecin1: [4, 1, 7], pharmacien1: [1, 1, 12] }],
+    ['2026-12-27', '2026-12-24', 'Béni Mellal-Khénifra', { medecin1: [8, null, 18] }],
+    ['2027-01-03', '2026-12-30', 'Drâa-Tafilalet', { pharmacien1: [10], dentiste1: [6] }],
+    ['2027-01-03', '2026-12-18', 'Administration centrale', { medecin1: [74, null, 115], pharmacien1: [4, null, 18] }],
+    ['2027-01-10', '2027-01-04', 'Guelmim-Oued Noun', { medecin1: [8], pharmacien1: [4], dentiste1: [6] }],
   ];
   /** Dernier examen du même grade dont le résultat est connu, avant l'épreuve de `r`. */
   const lastResult = (r) => (r.kind === 'eap' && EXAMS.find((x) => x.gradeKey === r.gradeKey && x.session < r.session && x.admitted !== null)) || null;
@@ -149,13 +150,24 @@ const Core = (() => {
     return done.length ? { exams: done.length, admitted: sum('admitted'), posts: sum('posts'), share: Math.round((100 * sum('admitted')) / sum('posts')) } : null;
   }
   /**
+   * Concours additionnés. Chaque rapport ne compte que les concours dont le chiffre est publié, avec les postes de ces seuls concours :
+   * `perPost` = convoqués par poste, `admitted` sur `resultPosts`. null si aucun ne l'est. `partial` : il en manque.
+   */
+  function tally(list) {
+    const sum = (l, k) => l.reduce((n, x) => n + x[k], 0);
+    const [asked, done] = ['invited', 'admitted'].map((k) => list.filter((x) => x[k] !== null));
+    return { count: list.length, posts: sum(list, 'posts'),
+      invited: asked.length ? sum(asked, 'invited') : null, perPost: asked.length ? sum(asked, 'invited') / sum(asked, 'posts') : null, partialInvited: asked.length < list.length,
+      admitted: done.length ? sum(done, 'admitted') : null, resultPosts: done.length ? sum(done, 'posts') : null, partialAdmitted: done.length < list.length };
+  }
+  /**
    * Date limite lue dans l'avis d'une épreuve passée. Pas pour une épreuve à venir : elle peut être reportée ou changer de postes,
    * et `noticeOf` et CLOSING exigent alors que les postes correspondent.
    */
   function pastClosing(r) {
     if (!r.session || r.session > CLOSING_READ) return null;
     if (r.kind === 'eap') return EXAMS.find((x) => x.session === r.session && x.gradeKey === r.gradeKey)?.closing || null;
-    return (r.kind === 'concours' && CONTEST_FACTS.find((x) => x[0] === r.session && x[2] === r.region && x[3].split(' ').includes(r.gradeKey))?.[1]) || null;
+    return (r.kind === 'concours' && CONTESTS.find((x) => x.session === r.session && x.region === r.region && x.gradeKey === r.gradeKey)?.closing) || null;
   }
   /** Date limite d'une annonce : celle du site s'il en donne une, sinon celle de l'avis ou d'emploi-public.ma. null si inconnue. */
   function closingOf(r) {
@@ -269,11 +281,13 @@ const Core = (() => {
     ['-hors', 'hors grade', /\bhors.grade\b/],
     ['-principal', 'grade principal', /\bprincipal/],
   ];
-  /** Une ligne par examen et par grade, la plus récente d'abord. Inconnu = null, jamais 0. */
-  const EXAMS = EXAM_FACTS.flatMap(([session, closing, grades]) => Object.entries(grades).map(([gradeKey, [posts, admitted = null, invited = null]]) => {
+  /** Une ligne par épreuve et par grade, la plus récente d'abord. Inconnu = null, jamais 0. */
+  const factRows = (kind, session, closing, region, grades, hidden = '') => Object.entries(grades).map(([gradeKey, [posts, admitted = null, invited = null]]) => {
     const [job, level] = [PROFS, LEVELS].map((list) => list.find((x) => (list === PROFS ? gradeKey.startsWith(x[0]) : gradeKey.endsWith(x[0])))[1]);
-    return { kind: 'eap', corps: 'Médical', title: '', session, closing, gradeKey, gradeLabel: `${job} ${level}`, posts, admitted, invited };
-  })).reverse();
+    return { kind, corps: 'Médical', title: '', session, closing, region, gradeKey, job, gradeLabel: `${job} ${level}`, posts, admitted, invited, announced: !hidden.split(' ').includes(gradeKey) };
+  });
+  const EXAMS = EXAM_FACTS.flatMap(([session, closing, grades]) => factRows('eap', session, closing, null, grades)).reverse();
+  const CONTESTS = CONTEST_FACTS.flatMap((x) => factRows('concours', ...x)).reverse();
   /** Regroupe les variantes d'écriture d'un même grade. */
   function classify(rawGrade, rawSpec) {
     // « (N.S) » distingue deux écritures du même grade : on l'ignore. Les libellés tout en capitales sont adoucis.
@@ -974,7 +988,7 @@ const Core = (() => {
     return '\ufeff' + [head, ...body].map((l) => l.map(esc).join(';')).join('\r\n');
   }
 
-  return { GAP_MAX, CLOSING, CLOSING_READ, closingOf, EAP_NOTICES, sharesOf, EXAM_FACTS, CONTEST_FACTS, EXAMS, lastResult, admission, RECENT, PROFILES, NO_CORPS, CENTRAL, LINKS, REGION_NAMES: REGIONS.map((x) => x[0]), ROLE_CORPS, nextScreen, related, fullPage, historyCorps, shortTables, fullYears, yearIsClosed, detailOf, hubLinks, originOf, pageKey, fileName, setOrigins, forRole, LADDERS, ladderOf, stepOf, forGrade, inRegions, trend, yearStats, reliability, profileOf, corpsOf, decode, STATUS, NO_REGION, MONTHS, clean, norm, textOf, parseDate, parsePosts,
+  return { GAP_MAX, CLOSING, CLOSING_READ, closingOf, EAP_NOTICES, sharesOf, EXAMS, CONTESTS, lastResult, admission, tally, RECENT, PROFILES, NO_CORPS, CENTRAL, LINKS, REGION_NAMES: REGIONS.map((x) => x[0]), ROLE_CORPS, nextScreen, related, fullPage, historyCorps, shortTables, fullYears, yearIsClosed, detailOf, hubLinks, originOf, pageKey, fileName, setOrigins, forRole, LADDERS, ladderOf, stepOf, forGrade, inRegions, trend, yearStats, reliability, profileOf, corpsOf, decode, STATUS, NO_REGION, MONTHS, clean, norm, textOf, parseDate, parsePosts,
     findRegion, pageRegion, classify, parseDoc, isPaged, dedupe, statusOf, daysBetween, todayMorocco,
     yearOf, report, toCsv, safeUrl };
 })();
@@ -1132,7 +1146,7 @@ function startApp() {
   if (document.getElementById('drh-stats-host') || !document.body || document.contentType !== 'text/html') return;
 
   const HERE = location.href.split(/[?#]/)[0];
-  const VERSION = '3.4.0';
+  const VERSION = '3.5.0';
   const P = Core.profileOf(HERE); // null hors des rubriques : l'assistant fonctionne quand même, sans rapport
   const T = P && TEXTS[P.id];
   const CACHE = `drh-concours-stats:v3:${P?.id}`;
@@ -1700,6 +1714,43 @@ function startApp() {
         !listed && open(end?.href, 'Fiche emploi-public.ma')));
   }
   const closingNote = `Les dates limites viennent des avis et d'emploi-public.ma (relevé du ${frDate(Core.CLOSING_READ)}). Sans date affichée, le statut est une estimation. Seul l'avis fait foi.`;
+  /** Concours médicaux : postes, convoqués par poste et admis, par année, région et métier. Le site ne donne que les postes. */
+  function contestResults() {
+    if (!isConcours) return null;
+    const g = gradePick();
+    const here = state.scope === 'page' && (Core.pageRegion(HERE) || (Core.originOf(HERE, hub) === 'central' && Core.CENTRAL)); // page d'une seule région
+    const list = Core.CONTESTS.map((x) => ({ ...x, origin: x.region === Core.CENTRAL ? 'central' : 'regional' }))
+      .filter((x) => inScope(x) && (!here || x.region === here) && Core.forRole(x, state.role) && (g === 'all' || x.gradeKey === g));
+    if (!list.length) return null;
+    const all = Core.tally(list);
+    const hidden = list.filter((x) => !x.announced).length;
+    const rate = (t) => (t.perPost === null ? '—' : `${num(Math.round(t.perPost * 10) / 10)}${t.partialInvited ? '*' : ''}`);
+    const got = (t) => (t.admitted === null ? '—' : `${num(t.admitted)} / ${num(t.resultPosts)}${t.partialAdmitted ? '*' : ''}`);
+    const by = (title, key, order) => {
+      const groups = [...new Set(list.map(key))].map((name) => [name, Core.tally(list.filter((x) => key(x) === name))]).sort(order);
+      return h('div', { class: 'scroll' }, h('table', { class: 'contests' },
+        h('thead', null, h('tr', null, [title, 'Concours', 'Postes', 'Convoqués par poste', 'Admis / postes'].map((t) => h('th', { scope: 'col' }, t)))),
+        h('tbody', null, groups.map(([name, t]) => h('tr', null, h('th', { scope: 'row' }, name), h('td', null, num(t.count)), h('td', null, num(t.posts)), h('td', null, rate(t)), h('td', null, got(t)))))));
+    };
+    const several = (key) => new Set(list.map(key)).size > 1;
+    const byPosts = (a, b) => b[1].posts - a[1].posts;
+    return [h('h3', null, 'Concours médicaux : convoqués et admis'),
+      h('p', null, [`${plural(list.length, 'concours', 'concours')}, ${plural(all.posts, 'poste')}`, all.perPost !== null && `, ${rate(all)} convoqué${all.perPost >= 2 ? 's' : ''} par poste`,
+        all.admitted !== null && `, ${plural(all.admitted, 'admis', 'admis')} pour ${plural(all.resultPosts, 'poste')} au résultat publié`, '.']),
+      by('Année', (x) => x.session.slice(0, 4), (a, b) => b[0].localeCompare(a[0])),
+      several((x) => x.region) && by('Région', (x) => x.region, byPosts),
+      several((x) => x.job) && by('Métier', (x) => x.job, byPosts),
+      h('details', null, h('summary', null, list.length > 1 ? `Voir les ${list.length} concours un par un` : 'Voir le concours'),
+        h('div', { class: 'scroll' }, h('table', { class: 'exams' },
+          h('thead', null, h('tr', null, ['Épreuve', 'Concours', 'Postes', 'Convoqués', 'Admis', 'Date limite'].map((t) => h('th', { scope: 'col' }, t)))),
+          h('tbody', null, list.map((x) => h('tr', null, h('th', { scope: 'row' }, frDate(x.session)),
+            h('td', null, `${x.job}, ${x.region}`, !x.announced && h('div', { class: 'hint' }, 'Non annoncé sur le site')),
+            h('td', null, num(x.posts)), h('td', null, num(x.invited)), h('td', null, num(x.admitted)), h('td', null, frDate(x.closing)))))))),
+      h('p', { class: 'hint' }, [`Médecins, pharmaciens et chirurgiens-dentistes, de mai 2023 à janvier 2027. Chiffres relus un par un dans les avis, les listes et les résultats (relevé du ${frDate(Core.CLOSING_READ)}). Être convoqué n'est pas la même chose que postuler : le nombre de candidatures n'est pas publié. « — » : non publié. `,
+        (all.partialInvited || all.partialAdmitted) && "* Calculé seulement sur les concours dont le chiffre est publié. ",
+        hidden > 0 && `${plural(hidden, 'concours', 'concours')} de cette liste ${hidden > 1 ? 'figurent' : 'figure'} dans un avis mais ${hidden > 1 ? "n'ont" : "n'a"} pas d'annonce sur le site : les autres totaux du rapport ne ${hidden > 1 ? 'les' : 'le'} comptent pas. `,
+        list.some((x) => x.session === '2025-01-26') && "L'épreuve du 26/01/2025 à Rabat était d'abord prévue le 06/10/2024, d'où sa date limite ancienne."])];
+  }
   /** Admis et postes par épreuve : le site ne donne que les postes, le reste vient des avis et des listes scannés. */
   function examResults() {
     if (P.id !== 'eap' || state.region) return null;
@@ -1712,13 +1763,13 @@ function startApp() {
       h('thead', null, h('tr', null, ['Épreuve', 'Grade', 'Admis / postes', 'Convoqués', 'Date limite'].map((t) => h('th', { scope: 'col' }, t)))),
       h('tbody', null, rows.map((x) => h('tr', null, h('th', { scope: 'row' }, frDate(x.session)), h('td', null, x.gradeLabel),
         h('td', null, `${x.admitted === null ? '?' : num(x.admitted)} / ${num(x.posts)}`),
-        h('td', null, x.invited === null ? '—' : `environ ${num(x.invited)}`), h('td', null, frDate(x.closing)))))));
+        h('td', null, x.invited === null ? '—' : num(x.invited)), h('td', null, frDate(x.closing)))))));
     const old = list.slice(RECENT_ROWS);
     return [h('h3', null, 'Admis et postes, examen par examen'),
       h('p', null, `${admitted(sum)}, soit ${sum.share} %, sur ${plural(sum.exams, 'résultat connu', 'résultats connus')} depuis décembre 2020.`),
       grid(list.slice(0, RECENT_ROWS)),
       old.length > 0 && h('details', null, h('summary', null, `Voir ${old.length > 1 ? `les ${old.length} lignes plus anciennes` : 'la ligne plus ancienne'}`), grid(old)),
-      h('p', { class: 'hint' }, `Médecins, pharmaciens et chirurgiens-dentistes seulement. Postes, admis et dates limites relus dans les documents officiels (relevé du ${frDate(Core.CLOSING_READ)}). « ? » : résultat pas encore connu. Les convoqués sont un compte automatique, approximatif : il peut même être un peu sous le nombre d'admis. Les postes de l'avis peuvent dépasser ceux du site, qui oublie parfois ceux des GST.`)];
+      h('p', { class: 'hint' }, `Médecins, pharmaciens et chirurgiens-dentistes seulement. Chiffres relus un par un dans les documents officiels (relevé du ${frDate(Core.CLOSING_READ)}). « ? » : résultat pas encore connu. « — » : liste non publiée. Il y a parfois un peu plus d'admis que de convoqués, car des listes manquent sur le site. Les postes de l'avis peuvent dépasser ceux du site, qui oublie parfois ceux des GST.`)];
   }
   /** Le site de la DRH ne montre pas ce que publient les GST : le dire là où la région choisie est concernée. */
   const out = (href, text) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
@@ -1956,6 +2007,7 @@ function startApp() {
         h('tbody', null, rep.grades.map((g) => h('tr', null, h('th', { scope: 'row' }, g.label), cols.map((c) => h('td', null, c[1](g)))))))),
 
       examResults(),
+      contestResults(),
 
       h('h3', null, `${P.posts ? 'Postes' : cap(T.many)} par an`),
       h('div', { class: 'charts' }, shown.map((g) => yearChart(g, allYears, g.years || rep.years))),
@@ -2171,7 +2223,7 @@ textarea{box-sizing:border-box;width:100%;margin-top:8px;padding:8px;border:1px 
 .lab,.note,.hint{color:var(--ink2);font-size:13px} .val{font-size:26px;font-weight:650;line-height:1.25}
 .scroll{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;vertical-align:top}
-table.exams td:nth-child(2){white-space:normal} .scroll+details{margin-top:8px} details+.hint{margin-top:8px}
+table.exams td:nth-child(2){white-space:normal;min-width:130px} .contests{margin-bottom:14px} .scroll+details{margin-top:8px} details+.hint{margin-top:8px}
 thead th{color:var(--ink2);font-weight:500;font-size:13px} tbody th{font-weight:500} table:not(.data) td{white-space:nowrap}
 th:first-child,td:first-child,.exams :is(th,td):nth-child(2),.data th:not(:nth-child(4)),.data td:not(:nth-child(4)),.plain th,.plain td{text-align:left}
 a{color:var(--act)}

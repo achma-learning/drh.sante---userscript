@@ -176,7 +176,7 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       const rows = () => p.locator('main table:not(.exams) tbody th').allTextContents();
       eq.deepEqual(await rows(), ['Médecin grade exceptionnel']);
       const results = () => p.locator('.exams tbody tr').evaluateAll((l) => l.map((tr) => [...tr.cells].map((c) => c.textContent.replace(/[\u202f\u00a0]/g, ' ')).join(' | ')));
-      eq.deepEqual((await results()).slice(0, 2), ['10/01/2027 | Médecin grade exceptionnel | ? / 645 | — | 05/01/2027', '12/10/2025 | Médecin grade exceptionnel | 352 / 462 | environ 367 | 06/10/2025']);
+      eq.deepEqual((await results()).slice(0, 2), ['10/01/2027 | Médecin grade exceptionnel | ? / 645 | — | 05/01/2027', '12/10/2025 | Médecin grade exceptionnel | 352 / 462 | 367 | 06/10/2025']);
       eq.equal((await results()).length, 7, 'seulement le grade visé');
       const select = p.locator('select[data-id=grade]');
       eq.equal(await select.inputValue(), 'mine');
@@ -204,6 +204,41 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       eq.ok((await text(p, '.grade')).includes('seuls les concours'), 'le grade de médecin est oublié');
       eq.equal(await p.evaluate(() => localStorage.getItem('drh-concours-stats:grade')), '0');
       eq.deepEqual(p.errors, []);
+    }),
+    t.test('concours médicaux : par année, région et métier, selon les choix', async () => {
+      const p = await start('Concours_Ex_C', { role: 'medecin', hash: '#drh-stats' });
+      await settled(p);
+      const grid = (i) => p.locator('.contests').nth(i).locator('tbody tr').evaluateAll((l) => l.map((tr) => [...tr.cells].map((c) => c.textContent.replace(/[\u202f\u00a0]/g, ' ')).join(' | ')));
+      const list = p.locator('details table.exams tbody tr');
+      await p.getByRole('button', { name: 'Lire tous les concours' }).click();
+      await p.waitForFunction(() => /régions sur 12/.test(document.getElementById('drh-stats-host').shadowRoot.querySelector('[aria-live]').textContent));
+      eq.equal(await p.locator('.contests').count(), 2, 'un seul métier : pas de tableau par métier');
+      eq.ok((await grid(0)).includes('2024 | 4 | 85 | 1* | 23 / 55*'), (await grid(0)).join('\n'));
+      eq.ok((await grid(1)).includes('Drâa-Tafilalet | 9 | 285 | 0,4 | 27 / 285'), (await grid(1)).join('\n'));
+      await long(p, 'concours-medecin');
+      await p.locator('details summary', { hasText: 'un par un' }).click();
+      const fes = await list.filter({ hasText: '03/11/2024' }).innerText();
+      eq.ok(/Non annoncé sur le site[\s\S]*30\s+—\s+—\s+01\/11\/2024/.test(fes), fes);
+      eq.ok(/\s0\s+—\s/.test(await list.filter({ hasText: '08/03/2026' }).innerText()), 'personne convoqué = 0, admis = inconnu');
+      await long(p, 'concours-liste');
+      await p.locator('select[data-id=region]').selectOption('Dakhla-Oued Ed-Dahab');
+      eq.equal(await p.locator('.contests').count(), 1, 'une région choisie : seulement par année');
+      eq.ok((await p.locator('details table.exams tbody tr').allTextContents()).every((x) => x.includes('Dakhla')));
+      eq.deepEqual(p.errors, []);
+      // La page d'une région ne montre que cette région ; un infirmier ne voit pas ces chiffres.
+      const d = await start('ConcoursRegion/Dakhla-Oued-Ed-Dahab', { role: '', hash: '#drh-stats' });
+      await settled(d);
+      eq.ok((await d.locator('details table.exams tbody tr').allTextContents()).every((x) => x.includes('Dakhla')));
+      eq.equal(await d.locator('.contests').count(), 2, 'par année et par métier');
+      eq.deepEqual(d.errors, []);
+      const n = await start('ConcoursRegion/Dakhla-Oued-Ed-Dahab', { role: 'infirmier', hash: '#drh-stats' });
+      await settled(n);
+      eq.equal(await n.locator('.contests').count(), 0);
+      const mob = await start('ConcoursRegion/Dakhla-Oued-Ed-Dahab', { role: '', hash: '#drh-stats', opts: { viewport: { width: 375, height: 760 } } });
+      await settled(mob);
+      await mob.locator('details summary', { hasText: 'un par un' }).click();
+      eq.ok(await fits(mob), 'mobile');
+      await long(mob, 'concours-mobile');
     }),
     t.test('GST : les 12 régions, où chacune publie, selon le choix des régions', async () => {
       const p = await start('Accueil', { role: 'medecin', site: { ...SITE, Accueil: doc('x') } });
@@ -333,7 +368,7 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       eq.equal(await line(p, 'Médecin grade principal'), '3 848 | 7 | 0 | 549,7 | 570 | 341 – 750'.replace(/ (?=848)/, '\u202f'));
       await long(p, 'eap-medecin');
       const main = (await p.locator('main').innerText()).replace(/[\u202f\u00a0]/g, ' ');
-      for (const s of ['Dernier résultat connu (12/10/2025) : 352 admis pour 462 postes.', '6 874 admis pour 8 587 postes, soit 80 %, sur 17 résultats connus', 'compte automatique, approximatif']) eq.ok(main.includes(s), s);
+      for (const s of ['Dernier résultat connu (12/10/2025) : 352 admis pour 462 postes.', '6 874 admis pour 8 587 postes, soit 80 %, sur 17 résultats connus', 'Chiffres relus un par un']) eq.ok(main.includes(s), s);
       eq.ok(!main.includes('Le statut est estimé'), 'les deux dates limites sont connues');
       await p.getByRole('tab', { name: 'Données' }).click();
       eq.ok((await p.locator('.data tbody tr', { hasText: '21/12/2025' }).first().innerText()).includes("dépôt jusqu'au 16/12/2025"));

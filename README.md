@@ -14,7 +14,7 @@ The official site announces contests, promotion exams, transfers and management 
 
 It runs in your browser, on that site only. It has no account, no server and no dependency, and it sends nothing anywhere. Your profession, grade and regions stay in your browser.
 
-[`snapshot/`](./snapshot/STATS.md) keeps the figures the site showed on 26 December 2026: 583 announcements, the posts per year, and the checked results of the medical exams, without any name. Old pages disappear, so this is the memory.
+[`snapshot/`](./snapshot/STATS.md) keeps the figures the site showed on 26 December 2026: 583 announcements, the posts per year, and the checked results of the medical exams and contests, without any name. Old pages disappear, so this is the memory.
 
 It is an independent project, not an official ministry tool. **Only the official notice is authoritative.**
 
@@ -73,7 +73,9 @@ The regional health groups (GST) and university hospitals run contests that are 
 
 ## What's new
 
-**v3.4.0** — for doctors, pharmacists and dentists: how many people were admitted for how many posts, exam by exam since December 2020, with the real closing dates. The number of people invited is an automatic count, so it is shown as approximate.
+**v3.5.0** — for doctors, pharmacists and dentists: posts, people invited per post and people admitted in 106 contests, by year, region and profession.
+
+**v3.4.0** — for doctors, pharmacists and dentists: how many people were admitted for how many posts, exam by exam since December 2020, with the real closing dates.
 
 **v3.3.0** — choose your current grade (step n out of the total) to see only what leads to the next one, and find where each regional health group (GST) publishes. [Full changelog →](./CHANGELOG.md)
 

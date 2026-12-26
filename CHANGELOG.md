@@ -23,6 +23,21 @@ _Changes since the last version._
 
 ---
 
+## [v3.5.0] — 2026-12-26
+_Checked on saved pages, not yet on the live site._
+
+### Added
+- Contest report, for doctors, pharmacists and dentists: posts, people invited per post and people admitted, by year, region and profession, since May 2023. The full list opens below, 106 contests one by one.
+- 12 contests that a notice opens but the site never announced, marked "Non annoncé sur le site".
+
+### Changed
+- People invited to the medical exams are no longer shown as approximate: every list was compared with its page.
+
+### Fixed
+- December 2022: 312 and 501 doctors invited (principal and exceptional), not 321 and 492. One exam centre had been read the wrong way round.
+
+---
+
 ## [v3.4.0] — 2026-12-26
 _Checked on saved pages, not yet on the live site._
 
