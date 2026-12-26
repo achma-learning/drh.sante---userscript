@@ -214,3 +214,33 @@ test('grades : étape n/total et étape suivante', () => {
   eq.ok(see('avancement', 'Assistant médical grade Principal', tech3), 'grade inconnu : dans le doute, on montre');
   eq.ok(see('mutation', 'Mouvement régulier', tech3) && !see('mutation', 'Mouvement régulier', { n: 0 }) && see('concours', 'Technicien 4e grade', { n: 0 }));
 });
+
+test('faits médicaux : le script dit exactement ce que dit snapshot/faits-medicaux.csv', () => {
+  const [head, ...lines] = require('node:fs').readFileSync(require('node:path').join(__dirname, '../snapshot/faits-medicaux.csv'), 'utf8').replace(/^\ufeff/, '').trim().split(/\r?\n/);
+  eq.equal(head, 'rubrique,session,metier,grade,region,date_limite,postes,admis,convoques_environ');
+  const key = (job, grade) => C.classify(`${job} ${grade}`).key;
+  const csv = lines.map((l) => l.split(',')).map(([kind, session, job, grade, region, ...rest]) => [kind === 'Concours' ? 'concours' : 'eap', session, key(job, grade), region, ...rest].join('|'));
+  const own = [...C.EXAMS.map((x) => ['eap', x.session, x.gradeKey, '', x.closing, x.posts, x.admitted ?? '', x.invited ?? ''].join('|')),
+    ...C.CONTEST_FACTS.flatMap(([session, closing, region, keys]) => keys.split(' ').map((k) => ['concours', session, k, region, closing, '', '', ''].join('|')))];
+  eq.equal(own.length, 127);
+  eq.deepEqual(own.sort(), csv.sort());
+  for (const x of C.EXAMS) eq.equal(C.classify(x.gradeLabel).key, x.gradeKey);
+  for (const [, , region] of C.CONTEST_FACTS) eq.ok(region === C.CENTRAL || C.REGION_NAMES.includes(region), region);
+});
+
+test('faits médicaux : dates limites des épreuves passées, dernier résultat, admis sur postes', () => {
+  const past = { kind: 'eap', session: '2025-10-12', gradeKey: 'medecin-exceptionnel', posts: 462, processed: true };
+  eq.equal(C.closingOf(row(past)).date, '2025-10-06');
+  eq.equal(C.closingOf(row({ ...past, gradeKey: 'infirmier-principal' })), null);
+  eq.equal(C.closingOf(row({ session: '2024-04-21', region: 'Dakhla-Oued Ed-Dahab' })).date, '2024-04-15');
+  eq.equal(C.closingOf(row({ session: '2024-04-21', region: 'Souss-Massa' })), null, 'un autre avis, une autre date');
+  eq.equal(C.closingOf(row({ kind: 'eap', session: '2027-01-10', gradeKey: 'medecin-hors', posts: 999 })), null, 'épreuve à venir dont les postes ont changé : on ne promet rien');
+  const last = C.lastResult({ kind: 'eap', session: '2027-01-10', gradeKey: 'medecin-exceptionnel' });
+  eq.deepEqual([last.session, last.admitted, last.posts], ['2025-10-12', 352, 462]);
+  eq.equal(C.lastResult({ kind: 'eap', session: '2027-01-10', gradeKey: 'medecin-principal' }).session, '2025-12-21', 'celui du 20/12/2026 n’a pas encore de résultat');
+  eq.equal(C.lastResult({ kind: 'eap', session: '2020-12-27', gradeKey: 'medecin-principal' }), null);
+  eq.equal(C.lastResult({ kind: 'concours', session: '2027-01-10', gradeKey: 'medecin-principal' }), null);
+  // Hors grade : 312 + 320 + 673 + 15 + 631 admis pour 380 + 410 + 816 + 30 + 748 postes ; janvier 2027 n'est pas compté.
+  eq.deepEqual(C.admission(C.EXAMS.filter((x) => x.gradeKey === 'medecin-hors')), { exams: 5, admitted: 1951, posts: 2384, share: 82 });
+  eq.equal(C.admission(C.EXAMS.filter((x) => x.session > '2026-01-01')), null);
+});
