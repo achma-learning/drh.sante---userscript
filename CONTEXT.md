@@ -1,5 +1,5 @@
 # DRH Santé Assistant — AI Context File
-_Last synced: 2026-12-26 @ 50616dc_
+_Last synced: 2026-12-26 @ 386c913
 
 ## 1. What This Is (Plain English)
 - **In one sentence:** a button added to the HR website of Morocco's Ministry of Health that tells a doctor, pharmacist, nurse or technician which contests and exams are still open for them, and how many posts usually come up each year.

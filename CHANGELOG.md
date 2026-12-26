@@ -15,6 +15,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 _Changes since the last version._
 
+### Added
+- `snapshot/`: the announcements and yearly statistics of 2026-12-26, without names or links, written by the private repo's export. `(386c913)`
+
+### Removed
+- `docs/`, `tools/` and `index.html` moved to the private repository `drh-sante-docs`, because the archive will hold lists of people. `(386c913)`
+
 ---
 
 ## [v3.1.0] — 2026-12-26
