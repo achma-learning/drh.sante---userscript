@@ -100,6 +100,10 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       await fab(p).click();
       eq.equal(p.seen.length, 1, 'rien n’est lu avant le choix du métier');
       await p.locator('.choose button', { hasText: 'Médecin' }).click();
+      eq.deepEqual(await p.locator('.choose strong').allTextContents(), ['Tous les grades', 'Pas encore recruté', '1er grade : étape 1/4', 'Grade principal : étape 2/4', 'Grade exceptionnel : étape 3/4', 'Hors grade : étape 4/4']);
+      eq.equal(p.seen.length, 1, 'rien n’est lu avant le choix du grade');
+      await long(p, 'grades');
+      await p.locator('.choose button', { hasText: 'Tous les grades' }).click();
       await settled(p);
       const b = await text(p, '.brief');
       for (const s of ['2 annonces à vérifier pour « Médecin », 1 225 postes', 'épreuve le 10/01/2027, dans 15 jours', 'Dépôt clos, épreuve à venir : 1 annonce, 74 postes']) eq.ok(b.replace(/\u202f|\u00a0/g, ' ').includes(s), `${s} ← ${b}`);
@@ -115,7 +119,7 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       await fab(p).click();
       eq.equal(p.seen.length, n, 'lecture gardée : rien n’est relu');
       await p.getByRole('tab', { name: 'Liens' }).click();
-      const out = await p.locator('.links a[target=_blank]').evaluateAll((l) => l.map((a) => [a.textContent, a.rel, a.protocol]));
+      const out = await p.locator('.links:not(.gsts) a[target=_blank]').evaluateAll((l) => l.map((a) => [a.textContent, a.rel, a.protocol]));
       const ep = await p.locator('.links a[href*="concours-liste"]').evaluateAll((l) => l.map((a) => decodeURIComponent(a.search)));
       eq.deepEqual(ep.slice(0, 2), ['?stat=service_etat&corps=9911&establishment[]=16&procedure=avis',
         '?stat=etab_publics&establishment[]=593&establishment[]=63&establishment[]=61&establishment[]=53&establishment[]=68&establishment[]=246&establishment[]=616&establishment[]=759&establishment[]=763&procedure=avis']);
@@ -151,6 +155,74 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       await p.locator('.miss').waitFor({ timeout: 40000 });
       eq.ok((await p.locator('.miss').textContent()).includes('EAP_D (HTTP 404)'));
       eq.equal(await p.locator('main > .live li').count(), 2);
+    }),
+    t.test('grade : l’étape suivante est montrée, le reste est annoncé, le rapport suit', async () => {
+      const p = await start('EAP_D', { role: 'medecin' });
+      const names = () => p.locator('main > .live li strong').allTextContents();
+      const pickGrade = async (t) => { await p.locator('[data-id=mygrade]').click(); await p.locator('.choose button', { hasText: t }).click(); };
+      await fab(p).click();
+      await settled(p);
+      eq.deepEqual((await names()).sort(), ['Médecin grade exceptionnel', 'Médecin hors grade'], 'sans grade choisi, tout reste affiché');
+      eq.equal(await p.locator('.grade').count(), 0);
+      const n = p.seen.length;
+      await pickGrade('Grade principal : ');
+      eq.equal(p.seen.length, n, 'choisir un grade ne relit rien');
+      eq.deepEqual(await names(), ['Médecin grade exceptionnel'], 'l’examen porte le grade d’accès : étape 3');
+      const b = (await text(p, '.brief')).replace(/\u202f|\u00a0/g, ' ');
+      eq.ok(b.includes('Votre grade : grade principal, étape 2/4. Prochaine étape : grade exceptionnel (3/4).') && b.includes("Pour d'autres grades : 1 autre annonce à vérifier."), b);
+      eq.equal(await text(p, '[data-id=mygrade]'), 'Grade : grade principal, étape 2/4');
+      await long(p, 'grade-principal');
+      await p.getByRole('tab', { name: 'Rapport' }).click();
+      const rows = () => p.locator('main tbody th').allTextContents();
+      eq.deepEqual(await rows(), ['Médecin grade exceptionnel']);
+      const select = p.locator('select[data-id=grade]');
+      eq.equal(await select.inputValue(), 'mine');
+      const options = await select.locator('option').allTextContents();
+      eq.ok(options[0] === 'Pour votre grade : grade exceptionnel, étape 3/4' && options.includes('Médecin hors grade, étape 4/4'), options.join(' | '));
+      await select.selectOption('all');
+      eq.equal((await rows()).length, 3);
+      await p.reload();
+      await p.addScriptTag({ path: SRC });
+      await fab(p).click();
+      eq.deepEqual(await names(), ['Médecin grade exceptionnel'], 'choix gardé');
+      await pickGrade('Hors grade : ');
+      eq.deepEqual(await names(), []);
+      eq.ok((await text(p, '.grade')).includes('dernier grade'));
+      await p.getByRole('tab', { name: 'Rapport' }).click();
+      eq.equal((await rows()).length, 3, 'rien au-dessus : le rapport montre tout');
+      await p.getByRole('tab', { name: 'En ce moment' }).click();
+      await p.getByRole('button', { name: 'Voir tous les grades' }).click();
+      eq.equal((await names()).length, 2);
+      await pickGrade('Grade principal : ');
+      await p.getByRole('button', { name: /^Métier/ }).click();
+      await p.locator('.choose button', { hasText: 'Infirmier' }).click();
+      eq.deepEqual(await p.locator('main h3').allTextContents(), ['Quel est votre grade actuel ?', 'Infirmier auxiliaire', 'Infirmier ou technicien de santé']);
+      await p.locator('.choose button', { hasText: 'Pas encore recruté' }).click();
+      eq.ok((await text(p, '.grade')).includes('seuls les concours'), 'le grade de médecin est oublié');
+      eq.equal(await p.evaluate(() => localStorage.getItem('drh-concours-stats:grade')), '0');
+      eq.deepEqual(p.errors, []);
+    }),
+    t.test('GST : les 12 régions, où chacune publie, selon le choix des régions', async () => {
+      const p = await start('Accueil', { role: 'medecin', site: { ...SITE, Accueil: doc('x') } });
+      await fab(p).click();
+      await p.getByRole('tab', { name: 'Liens' }).click();
+      const items = p.locator('.gsts > li');
+      eq.equal(await items.count(), 12);
+      const all = await items.allInnerTexts();
+      eq.equal(all.filter((x) => x.includes('en service depuis')).length, 6);
+      const hrefs = await p.locator('.gsts a').evaluateAll((l) => l.map((a) => a.href));
+      for (const u of ['https://gst-tta.ma/appels-a-candidatures/', 'https://www.gst-rsk.ma/recrutement/', 'https://gst-fm.ma/annonces/']) eq.ok(hrefs.includes(u), u);
+      eq.ok(hrefs.every((u) => u.startsWith('https://')));
+      eq.equal(hrefs.filter((u) => u.includes('drh.sante.gov.ma/Pages/ConcoursRegion/')).length, 12, 'chaque région garde sa page DRH');
+      await long(p, 'gst');
+      await p.evaluate(() => localStorage.setItem('drh-concours-stats:regions', '{"list":["Fès-Meknès"],"central":true}'));
+      await p.reload();
+      await p.addScriptTag({ path: SRC });
+      await fab(p).click();
+      eq.equal(await p.locator('.gst a').getAttribute('href'), 'https://gst-fm.ma/annonces/');
+      await p.getByRole('tab', { name: 'Liens' }).click();
+      eq.deepEqual(await items.locator('strong').allTextContents(), ['Fès-Meknès']);
+      eq.deepEqual(p.errors, []);
     }),
     t.test('régions : choix gardé, annonces filtrées, le reste est annoncé', async () => {
       const exam = (g, n) => doc(table(['Date de Session', 'Date de Publication', 'Grade', 'Avis', 'Postes Ouverts', 'Résultat'], [['24/01/2027', '20/12/2026', g, '<a href="/s.pdf">Avis</a>', n, '']]));

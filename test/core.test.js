@@ -189,3 +189,18 @@ test('dates limites d’emploi-public.ma : seulement si épreuve, grade et poste
   eq.equal(new Set(C.CLOSING.map((x) => x.slice(0, 3).join('|'))).size, C.CLOSING.length, 'une ligne ambiguë donnerait une fausse date');
   for (const [session, , , end] of C.CLOSING) { const n = C.daysBetween(end, session); eq.ok(n >= 0 && n <= C.GAP_MAX, `${end} → ${session}`); }
 });
+
+test('grades : étape n/total et étape suivante', () => {
+  const of = (gradeLabel) => { const x = C.stepOf({ gradeLabel }); return x && `${x.id} ${x.n}/${C.ladderOf(x.id).steps.length}`; };
+  const cases = { 'Médecin 1er grade': 'medecin 1/4', 'Chirurgien-dentiste hors grade': 'dentiste 4/4', 'Infirmier auxiliare de deuxieme grade': 'auxiliaire 1/4', 'Infirmier Auxiliaire De Premier grade': 'auxiliaire 2/4',
+    'Infirmier(e) et technicien(e) de santé grade principal': 'infirmier 2/3', 'Technicien 4e grade': 'technicien 1/4', 'Technicien 1er grade': 'technicien 4/4', 'Adjoint technique principal': 'adjoint-technique 3/3',
+    'Administrateur 1e grade': 'administrateur 3/3', "Ingenieur d'etat 1er grade": 'ingenieur 1/4', 'Ingenieur En chef 1er grade': 'ingenieur 3/4', 'Rédacteur 2e grade': 'redacteur 3/4',
+    'Adjoint Technique 3e grade': null, 'Assistant médical grade Principal': null, 'Médecin + Pharmacien (avis commun)': null, 'Mouvement régulier': null };
+  for (const [label, want] of Object.entries(cases)) eq.equal(of(label), want, label);
+  const see = (kind, gradeLabel, mine) => C.forGrade({ kind, gradeLabel }, mine);
+  const tech3 = { id: 'technicien', n: 2 };
+  eq.ok(see('eap', 'Technicien 2e grade', tech3) && !see('eap', 'Technicien 1er grade', tech3) && !see('eap', 'Technicien 3e grade', tech3));
+  eq.ok(!see('concours', 'Technicien 4e grade', tech3) && see('concours', 'Adjoint Technique 2e grade', tech3), 'concours d’un autre corps : toujours montré');
+  eq.ok(see('avancement', 'Assistant médical grade Principal', tech3), 'grade inconnu : dans le doute, on montre');
+  eq.ok(see('mutation', 'Mouvement régulier', tech3) && !see('mutation', 'Mouvement régulier', { n: 0 }) && see('concours', 'Technicien 4e grade', { n: 0 }));
+});

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DRH Santé – Assistant et statistiques
 // @namespace    drh-concours-stats
-// @version      3.2.0
+// @version      3.3.0
 // @description  Assistant pour les professionnels de santé sur le site de la DRH : ce qui est ouvert en ce moment pour votre métier, statistiques par rubrique, accès rapides et guide.
 // @homepageURL  https://github.com/achma-learning/drh.sante---userscript
 // @updateURL    https://raw.githubusercontent.com/achma-learning/drh.sante---userscript/main/drh-concours-stats.user.js
@@ -241,6 +241,54 @@ const Core = (() => {
     if (corps === 'Médical') return !byGrade;
     if (corps !== 'Administratif et technique' || !byGrade) return true;
     return (role === 'technicien') === /technicien|adjoints? technique/.test(text);
+  }
+
+  /**
+   * Échelles de grades, du premier au dernier : [identifiant, métier, nom, reconnaissance, grades [mot, niveau]].
+   * Sources : décrets 2-99-651 (médecins, pharmaciens, dentistes), 2-17-535 (infirmiers et techniciens de santé), 2-05-72 (techniciens),
+   * 2-10-452 et 2-10-453 (adjoints), 2-06-377 (administrateurs), 2-11-471 (ingénieurs, architectes). Rédacteurs et infirmiers auxiliaires :
+   * grilles de salaires publiées et examens du site. L'ordre des lignes compte : « infirmier auxiliaire » avant « infirmier ».
+   */
+  const MED = [['1er grade', '1'], ['grade principal', 'principal'], ['grade exceptionnel', 'exceptionnel'], ['hors grade', 'hors']];
+  const CHIEF = (name) => [['1er grade', '1'], ['grade principal', 'principal'], [`${name} en chef 1er grade`, 'chef1'], [`${name} en chef grade principal`, 'chefprincipal']];
+  const LADDERS = [
+    ['medecin', 'medecin', 'Médecin', PROFS[0][2], MED],
+    ['pharmacien', 'pharmacien', 'Pharmacien', PROFS[1][2], MED],
+    ['dentiste', 'dentiste', 'Chirurgien-dentiste', PROFS[2][2], MED],
+    ['auxiliaire', 'infirmier', 'Infirmier auxiliaire', /infirmier.*auxil/, [['2e grade', '2'], ...MED.slice(0, 3)]],
+    ['infirmier', 'infirmier', 'Infirmier ou technicien de santé', /infirmier|techniciens?(\(ne?\))?(\(e\))? de sante|sages?.femmes?/, MED.slice(0, 3)],
+    ['adjoint-technique', 'technicien', 'Adjoint technique', /adjoints? technique/, [['2e grade', '2'], ...MED.slice(0, 2)]],
+    ['technicien', 'technicien', 'Technicien', /technicien/, [['4e grade', '4'], ['3e grade', '3'], ['2e grade', '2'], ['1er grade', '1']]],
+    ['administrateur', 'administratif', 'Administrateur', /administrateur/, [['3e grade', '3'], ['2e grade', '2'], ['1er grade', '1']]],
+    ['ingenieur', 'administratif', "Ingénieur d'État", /ingenieur/, CHIEF('ingénieur')],
+    ['architecte', 'administratif', 'Architecte', /architecte/, CHIEF('architecte')],
+    ['redacteur', 'administratif', 'Rédacteur', /redacteur/, [['4e grade', '4'], ['3e grade', '3'], ['2e grade', '2'], ['1er grade', '1']]],
+    ['adjoint-administratif', 'administratif', 'Adjoint administratif', /adjoints? admini?strati/, [['2e grade', '2'], ...MED.slice(0, 2)]],
+  ].map(([id, role, name, re, steps]) => ({ id, role, name, re, steps }));
+  const ladderOf = (id) => LADDERS.find((l) => l.id === id);
+  /** Place du grade écrit sur la ligne : { id, n } (n commence à 1). `null` : avis commun, ou grade inconnu ou supprimé. */
+  function stepOf(r) {
+    const s = norm(r.gradeLabel);
+    if (PROFS.filter(([, , re]) => re.test(s)).length > 1) return null;
+    const ladder = LADDERS.find((l) => l.re.test(s));
+    if (!ladder) return null;
+    const num = s.match(/\b([1-4])\s?(er|ere|e|eme|nd)\b/)?.[1] || (/\bpremiere?\b/.test(s) ? '1' : /\b(deuxieme|seconde?)\b/.test(s) ? '2' : /\btroisieme\b/.test(s) ? '3' : /\bquatrieme\b/.test(s) ? '4' : '');
+    const level = /\bhors.grade\b/.test(s) ? 'hors' : /\bexceptionnel/.test(s) ? 'exceptionnel' : /\bprincipal/.test(s) ? 'principal' : num;
+    const n = ladder.steps.findIndex((x) => x[1] === (/\ben chef\b/.test(s) ? `chef${level}` : level)) + 1;
+    return n ? { id: ladder.id, n } : null;
+  }
+  /**
+   * La ligne concerne-t-elle une personne qui a ce grade ? `mine` : { id, n }, ou { n: 0 } avant le recrutement, ou null sans choix.
+   * Examens et avancements portent le grade d'ACCÈS : on garde l'étape suivante. Concours : même corps, seulement au-dessus. Dans le doute, on montre.
+   */
+  function forGrade(r, mine) {
+    if (!mine) return true;
+    if (!mine.n) return r.kind === 'concours';
+    if (r.kind === 'mutation' || r.kind === 'responsabilite') return true;
+    const step = stepOf(r);
+    if (!step) return true;
+    if (r.kind === 'concours') return step.id !== mine.id || step.n > mine.n;
+    return step.id === mine.id && step.n === mine.n + 1;
   }
 
   /* ---------- rubriques ----------
@@ -807,7 +855,7 @@ const Core = (() => {
     return '\ufeff' + [head, ...body].map((l) => l.map(esc).join(';')).join('\r\n');
   }
 
-  return { GAP_MAX, CLOSING, CLOSING_READ, closingOf, RECENT, PROFILES, NO_CORPS, CENTRAL, LINKS, REGION_NAMES: REGIONS.map((x) => x[0]), ROLE_CORPS, nextScreen, related, fullPage, historyCorps, shortTables, fullYears, yearIsClosed, detailOf, hubLinks, originOf, pageKey, fileName, setOrigins, forRole, inRegions, trend, yearStats, reliability, profileOf, corpsOf, decode, STATUS, NO_REGION, MONTHS, clean, norm, textOf, parseDate, parsePosts,
+  return { GAP_MAX, CLOSING, CLOSING_READ, closingOf, RECENT, PROFILES, NO_CORPS, CENTRAL, LINKS, REGION_NAMES: REGIONS.map((x) => x[0]), ROLE_CORPS, nextScreen, related, fullPage, historyCorps, shortTables, fullYears, yearIsClosed, detailOf, hubLinks, originOf, pageKey, fileName, setOrigins, forRole, LADDERS, ladderOf, stepOf, forGrade, inRegions, trend, yearStats, reliability, profileOf, corpsOf, decode, STATUS, NO_REGION, MONTHS, clean, norm, textOf, parseDate, parsePosts,
     findRegion, pageRegion, classify, parseDoc, isPaged, dedupe, statusOf, daysBetween, todayMorocco,
     yearOf, report, toCsv, safeUrl };
 })();
@@ -930,12 +978,23 @@ function epLinks(role, regions = []) {
     ...(role ? corps.map(([n, c]) => [`Provinces et communes : ${n}`, url({ stat: 'collec', ...by(c) }), 'souvent un poste à la fois']) : []),
   ];
 }
-/** Régions passées au groupement sanitaire territorial (GST), qui recrute lui-même, et la page où il publie quand on la connaît. */
+const epEmployer = (...ids) => `${EP}${new URLSearchParams([['stat', 'etab_publics'], ...ids.map((x) => ['establishment[]', x])])}`;
+/**
+ * Groupements sanitaires territoriaux (GST) : ils recrutent et organisent leurs propres examens, à la place de la DRH.
+ * Région → [début, liens]. Sans début : le GST n'a pas encore commencé (relevé de décembre 2026). Les sites ont été lus le 26/12/2026.
+ * « emploi-public.ma » seul : aucun site du GST trouvé. Quand un GST ouvre son site, ajouter son adresse ici.
+ */
+const GST_READ = '2026-12-26';
 const GST = {
-  'Tanger-Tétouan-Al Hoceïma': 'https://gst-tta.ma/appels-a-candidatures/',
-  'Rabat-Salé-Kénitra': 'https://www.gst-rsk.ma/recrutement/',
-  'Fès-Meknès': `${EP}stat=etab_publics&establishment%5B%5D=63`,
-  'Casablanca-Settat': null, 'Souss-Massa': null, 'Laâyoune-Sakia El Hamra': null,
+  'Tanger-Tétouan-Al Hoceïma': ['2025', [['Annonces et examens', 'https://gst-tta.ma/appels-a-candidatures/'], ['Site', 'https://gst-tta.ma/'], ['emploi-public.ma', epEmployer(593)]]],
+  'Rabat-Salé-Kénitra': ['août 2026', [['Recrutement', 'https://www.gst-rsk.ma/recrutement/'], ["Examens d'aptitude", 'https://www.gst-rsk.ma/examens-aptitude-professionnelle/'], ['Site', 'https://www.gst-rsk.ma/']]],
+  'Souss-Massa': ['août 2026', [['emploi-public.ma', epEmployer(616, 763)]]],
+  'Laâyoune-Sakia El Hamra': ['août 2026', [['emploi-public.ma', epEmployer(759)]]],
+  'Fès-Meknès': ['septembre 2026', [['Annonces et examens', 'https://gst-fm.ma/annonces/'], ['Site', 'https://gst-fm.ma/'], ['emploi-public.ma', epEmployer(63)]]],
+  'Casablanca-Settat': ['septembre 2026', [['emploi-public.ma', epEmployer(53)]]],
+  'Marrakech-Safi': ['', [['CHU, emploi-public.ma', epEmployer(68)]]],
+  "L'Oriental": ['', [['CHU, emploi-public.ma', epEmployer(246)]]],
+  'Béni Mellal-Khénifra': ['', []], 'Drâa-Tafilalet': ['', []], 'Guelmim-Oued Noun': ['', []], 'Dakhla-Oued Ed-Dahab': ['', []],
 };
 
 /** Métiers proposés : identifiant → nom, précision. */
@@ -954,7 +1013,7 @@ function startApp() {
   if (document.getElementById('drh-stats-host') || !document.body || document.contentType !== 'text/html') return;
 
   const HERE = location.href.split(/[?#]/)[0];
-  const VERSION = '3.2.0';
+  const VERSION = '3.3.0';
   const P = Core.profileOf(HERE); // null hors des rubriques : l'assistant fonctionne quand même, sans rapport
   const T = P && TEXTS[P.id];
   const CACHE = `drh-concours-stats:v3:${P?.id}`;
@@ -967,7 +1026,7 @@ function startApp() {
   let hub = isConcours ? Core.hubLinks(document, HERE) : null;
   const today = Core.todayMorocco();
   const thisYear = +today.slice(0, 4);
-  const state = { rows: [], scope: 'page', grade: 'all', role: null, regions: [], central: true, asking: '', region: '', view: '', loaded: '', tab: 'now',
+  const state = { rows: [], scope: 'page', grade: '', role: null, mine: null, regions: [], central: true, asking: '', region: '', view: '', loaded: '', tab: 'now',
     paged: false, failed: [], empty: [], pages: 1, busy: '', note: '', open: false,
     later: [], short: [], read: [] }; // historiques non lus, tableaux coupés par le site, adresses déjà lues
 
@@ -976,11 +1035,29 @@ function startApp() {
   try { const v = localStorage.getItem(ROLE_KEY); if (v !== null && v in ROLES) state.role = v; } catch (_) { /* stockage refusé */ }
   function setRole(v) {
     state.role = v;
-    state.asking = '';
-    state.grade = 'all';
+    state.asking = v ? 'grade' : ''; // le grade se demande juste après le métier
+    if (state.mine?.id && Core.ladderOf(state.mine.id).role !== v || !v) saveGrade(null);
+    state.grade = '';
     try { localStorage.setItem(ROLE_KEY, v); } catch (_) { /* le choix vaut pour cette page */ }
     settle();
   }
+
+  /* ---------- réglage du grade actuel : « medecin:2 », « 0 » avant le recrutement, rien = tous ---------- */
+  const GRADE_KEY = 'drh-concours-stats:grade';
+  try {
+    const [id, n] = (localStorage.getItem(GRADE_KEY) || '').split(':');
+    const ladder = Core.ladderOf(id);
+    if (state.role && id === '0') state.mine = { n: 0 };
+    else if (state.role && ladder?.role === state.role && ladder.steps[n - 1]) state.mine = { id, n: +n };
+  } catch (_) { /* stockage refusé */ }
+  function saveGrade(mine) {
+    state.mine = mine;
+    state.grade = '';
+    try { if (mine) localStorage.setItem(GRADE_KEY, mine.n ? `${mine.id}:${mine.n}` : '0'); else localStorage.removeItem(GRADE_KEY); } catch (_) { /* le choix vaut pour cette page */ }
+  }
+  const stepName = (id, n) => Core.ladderOf(id).steps[n - 1]?.[0];
+  const stepText = (x) => (x ? `étape ${x.n}/${Core.ladderOf(x.id).steps.length}` : '');
+  const shortGrade = () => (!state.mine ? 'tous' : state.mine.n ? `${stepName(state.mine.id, state.mine.n)}, ${stepText(state.mine)}` : 'pas encore recruté');
   const settle = () => { render(); body.scrollTop = 0; body.focus(); start(); };
 
   /* ---------- réglage des régions : liste vide = toutes ---------- */
@@ -995,8 +1072,8 @@ function startApp() {
   }
   const allRegions = () => !state.regions.length && state.central;
   const shortRegions = () => (state.regions.length === 1 ? state.regions[0] : state.regions.length ? `${state.regions.length} sur ${Core.REGION_NAMES.length}` : 'toutes');
-  /** Annonces du métier et des régions choisis. */
-  const mineOnly = (r) => Core.forRole(r, state.role) && Core.inRegions(r, state.regions, state.central);
+  /** Annonces du métier, du grade et des régions choisis. */
+  const mineOnly = (r) => Core.forRole(r, state.role) && Core.inRegions(r, state.regions, state.central) && Core.forGrade(r, state.mine);
 
   /* ---------- petits outils ---------- */
   const nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 });
@@ -1309,8 +1386,12 @@ function startApp() {
   /** Une page de région ou du niveau central a été ouverte exprès : le choix des régions ne la vide pas. */
   const inPlace = (r) => (isConcours && state.scope === 'page' && !!(Core.pageRegion(HERE) || Core.originOf(HERE, hub))) || Core.inRegions(r, state.regions, state.central);
   const inScope = (r) => (!state.region || r.region === state.region) && (!state.view || r.origin === state.view) && inPlace(r);
-  const visible = () => state.rows.filter((r) => inScope(r) && Core.forRole(r, state.role)
-    && (state.grade === 'all' || r.gradeKey === state.grade));
+  /** « Pour votre grade » n'a de sens que là où les lignes portent un grade d'accès, et s'il reste une étape au-dessus. */
+  const mineRows = () => (state.mine?.n && /^(eap|avancement)$/.test(P?.id) ? state.rows.filter((r) => Core.stepOf(r) && Core.forRole(r, state.role) && Core.forGrade(r, state.mine)) : []);
+  /** Filtre de grade affiché : le choix fait à la main, sinon celui du grade actuel, sinon tout. */
+  const gradePick = () => state.grade || (mineRows().length ? 'mine' : 'all');
+  const visible = () => { const g = gradePick(); return state.rows.filter((r) => inScope(r) && Core.forRole(r, state.role)
+    && (g === 'all' || (g === 'mine' ? Core.forGrade(r, state.mine) : r.gradeKey === g))); };
 
   /* ---------- blocs ---------- */
   const tile = (label, value, note) => h('div', { class: 'tile' },
@@ -1483,24 +1564,34 @@ function startApp() {
     const listed = Core.statusOf(r, today) === 'listed';
     const end = Core.closingOf(r);
     const posts = Core.PROFILES.find((x) => x.id === r.kind).posts;
-    const out = (href, text) => href && h('a', { href, target: '_blank', rel: 'noopener' }, text);
+    const open = (href, text) => href && out(href, text);
     return h('li', null,
-      h('div', null, h('strong', null, r.gradeLabel), r.region !== Core.NO_REGION && !/^(eap|avancement)$/.test(r.kind) && ` · ${r.region}`, mixed && isNew(r) && h('span', { class: 'new' }, 'Nouveau')),
+      h('div', null, h('strong', null, r.gradeLabel), Core.stepOf(r) && h('span', { class: 'hint' }, ` ${stepText(Core.stepOf(r))}`), r.region !== Core.NO_REGION && !/^(eap|avancement)$/.test(r.kind) && ` · ${r.region}`, mixed && isNew(r) && h('span', { class: 'new' }, 'Nouveau')),
       (mixed || r.title) && h('div', { class: 'hint' }, [mixed && X.short, r.title].filter(Boolean).join(' · ')),
       h('div', { class: 'meta' }, !listed && chip(r),
         posts && h('span', null, r.posts === null ? 'postes : ?' : plural(r.posts, 'poste')),
         h('span', null, end && !listed ? `dépôt jusqu'au ${frDate(end.date)}, ${X.date} ${frDate(r.session)}` : `${X.date} ${frDate(r.session)}${r.session > today ? ` (dans ${Core.daysBetween(today, r.session)} j)` : ''}`),
-        listed && out(r.listHref, 'Liste des candidats'),
-        out(r.href, listed ? 'Avis' : "Ouvrir l'avis"),
-        !listed && out(end?.href, 'Fiche emploi-public.ma')));
+        listed && open(r.listHref, 'Liste des candidats'),
+        open(r.href, listed ? 'Avis' : "Ouvrir l'avis"),
+        !listed && open(end?.href, 'Fiche emploi-public.ma')));
   }
   const closingNote = `Les dates limites viennent d'emploi-public.ma (relevé du ${frDate(Core.CLOSING_READ)}). Sans date affichée, le statut est une estimation. Seul l'avis fait foi.`;
-  /** Le site de la DRH ne montre pas les concours des GST : le dire là où la région choisie est concernée. */
+  /** Le site de la DRH ne montre pas ce que publient les GST : le dire là où la région choisie est concernée. */
+  const out = (href, text) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
   const gstNote = () => {
-    const names = Object.keys(GST).filter((n) => Core.inRegions({ region: n }, state.regions));
-    return names.length > 0 && h('p', { class: 'hint' }, `Dans ${names.length > 1 ? 'ces régions' : 'cette région'}, le groupement sanitaire (GST) recrute aussi lui-même, et ses concours ne sont pas sur ce site : `,
-      names.map((n, i) => [i > 0 && ', ', GST[n] ? h('a', { href: GST[n], target: '_blank', rel: 'noopener noreferrer' }, n) : n]), '.');
+    const names = Object.keys(GST).filter((n) => GST[n][0] && Core.inRegions({ region: n }, state.regions));
+    return names.length > 0 && h('p', { class: 'hint gst' }, `Dans ${names.length > 1 ? 'ces régions' : 'cette région'}, le groupement sanitaire (GST) publie aussi ses propres concours et examens, absents de ce site : `,
+      names.map((n, i) => [i > 0 && ', ', out(GST[n][1][0][1], n)]), '.');
   };
+  const drhPage = (region) => Core.PROFILES[0].now.map(pageUrl).find((u) => Core.pageRegion(u) === region);
+  /** Les 12 GST, ou ceux des régions choisies : où chaque région publie aujourd'hui. */
+  const gstList = () => [
+    h('h3', null, 'Groupements sanitaires (GST), région par région'),
+    h('p', { class: 'hint' }, `Le recrutement passe peu à peu de la DRH aux GST. Pour l'instant, regardez les deux. Relevé du ${frDate(GST_READ)}.`),
+    h('ul', { class: 'links gsts' }, Object.entries(GST).filter(([n]) => Core.inRegions({ region: n }, state.regions)).map(([n, [since, links]]) => h('li', null, h('strong', null, n),
+      h('span', { class: 'hint' }, since ? ` GST en service depuis ${since}${links.length > 1 ? '' : ', site propre non trouvé'}` : ' GST pas encore en service'),
+      h('div', null, [...links, ['Page DRH', drhPage(n)]].map(([t, u], i) => [i > 0 && ' · ', out(u, t)]))))),
+  ];
 
   /* ---------- assistant : ce qui est d'actualité, toutes rubriques confondues ---------- */
   const NOW_KEY = 'drh-concours-stats:now:v3';
@@ -1581,9 +1672,21 @@ function startApp() {
   const onSection = () => !!P && (state.tab === 'report' || state.tab === 'data');
   const shortRole = () => (state.role ? ROLES[state.role][0].split(/ ou |, /)[0] : 'tous');
 
+  /** « Votre grade : étape 2/4 », et la marche suivante. */
+  function gradeLine() {
+    const m = state.mine;
+    if (!m) return false;
+    if (!m.n) return h('p', { class: 'grade' }, 'Pas encore recruté : seuls les concours sont affichés.');
+    const next = stepName(m.id, m.n + 1);
+    return h('p', { class: 'grade' }, 'Votre grade : ', h('strong', null, `${stepName(m.id, m.n)}, ${stepText(m)}`),
+      next ? `. Prochaine étape : ${next} (${m.n + 1}/${Core.ladderOf(m.id).steps.length}).` : ". C'est le dernier grade de votre corps : il n'y a plus d'examen d'aptitude à passer.");
+  }
+
   function tabNow() {
     const mine = now.rows.filter(mineOnly);
-    const away = now.rows.filter((r) => isLive(r) && Core.forRole(r, state.role) && !mineOnly(r)).length; // cachées par le choix des régions
+    const near = now.rows.filter((r) => isLive(r) && Core.forRole(r, state.role));
+    const away = near.filter((r) => !Core.inRegions(r, state.regions, state.central)).length; // cachées par le choix des régions
+    const other = near.filter((r) => Core.inRegions(r, state.regions, state.central) && !Core.forGrade(r, state.mine)).length; // cachées par le grade
     const order = (r) => (r.session >= today ? r.session : `9${r.session}`);
     const pickOf = (f) => mine.filter(f).sort((a, b) => order(a).localeCompare(order(b)));
     const live = pickOf(isLive);
@@ -1601,6 +1704,9 @@ function startApp() {
           : h('p', null, empty ? (now.busy ? 'Je lis les cinq rubriques et les 12 régions. Les annonces apparaissent ici au fur et à mesure.' : 'Rien à afficher pour le moment.') : `Rien d'ouvert repéré${role}${now.busy ? " pour l'instant" : ''}.`),
         next && h('p', null, 'La plus proche : ', h('strong', null, next.gradeLabel), `, ${TEXTS[next.kind].date} ${frDate(next.session)}${next.session > today ? `, dans ${plural(Core.daysBetween(today, next.session), 'jour')}` : ", aujourd'hui"}.`),
         listed.length > 0 && h('p', null, `Dépôt clos, épreuve à venir : ${plural(listed.length, 'annonce')}${posts(listed) ? `, ${plural(posts(listed), 'poste')}` : ''}.`),
+        gradeLine(),
+        other > 0 && h('p', { class: 'hint' }, `Pour d'autres grades : ${plural(other, 'autre annonce', 'autres annonces')} à vérifier. `,
+          h('button', { class: 'link', 'data-id': 'anygrade', onclick: () => { saveGrade(null); settle(); } }, 'Voir tous les grades')),
         away > 0 && h('p', { class: 'hint' }, `Hors de votre choix de régions : ${plural(away, 'autre annonce', 'autres annonces')} à vérifier. `,
           h('button', { class: 'link', 'data-id': 'everywhere', onclick: () => { setRegions([], true); settle(); } }, 'Tout afficher')),
         h('div', { class: 'row' }, h('button', { 'data-id': 'refresh', disabled: now.busy, onclick: () => scan(true) }, now.busy ? 'Lecture en cours…' : 'Actualiser'))),
@@ -1623,7 +1729,7 @@ function startApp() {
         const last = own.map(dated).sort().pop();
         const url = pageUrl(p.now[0]);
         return h('a', { class: 'card', href: `${url}#drh-stats`, onclick: (e) => { if (p === P) { e.preventDefault(); goTab('report'); } } },
-          h('strong', null, TEXTS[p.id].heading), h('span', null, n ? `${num(n)} à vérifier` : own.length ? "Rien d'ouvert" : now.busy ? 'Lecture…' : 'Aucune donnée'),
+          h('strong', null, TEXTS[p.id].heading), h('span', null, n ? `${num(n)} à vérifier` : own.length ? "Rien d'ouvert" : state.mine && now.rows.some((r) => r.kind === p.id && Core.forRole(r, state.role)) ? 'Rien pour votre grade' : now.busy ? 'Lecture…' : 'Aucune donnée'),
           h('span', { class: 'hint' }, last ? `Dernier avis : ${frDate(last)}` : 'Voir la page'));
       })),
       h('p', { class: 'hint' }, 'Chaque carte ouvre la rubrique et ses statistiques : postes par an, année typique, tendance.'),
@@ -1650,7 +1756,7 @@ function startApp() {
       h('h3', null, 'Chercher sur emploi-public.ma'),
       h('ul', { class: 'links' }, epLinks(state.role, state.regions).map(([n, u, note]) => row(u, n, note, true))),
       h('p', { class: 'hint' }, 'Sur ce site, choisissez le corps plutôt que d\'écrire un mot-clé : un mot-clé ne trouve rien dans les concours du ministère.'),
-      gstNote(),
+      gstList(),
       h('h3', null, 'Sites officiels utiles'),
       h('ul', { class: 'links' }, sites().map(([n, u, note]) => row(u, n, note, true))),
     ];
@@ -1743,7 +1849,7 @@ function startApp() {
   function diagnostic() {
     const page = (f) => `${fileOf(f.url)} : ${f.why}${f.at ? `, copie du ${new Date(f.at).toLocaleDateString('fr-FR')}` : ''}`;
     return [`Assistant DRH ${VERSION}, ${new Date().toISOString()}`, `Page : ${location.pathname}`, `Navigateur : ${navigator.userAgent}`,
-      `Métier : ${state.role || 'tous'}. Régions : ${state.regions.join(', ') || 'toutes'}${state.central ? '' : ', sans la centrale'}`,
+      `Métier : ${state.role || 'tous'}. Grade : ${shortGrade()}. Régions : ${state.regions.join(', ') || 'toutes'}${state.central ? '' : ', sans la centrale'}`,
       `En ce moment : ${now.at ? new Date(now.at).toISOString() : 'jamais lu'}, ${now.rows.length} annonces gardées`,
       ...Object.entries(now.log || {}).map(([f, n]) => `  ${f} : ${n} lignes`), ...now.failed.map((f) => `  ÉCHEC ${page(f)}`),
       ...(P ? [`Rubrique ${P.id} (${state.scope}) : ${state.pages} pages, ${state.rows.length} lignes${state.paged ? ', écrans suivants manquants' : ''}`,
@@ -1777,6 +1883,7 @@ function startApp() {
       h('h3', null, "Utiliser l'assistant"),
       h('ol', { class: 'steps' }, [
         ['En ce moment', "Tout ce qui est d'actualité pour votre métier, dans les cinq rubriques et les 12 régions. Le plus proche est en haut."],
+        ['Votre grade', "Le bouton « Grade » en haut garde les examens et avancements de l'étape suivante. Dans le rapport, le filtre « Grade » permet d'en voir un autre."],
         ['Vos régions', 'Le bouton « Régions » en haut limite les annonces, le rapport et les données aux régions cochées.'],
         ["Ouvrez l'avis", "Conditions, pièces et date limite n'y sont écrites que là."],
         ['Revenez voir', `Le bouton affiche le nombre d'annonces à vérifier. La lecture est gardée ${CACHE_MS / 3600000} heures dans votre navigateur ; « Actualiser » la refait.`],
@@ -1824,6 +1931,23 @@ function startApp() {
       h('div', { class: 'choose' }, Object.entries(ROLES).sort((a, b) => !a[0] - !b[0]).map(([k, [name, note]]) =>
         h('button', { 'aria-pressed': String(state.role === k), onclick: () => setRole(k) }, h('strong', null, name), h('span', { class: 'hint' }, note)))),
     ];
+  }
+
+  /** Une échelle par corps du métier choisi. « Étape » compte les grades, pas les échelons. */
+  function gradeChooser() {
+    const same = (id, n) => String(!!state.mine && state.mine.id === id && state.mine.n === n);
+    const button = (mine, name, note, on) => h('button', { 'aria-pressed': on, onclick: () => { saveGrade(mine); state.asking = ''; settle(); } }, h('strong', null, name), h('span', { class: 'hint' }, note));
+    const own = Core.LADDERS.filter((l) => l.role === state.role);
+    return [
+      h('h3', null, 'Quel est votre grade actuel ?'),
+      h('p', { class: 'hint' }, "Le panneau montrera les examens et avancements de l'étape suivante. « Étape 2/4 » veut dire : deuxième grade sur les quatre de votre corps. Ce n'est pas l'échelon."),
+      h('div', { class: 'choose' },
+        button(null, 'Tous les grades', 'Sans filtre de grade', String(!state.mine)),
+        button({ n: 0 }, 'Pas encore recruté', 'Seulement les concours', String(state.mine?.n === 0))),
+      own.map((l) => [own.length > 1 && h('h3', null, l.name),
+        h('div', { class: `choose${own.length > 1 ? '' : ' more'}` }, l.steps.map(([name], i) => button({ id: l.id, n: i + 1 }, `${cap(name)} : étape ${i + 1}/${l.steps.length}`,
+          l.steps[i + 1] ? `Prochaine étape : ${l.steps[i + 1][0]}` : 'Dernier grade du corps', same(l.id, i + 1))))]),
+    ].flat(Infinity);
   }
 
   /** Chaque case est prise en compte tout de suite ; le nombre d'annonces à vérifier aide à choisir. */
@@ -1896,7 +2020,7 @@ main{overflow:auto;padding:16px 18px 40px;flex:1} main:focus{outline:none} main>
 .tick{display:flex;align-items:center;gap:9px;min-height:42px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer} .tick:hover{background:var(--soft)} .tick:has(input:checked){border-color:var(--act)} .tick input{width:18px;height:18px;flex:none;margin:0;accent-color:var(--act)} .tick .hint{margin-left:auto;white-space:nowrap}
 .link{border:0;background:none;padding:0;min-height:0;color:var(--act);font-size:13px;text-decoration:underline} button.main{border-color:var(--act);font-weight:600}
 textarea{box-sizing:border-box;width:100%;margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);font:12px/1.5 ui-monospace,monospace}
-.choose{display:grid;gap:10px} .choose button{display:grid;gap:2px;text-align:left;padding:14px 16px}
+.choose{display:grid;gap:10px} .choose.more{margin-top:10px} .choose button{display:grid;gap:2px;text-align:left;padding:14px 16px}
 .tile{background:var(--soft);border-radius:10px;padding:11px 13px}
 .lab,.note,.hint{color:var(--ink2);font-size:13px} .val{font-size:26px;font-weight:650;line-height:1.25}
 .scroll{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:14px}
@@ -1961,9 +2085,9 @@ details{border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin-
     const keepFocus = shadow.activeElement?.dataset?.id;
     const section = onSection();
     const title = section ? T.heading : 'Assistant DRH';
-    const grades = [...new Map(state.rows.filter((r) => inPlace(r) && Core.forRole(r, state.role)).map((r) => [r.gradeKey, r.gradeLabel]))].sort((a, b) => a[1].localeCompare(b[1], 'fr'));
+    const grades = [...new Map(state.rows.filter((r) => inPlace(r) && Core.forRole(r, state.role)).map((r) => [r.gradeKey, `${r.gradeLabel}${Core.stepOf(r) ? `, ${stepText(Core.stepOf(r))}` : ''}`]))].sort((a, b) => a[1].localeCompare(b[1], 'fr'));
     const regions = [...new Set(state.rows.filter((r) => (!state.view || r.origin === state.view) && inPlace(r) && Core.forRole(r, state.role)).map((r) => r.region))].filter((x) => x !== Core.CENTRAL).sort((a, b) => a.localeCompare(b, 'fr'));
-    if (state.grade !== 'all' && !grades.some((g) => g[0] === state.grade)) state.grade = 'all';
+    if (!/^(all|mine)$/.test(state.grade) && !grades.some((g) => g[0] === state.grade) || (state.grade === 'mine' && !mineRows().length)) state.grade = '';
     if (state.region && !regions.includes(state.region)) state.region = '';
     const pick = (id, label, val, opts, set) => h('select', { 'data-id': id, 'aria-label': label, onchange: (e) => { set(e.target.value); render(); } },
       opts.map(([v, t]) => h('option', { value: v, selected: v === val }, t)));
@@ -1973,20 +2097,21 @@ details{border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin-
     const close = h('button', { 'data-id': 'close', onclick: () => toggle(false) }, 'Fermer');
     if (asking) {
       head.replaceChildren(h('div', { class: 'top solo' }, h('h2', null, title), close));
-      body.replaceChildren(...(state.role === null || state.asking === 'role' ? roleChooser() : regionChooser()).filter(Boolean));
+      body.replaceChildren(...(state.role === null || state.asking === 'role' ? roleChooser() : state.asking === 'grade' ? gradeChooser() : regionChooser()).filter(Boolean));
       return;
     }
     head.replaceChildren(
       h('div', { class: 'top' }, h('h2', null, title), close),
       h('div', { class: 'acts' },
         h('button', { 'data-id': 'role', title: 'Changer de métier', onclick: () => ask('role') }, `Métier : ${shortRole()}`),
+        state.role && h('button', { 'data-id': 'mygrade', title: 'Choisir votre grade actuel', onclick: () => ask('grade') }, `Grade : ${shortGrade()}`),
         h('button', { 'data-id': 'regions', title: 'Choisir les régions', onclick: () => ask('regions') }, `Régions : ${shortRegions()}`)),
       h('div', { class: 'hint', 'aria-live': 'polite' }, !section ? (state.tab === 'now' ? nowLine() : '') : state.busy || state.note || (all ? `${state.view ? VIEWS[state.view] : 'Toute la rubrique'} : ${plural(state.pages, 'page')} ${state.pages >= 2 ? 'lues' : 'lue'}${isConcours && state.view !== 'central' && state.regionsRead ? `, ${state.regionsRead} régions sur ${Core.REGION_NAMES.length}` : ''}` : `Cette page${isConcours && (Core.pageRegion(HERE) || Core.originOf(HERE, hub)) ? ` : ${Core.pageRegion(HERE) || VIEWS[Core.originOf(HERE, hub)]}` : ' seulement'}${state.pages > 1 ? ', historique compris' : ''}`)),
       section ? h('div', { class: 'row' },
         isConcours && all && pick('view', 'Organisateur', state.view, Object.entries(VIEWS), (v) => {
           if (state.loaded && state.loaded !== v) readAll(false, v); else state.view = v; // autre vue pas encore lue : on la lit
         }),
-        grades.length > 1 && pick('grade', T.group, state.grade, [['all', T.allGroups], ...grades], (v) => { state.grade = v; }),
+        grades.length > 1 && pick('grade', T.group, gradePick(), [...(mineRows().length ? [['mine', `Pour votre grade : ${stepName(state.mine.id, state.mine.n + 1)}, étape ${state.mine.n + 1}/${Core.ladderOf(state.mine.id).steps.length}`]] : []), ['all', T.allGroups], ...grades], (v) => { state.grade = v; }),
         regions.length > 1 && pick('region', T.facet, state.region, [['', state.regions.length && regions.some((r) => Core.REGION_NAMES.includes(r)) ? 'Vos régions' : T.allFacets], ...regions.map((r) => [r, r])], (v) => { state.region = v; }),
         (isConcours || SEEDS.length > 1) && h('button', { 'data-id': 'scope', disabled: !!state.busy, onclick: () => readAll(all, all ? state.loaded : '') }, all ? 'Actualiser' : T.readAll),
         all && h('button', { 'data-id': 'page', disabled: !!state.busy, onclick: () => { readPage(); render(); readLater(); } }, 'Cette page')) : '',

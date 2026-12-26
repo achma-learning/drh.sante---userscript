@@ -12,7 +12,7 @@ _The panel on sample pages saved on 26 December 2026. The interface is in French
 
 The official site announces contests, promotion exams, transfers and management posts on about 70 separate pages, and its tables never show when applications close. This userscript reads those pages for you and sorts them for your profession: doctor, pharmacist, nurse or health technician, technician, dentist, administrative staff.
 
-It runs in your browser, on that site only. It has no account, no server and no dependency, and it sends nothing anywhere. Your profession and regions stay in your browser.
+It runs in your browser, on that site only. It has no account, no server and no dependency, and it sends nothing anywhere. Your profession, grade and regions stay in your browser.
 
 [`snapshot/`](./snapshot/STATS.md) keeps the figures the site showed on 26 December 2026: 583 announcements and the posts per year, without any name. Old pages disappear, so this is the memory.
 
@@ -56,6 +56,8 @@ Dépôt clos, épreuve à venir : 1 annonce, 74 postes.
 
 So two exams need a quick look at their notice, and one contest no longer takes applications, because its candidate list is already out.
 
+"Grade" asks for your current grade and shows its place in your staff group, such as "étape 2/4". The panel then keeps the exams for the next grade, because the site lists each exam under the grade it leads to. It always says how many notices it left out.
+
 "Régions", next to your profession, keeps only the regions you tick. National exams and transfers always stay.
 
 The other tabs:
@@ -67,11 +69,11 @@ The other tabs:
 
 The site doesn't publish closing dates. For the ministry's coming contests, the script carries the real ones, copied from [emploi-public.ma](https://www.emploi-public.ma/fr/concours-liste) on 26 December 2026, and shows "Dépôt ouvert" with the last day. For everything else it estimates: "À vérifier vite" means the exam is 38 days away or less, so applications may already be closed.
 
-The regional health groups (GST) and university hospitals run contests that are not on the DRH site. The "Liens" tab opens ready-made searches for them on emploi-public.ma.
+The regional health groups (GST) and university hospitals run contests that are not on the DRH site. They also hold their own promotion exams. The "Liens" tab lists the 12 regions with the address where each one publishes today, and ready-made searches on emploi-public.ma.
 
 ## What's new
 
-**v3.2.0** — real closing dates for the ministry's coming contests, ready-made searches on emploi-public.ma, and a warning for regions whose health group recruits on its own. [Full changelog →](./CHANGELOG.md)
+**v3.3.0** — choose your current grade (step n out of the total) to see only what leads to the next one, and find where each regional health group (GST) publishes. [Full changelog →](./CHANGELOG.md)
 
 It has been tested on saved copies of the site's pages, and not yet on the live site. If a page shows "Aucun tableau reconnu", or something is missing, use "Copier le diagnostic" (Guide tab) and [open an issue](https://github.com/achma-learning/drh.sante---userscript/issues).
 
