@@ -53,6 +53,7 @@ test('pages réelles', { concurrency: true }, async (t) => {
       eq.equal(p.seen.length, 1, 'rien n’est lu avant la réponse');
       await shot(p, 'metier');
       await p.locator('.choose button', { hasText: 'Médecin' }).click();
+      await p.locator('.choose button', { hasText: 'Tous les grades' }).click();
       await settled(p);
       eq.deepEqual(p.seen, ['Concours_Ex_C', 'Concours_Ex_D_Medical_C'], 'un seul historique utile à un médecin');
       eq.equal(await p.evaluate(() => localStorage.getItem('drh-concours-stats:role')), 'medecin');
@@ -94,6 +95,7 @@ test('pages réelles', { concurrency: true }, async (t) => {
       const n = p.seen.length;
       await p.getByRole('button', { name: 'Métier : Médecin' }).click();
       await p.locator('.choose button', { hasText: 'Pharmacien' }).click();
+      await p.locator('.choose button', { hasText: 'Tous les grades' }).click();
       eq.equal(await line(p, 'Pharmacien'), '5 | 4 | 0 | 1,3 | 1 | 0 – 3'); // 2023 : 0, 2024 : 1, 2025 : 2+1, 2026 : 1
       eq.equal(p.seen.length, n, 'même corps : rien à relire');
     }),

@@ -23,6 +23,20 @@ _Changes since the last version._
 
 ---
 
+## [v3.3.0] — 2026-12-26
+_Checked on saved pages, not yet on the live site._
+
+### Added
+- Your current grade, asked after the profession and changeable at the top. Each grade shows its place in the staff group: "étape 2/4". The panel then keeps the exams and promotions for the next grade, and says how many notices it leaves out. (#3, part 2)
+- "Pas encore recruté": contests only.
+- Report: the grade filter starts on your next grade, and any other grade can be picked. Every grade in it shows its step.
+- Links tab: the 12 regional health groups (GST), whether each one has started, and where it publishes. Own websites for Tanger, Rabat and Fès; emploi-public.ma for Souss-Massa, Laâyoune and Casablanca, where no own website was found.
+
+### Changed
+- The GST note now says that these groups also run their own promotion exams, and links to an address for each of the 6 that have started.
+
+---
+
 ## [v3.2.0] — 2026-12-26
 _Checked on saved pages, not yet on the live site._
 
