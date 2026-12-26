@@ -190,6 +190,16 @@ test('dates limites d’emploi-public.ma : seulement si épreuve, grade et poste
   for (const [session, , , end] of C.CLOSING) { const n = C.daysBetween(end, session); eq.ok(n >= 0 && n <= C.GAP_MAX, `${end} → ${session}`); }
 });
 
+test('examens : date limite et répartition lues dans l’avis', () => {
+  const med = { kind: 'eap', session: '2027-01-10', gradeKey: 'medecin-exceptionnel', posts: 645 };
+  eq.equal(C.closingOf(row(med)).date, '2027-01-05');
+  eq.equal(C.statusOf(row(med), '2027-01-05'), 'open');
+  eq.equal(C.statusOf(row(med), '2027-01-06'), 'listed', 'dépôt clos, épreuve à venir');
+  eq.ok(C.sharesOf(row(med)).startsWith('ministère 350, GST Rabat 70,'));
+  for (const o of [{ posts: 646 }, { session: '2027-01-17' }, { kind: 'concours' }]) { eq.equal(C.closingOf(row({ ...med, ...o })), null); eq.equal(C.sharesOf(row({ ...med, ...o })), ''); }
+  for (const x of C.EAP_NOTICES) { eq.equal(x[4].reduce((a, b) => a + b, 0), x[2], x[1]); eq.ok(x[3] < x[0]); }
+});
+
 test('grades : étape n/total et étape suivante', () => {
   const of = (gradeLabel) => { const x = C.stepOf({ gradeLabel }); return x && `${x.id} ${x.n}/${C.ladderOf(x.id).steps.length}`; };
   const cases = { 'Médecin 1er grade': 'medecin 1/4', 'Chirurgien-dentiste hors grade': 'dentiste 4/4', 'Infirmier auxiliare de deuxieme grade': 'auxiliaire 1/4', 'Infirmier Auxiliaire De Premier grade': 'auxiliaire 2/4',

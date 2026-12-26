@@ -67,15 +67,17 @@ The other tabs:
 - **Liens** — the pages for your staff group, and official websites worth knowing.
 - **Guide** — what each status means and what to do next.
 
-The site doesn't publish closing dates. For the ministry's coming contests, the script carries the real ones, copied from [emploi-public.ma](https://www.emploi-public.ma/fr/concours-liste) on 26 December 2026, and shows "Dépôt ouvert" with the last day. For everything else it estimates: "À vérifier vite" means the exam is 38 days away or less, so applications may already be closed.
+The site doesn't publish closing dates. For the ministry's coming contests, the script carries the real ones, copied from [emploi-public.ma](https://www.emploi-public.ma/fr/concours-liste) on 26 December 2026, and shows "Dépôt ouvert" with the last day. For the doctors', pharmacists' and dentists' exams of 10 January 2027, it carries the date written in the notice. For everything else it estimates: "À vérifier vite" means the exam is 38 days away or less, so applications may already be closed.
 
 The regional health groups (GST) and university hospitals run contests that are not on the DRH site. They also hold their own promotion exams. The "Liens" tab lists the 12 regions with the address where each one publishes today, and ready-made searches on emploi-public.ma.
 
 ## What's new
 
+**v3.3.1** — the real closing date, and the posts per employer, of the doctors', pharmacists' and dentists' exams of 10 January 2027.
+
 **v3.3.0** — choose your current grade (step n out of the total) to see only what leads to the next one, and find where each regional health group (GST) publishes. [Full changelog →](./CHANGELOG.md)
 
-It has been tested on saved copies of the site's pages, and not yet on the live site. If a page shows "Aucun tableau reconnu", or something is missing, use "Copier le diagnostic" (Guide tab) and [open an issue](https://github.com/achma-learning/drh.sante---userscript/issues).
+Version 3.3.0 read the live site without a failure on 26 December 2026. If a page shows "Aucun tableau reconnu", or something is missing, use "Copier le diagnostic" (Guide tab) and [open an issue](https://github.com/achma-learning/drh.sante---userscript/issues).
 
 ## Why I built this
 

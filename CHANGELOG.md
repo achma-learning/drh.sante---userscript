@@ -23,6 +23,15 @@ _Changes since the last version._
 
 ---
 
+## [v3.3.1] — 2026-12-26
+_✅ v3.3.0 checked on the live site: all 17 pages read, no failure. v3.3.1 itself checked on saved pages._
+
+### Added
+- Closing date (5 January 2027) for the doctors', pharmacists' and dentists' promotion exams of 10 January 2027, read by eye in the official notice. They showed only "À vérifier vite".
+- For these exams, the posts per employer (ministry and 5 GST). The site shows one total, but the notice gives each employer its own posts.
+
+---
+
 ## [v3.3.0] — 2026-12-26
 _Checked on saved pages, not yet on the live site._
 

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DRH Santé – Assistant et statistiques
 // @namespace    drh-concours-stats
-// @version      3.3.0
+// @version      3.3.1
 // @description  Assistant pour les professionnels de santé sur le site de la DRH : ce qui est ouvert en ce moment pour votre métier, statistiques par rubrique, accès rapides et guide.
 // @homepageURL  https://github.com/achma-learning/drh.sante---userscript
 // @updateURL    https://raw.githubusercontent.com/achma-learning/drh.sante---userscript/main/drh-concours-stats.user.js
@@ -47,9 +47,27 @@ const Core = (() => {
     ['2027-03-07', 'technicien 3eme grade', 120, '2027-02-19', '91221b77-0392-49e0-8e6c-b1ca9bb70b9e'],
     ['2027-03-28', 'technicien 4eme grade', 70, '2027-03-12', 'b174cced-d777-4d29-9597-fd23a4714360'],
   ];
-  /** Date limite d'une annonce : celle du site s'il en donne une, sinon celle d'emploi-public.ma. null si inconnue. */
+  /**
+   * Examens d'aptitude à venir, lus à l'œil dans l'avis scanné (circulaire 24965 du 17/12/2026), car le site ne donne ni date limite ni répartition.
+   * Épreuve, grade, postes, date limite, puis postes par employeur dans l'ordre de `EAP_SHARES`. Leur somme doit donner les postes du site.
+   */
+  const EAP_SHARES = ['ministère', 'GST Rabat', 'GST Fès', 'GST Laâyoune', 'GST Souss-Massa', 'GST Casablanca'];
+  const EAP_NOTICES = [
+    ['2027-01-10', 'medecin-exceptionnel', 645, '2027-01-05', [350, 70, 80, 30, 50, 65]],
+    ['2027-01-10', 'pharmacien-exceptionnel', 40, '2027-01-05', [15, 5, 5, 5, 5, 5]],
+    ['2027-01-10', 'dentiste-exceptionnel', 60, '2027-01-05', [15, 15, 10, 5, 5, 10]],
+    ['2027-01-10', 'medecin-hors', 580, '2027-01-05', [280, 80, 60, 20, 50, 90]],
+    ['2027-01-10', 'pharmacien-hors', 55, '2027-01-05', [20, 10, 5, 5, 5, 10]],
+    ['2027-01-10', 'dentiste-hors', 80, '2027-01-05', [25, 15, 10, 5, 10, 15]],
+  ];
+  const noticeOf = (r) => (r.kind === 'eap' && EAP_NOTICES.find((x) => x[0] === r.session && x[1] === r.gradeKey && x[2] === r.posts)) || null;
+  /** « ministère 350, GST Rabat 70… » : chacun concourt pour les postes de son employeur. '' si inconnu. */
+  const sharesOf = (r) => (noticeOf(r)?.[4] || []).map((n, i) => `${EAP_SHARES[i]} ${n}`).join(', ');
+  /** Date limite d'une annonce : celle du site s'il en donne une, sinon celle de l'avis ou d'emploi-public.ma. null si inconnue. */
   function closingOf(r) {
     if (r.deadline) return { date: r.deadline, href: null };
+    const own = noticeOf(r);
+    if (own) return { date: own[3], href: null };
     const c = r.kind === 'concours' && CLOSING.find((x) => x[0] === r.session && x[1] === r.gradeKey && x[2] === r.posts);
     return c ? { date: c[3], href: c[4] ? `https://www.emploi-public.ma/fr/concours/details/${c[4]}` : null, read: CLOSING_READ } : null;
   }
@@ -855,7 +873,7 @@ const Core = (() => {
     return '\ufeff' + [head, ...body].map((l) => l.map(esc).join(';')).join('\r\n');
   }
 
-  return { GAP_MAX, CLOSING, CLOSING_READ, closingOf, RECENT, PROFILES, NO_CORPS, CENTRAL, LINKS, REGION_NAMES: REGIONS.map((x) => x[0]), ROLE_CORPS, nextScreen, related, fullPage, historyCorps, shortTables, fullYears, yearIsClosed, detailOf, hubLinks, originOf, pageKey, fileName, setOrigins, forRole, LADDERS, ladderOf, stepOf, forGrade, inRegions, trend, yearStats, reliability, profileOf, corpsOf, decode, STATUS, NO_REGION, MONTHS, clean, norm, textOf, parseDate, parsePosts,
+  return { GAP_MAX, CLOSING, CLOSING_READ, closingOf, EAP_NOTICES, sharesOf, RECENT, PROFILES, NO_CORPS, CENTRAL, LINKS, REGION_NAMES: REGIONS.map((x) => x[0]), ROLE_CORPS, nextScreen, related, fullPage, historyCorps, shortTables, fullYears, yearIsClosed, detailOf, hubLinks, originOf, pageKey, fileName, setOrigins, forRole, LADDERS, ladderOf, stepOf, forGrade, inRegions, trend, yearStats, reliability, profileOf, corpsOf, decode, STATUS, NO_REGION, MONTHS, clean, norm, textOf, parseDate, parsePosts,
     findRegion, pageRegion, classify, parseDoc, isPaged, dedupe, statusOf, daysBetween, todayMorocco,
     yearOf, report, toCsv, safeUrl };
 })();
@@ -1013,7 +1031,7 @@ function startApp() {
   if (document.getElementById('drh-stats-host') || !document.body || document.contentType !== 'text/html') return;
 
   const HERE = location.href.split(/[?#]/)[0];
-  const VERSION = '3.3.0';
+  const VERSION = '3.3.1';
   const P = Core.profileOf(HERE); // null hors des rubriques : l'assistant fonctionne quand même, sans rapport
   const T = P && TEXTS[P.id];
   const CACHE = `drh-concours-stats:v3:${P?.id}`;
@@ -1568,6 +1586,7 @@ function startApp() {
     return h('li', null,
       h('div', null, h('strong', null, r.gradeLabel), Core.stepOf(r) && h('span', { class: 'hint' }, ` ${stepText(Core.stepOf(r))}`), r.region !== Core.NO_REGION && !/^(eap|avancement)$/.test(r.kind) && ` · ${r.region}`, mixed && isNew(r) && h('span', { class: 'new' }, 'Nouveau')),
       (mixed || r.title) && h('div', { class: 'hint' }, [mixed && X.short, r.title].filter(Boolean).join(' · ')),
+      Core.sharesOf(r) && h('div', { class: 'hint' }, `Postes par employeur : ${Core.sharesOf(r)}.`),
       h('div', { class: 'meta' }, !listed && chip(r),
         posts && h('span', null, r.posts === null ? 'postes : ?' : plural(r.posts, 'poste')),
         h('span', null, end && !listed ? `dépôt jusqu'au ${frDate(end.date)}, ${X.date} ${frDate(r.session)}` : `${X.date} ${frDate(r.session)}${r.session > today ? ` (dans ${Core.daysBetween(today, r.session)} j)` : ''}`),
@@ -1575,7 +1594,7 @@ function startApp() {
         open(r.href, listed ? 'Avis' : "Ouvrir l'avis"),
         !listed && open(end?.href, 'Fiche emploi-public.ma')));
   }
-  const closingNote = `Les dates limites viennent d'emploi-public.ma (relevé du ${frDate(Core.CLOSING_READ)}). Sans date affichée, le statut est une estimation. Seul l'avis fait foi.`;
+  const closingNote = `Les dates limites viennent des avis et d'emploi-public.ma (relevé du ${frDate(Core.CLOSING_READ)}). Sans date affichée, le statut est une estimation. Seul l'avis fait foi.`;
   /** Le site de la DRH ne montre pas ce que publient les GST : le dire là où la région choisie est concernée. */
   const out = (href, text) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
   const gstNote = () => {

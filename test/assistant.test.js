@@ -71,7 +71,7 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       const { rows } = await parse('EAP_D_Medical');
       eq.equal(rows.length, 60);
       eq.deepEqual(by(rows, (r) => r.y), { 2020: 2313, 2021: 1054, 2022: 2169, 2023: 955, 2024: 992, 2025: 2219, 2026: 2060 });
-      eq.equal(rows.filter((r) => r.st === 'check').reduce((s, r) => s + r.posts, 0), 1460);
+      eq.equal(rows.filter((r) => r.st === 'open').reduce((s, r) => s + r.posts, 0), 1460, 'date limite lue dans l’avis');
     }),
     t.test('boutons des corps : le texte dit le corps, pas le nom du fichier', async () => {
       const { near } = await parse('EAP_D_Medical_Ts');

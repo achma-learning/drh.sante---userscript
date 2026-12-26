@@ -14,7 +14,7 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 ## ✅ To Do
 
 ### Now
-- [ ] **T001** — Try the script on the live site — so far it has only run on saved pages; the Guide tab has a diagnostic to copy · `(CONTEXT §7)`
+- [ ] **T036** — Refresh the exam dates in `EAP_NOTICES` when a new promotion exam appears — read by eye in the notice · `(chat)`
 
 ### Next
 - [ ] **T006** — Check the 11 region pages never seen — only Dakhla was compared with its source; the pages come from the private archive · `(chat, CONTEXT §6)`
@@ -23,13 +23,14 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 - [ ] **T002** — Tag the versions — `main` has the script, but there is no tag to go back to · `(chat)`
 
 ### Later
-- [ ] **T028** — Let the script use `snapshot/` for the years the site no longer shows — old rows disappear from the site · start when: T001 is done · `(chat)`
+- [ ] **T028** — Let the script use `snapshot/` for the years the site no longer shows — old rows disappear from the site · can start: T001 is done · `(chat)`
 - [ ] **T029** — Show real closing dates and posts per place, read by OCR in the private archive — the site never shows them · start when: the archive has checked facts for one full section · `(chat)`
 - [ ] **T025** — Read `Concours_Ex_D` instead of 13 pages for the current contests — fewer requests on a fragile server · start when: T001 shows it lists the same contests · `(chat)`
 - [ ] **T035** — Read the GST pages inside the panel, next to the DRH rows — needs a new browser permission and one reader per website · start when: several GST publish mostly on their own site · `(#5)`
 - [ ] **T007** — Add the medical council (`cnom.ma`) to the useful websites — its hosting was suspended on 2026-12-26 · start when: the site works again · `(chat, 4f3ad05)`
 
 ## ✔️ Done (latest 10)
+- [x] **T001** — The script works on the live site: 17 pages read, no failure · v3.3.0
 - [x] **T033** — The 12 regional health groups (GST) with their links · v3.3.0
 - [x] **T032** — Choose the current grade, with its step n/total, and see what leads to the next one · v3.3.0 `(#3)`
 - [x] **T030** — Real closing dates and ready-made searches from emploi-public.ma, and a note on regional health groups (GST) · v3.2.0
@@ -39,7 +40,6 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 - [x] **T004** — Exam history: `EAP_D_Paramedical` and `EAP_D_D` read correctly from real copies · `(07ce068)`
 - [x] **T003** — "Avancement au choix" (`AAC_D`) read correctly from its real copy · `(07ce068)`
 - [x] **T017** — Follow the Médical / Paramédical / Administratif buttons and list every related page · `(4f3ad05)`
-- [x] **T016** — Intelligence button: current open contests and quick access to relevant websites · `(4f3ad05)`
 
 ## ❌ Won't Do
 - **T018, T019, T022, T023** — Copying documents, saving missing pages, OCR and its database: moved to the private repo `drh-sante-docs`, as D001 to D008.
