@@ -165,3 +165,12 @@ test('la démo a les mêmes totaux que les pages réelles', () => {
   eq.equal(total('EAP_D'), 5308); // « 720 30 TTA » collé en « 72030 » donnait 75 000 postes de trop
   eq.equal(total('EAP_D_Medical'), 11762);
 });
+
+test('régions : une annonce sans région n’est jamais cachée, la centrale a son propre réglage', () => {
+  const at = (region) => ({ region });
+  eq.ok(C.inRegions(at('Souss-Massa'), []));
+  eq.ok(C.inRegions(at('Souss-Massa'), ['Souss-Massa', 'Marrakech-Safi']));
+  eq.ok(!C.inRegions(at('Fès-Meknès'), ['Souss-Massa']));
+  for (const x of [C.NO_REGION, 'Médical', '', null]) eq.ok(C.inRegions(at(x), ['Souss-Massa'], false), String(x));
+  for (const x of [C.CENTRAL, 'Services centraux']) { eq.ok(C.inRegions(at(x), ['Souss-Massa'])); eq.ok(!C.inRegions(at(x), [], false)); }
+});
