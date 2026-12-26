@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Essayer l'assistant DRH Santé</title>
+<meta name="claude:search" content="Démo d'un userscript pour les professionnels de santé au Maroc : ce qui est ouvert en ce moment selon le métier, statistiques des concours, examens, mutations et postes, liens utiles. On ouvre le panneau sur un tableau d'exemple, puis on copie le script pour l'installer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#f1f1f1);--mut:light-dark(#555,#aab);--line:light-dark(#dcdcdc,#333a45);--band:light-dark(#0a5cff,#0b3fb0);--link:light-dark(#0a4fd8,#8db4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1080px;margin:auto;padding:0 20px}
+.band{background:var(--band);color:#fff;padding:36px 0 32px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:800;margin:0 0 12px;max-width:17ch}
+.band p{margin:0 0 20px;max-width:56ch}
+button,select{font:600 16px Figtree,system-ui,sans-serif;min-height:46px;border-radius:8px;padding:0 18px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.go{background:#ffb400;color:#111;border:0}
+:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+section{padding:30px 0 6px} h3{font-size:18px;margin:26px 0 4px} h4{font-size:16px;margin:16px 0 4px} h2{font-size:23px;line-height:1.2;margin:0 0 10px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.note{color:var(--mut);font-size:14px;max-width:70ch}
+.scroll{overflow-x:auto} table{border-collapse:collapse;width:100%} th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top} th,td:not(:nth-child(3)):not(:nth-child(4)){white-space:nowrap} td:nth-child(3){min-width:170px} th{font-weight:600}
+a{color:var(--link)} ol{padding-left:22px;max-width:66ch} li{margin:6px 0}
+footer{padding:20px 0 100px}
+</style></head><body>
+<div class="band"><div class="in">
+<h1>Essayez l'assistant DRH Santé</h1>
+<p>Choisissez votre métier : le panneau lit les rubriques d'exemple et montre ce qui est encore ouvert pour vous. Aucune installation n'est nécessaire pour cet essai.</p>
+<button class="go" id="open">Ouvrir le panneau</button>
+</div></div>
+<div class="in">
+<section><h2 id="h">Tableau d'exemple</h2>
+<div class="bar"><label for="reg">Page</label><select id="reg"></select></div>
+<div class="scroll" id="tab"></div>
+<p class="note">Page de démonstration, sans lien avec le ministère. Lignes du site relevées le 26/12/2026 : administration centrale, Dakhla, examens d'aptitude, mutations et postes de responsabilité. Oriental et Marrakech-Safi : extraits 2023-2024. Avancement au choix : la réunion à venir est inventée. Les autres pages manquent ici, et le panneau le signale. L'export CSV ne fonctionne qu'une fois le script installé.</p></section>
+<section><h2>Installer sur votre navigateur</h2>
+<div class="bar"><button id="copy">Copier le script</button><span id="done" role="status"></span></div>
+<ol><li>Ajoutez l'extension <a href="https://www.tampermonkey.net/">Tampermonkey</a> ou <a href="https://violentmonkey.github.io/">Violentmonkey</a>.</li>
+<li>Créez un nouveau script, effacez son contenu, collez celui-ci, enregistrez.</li>
+<li>Ouvrez <a href="https://drh.sante.gov.ma/Pages/Accueil.aspx">le site de la DRH</a> et cliquez sur « Assistant DRH », en bas à droite. Le bouton est présent sur toutes les pages du site.</li></ol></section>
+<footer class="note">Si le vrai site affiche « Aucun tableau reconnu », utilisez « Copier le diagnostic » dans le panneau.</footer>
+</div>
+<script src="data.js"></script>
+<script src="demo-run.js"></script>
+<script>
+{
+  const M = 'Medecin Premier Grade', P = 'Pharmacien Premier Grade', I = 'Infirmier(e) et Technicien de Santé 1er Grade';
+  const day = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return [d.getDate(), d.getMonth() + 1, d.getFullYear()].map((x) => String(x).padStart(2, '0')).join('/'); };
+  const HC = ['Date de Session', 'Date de Publication', 'Grade', 'Avis', 'Postes Ouverts'];
+  const reg = (name, rows) => ({ label: `Concours : ${name} (extrait 2023-2024)`, head: HC, rows: rows.map(([s, p, g, n]) => [s, p, g, `@${name}`, n]) });
+  const DATA = {
+    Concours: { label: 'Concours : choix central ou régional', html: `<p><a href="https://drh.sante.gov.ma/Pages/Concours_Ex_C.aspx">Concours organisés par l'Administration Centrale</a></p><p><a href="https://drh.sante.gov.ma/Pages/Concours_.aspx">Concours organisés par les Directions Régionales</a></p>` },
+    Concours_Ex_C: { label: 'Concours : administration centrale' },
+    'ConcoursRegion/Dakhla-Oued-Ed-Dahab': { label: 'Concours : Dakhla-Oued Ed-Dahab' },
+    Concours_Ex_D_Medical_C: { label: 'Historique : corps médical, central' },
+    'ConcoursRegion/Oriental': reg('Oriental', [['22/09/2024', '26/07/2024', M, '07'], ['14/07/2024', '14/06/2024', I, '108'], ['07/07/2024', '14/06/2024', M, '13'], ['31/03/2024', '', M, '24'], ['12/11/2023', '24/10/2023', M, '38']]),
+    'ConcoursRegion/Marrakech-Safi': reg('Marrakech-Safi', [['23/06/2024', '27/05/2024', M, '08'], ['25/02/2024', '07/02/2024', M, '30'], ['25/02/2024', '07/02/2024', P, '05'], ['12/02/2023', '23/01/2023', M, '55'], ['12/02/2023', '23/01/2023', P, '05']]),
+    EAP_D: { label: "Examens d'aptitude" },
+    EAP_D_Medical: { label: "Examens d'aptitude : historique médical" },
+    MA_D: { label: 'Mutation' },
+    AAC_D: { label: 'Avancement au choix', head: ['Date CAP', 'Date Publication', 'Grade', 'Liste', 'Résultat CAP'], rows: [[day(25), '', 'Assistant médical Grade Principal', '@Liste', ''], ['02/05/2024', '22/05/2024', 'Administrateur 2ème Grade', '@Liste', '@Sans Quota'], ['02/05/2024', '12/05/2024', 'Technicien 2ème Grade', '@Liste', '']] },
+    AC_D: { label: 'Postes de responsabilité' },
+  };
+  const url = (r) => `https://drh.sante.gov.ma/Pages/${r}.aspx`;
+  const link = (r, t) => `<a href="${url(r)}">${t}</a>`;
+  const cell = (r, c) => (c[0] === '@' ? link(r, c.slice(1) || 'Liste') : c);
+  const grid = (r, head, rows) => `<table><tr>${head.map((t) => `<th>${t}</th>`).join('')}</tr>${rows.map((row) => `<tr>${row.map((c) => `<td>${cell(r, c)}</td>`).join('')}</tr>`).join('')}</table>`;
+  const real = (r) => { let last = ''; return REAL[r].map((t) => { const h = t.block && t.block !== last ? `<h3>${t.block}</h3>` : ''; last = t.block; return `${h}${t.corps && r !== 'AC_D' ? `<h4>Corps : ${t.corps}</h4>` : ''}${grid(r, t.head, t.rows)}${t.more && t.more !== r ? `<p>${link(t.more, 'Toutes les Sessions')}</p>` : ''}`; }).join(''); };
+  const table = (r) => DATA[r].html || (REAL[r] ? real(r) : grid(r, DATA[r].head, DATA[r].rows));
+  const $ = (i) => document.getElementById(i);
+  const loc = { href: '', origin: 'https://drh.sante.gov.ma', host: 'drh.sante.gov.ma' };
+  const kept = new Map(); // le métier choisi vaut pour toute la démo, sans rien écrire dans le navigateur
+  const memory = { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v) };
+  // Remplace le site : chaque « page » demandée est servie depuis DATA.
+  const site = async (u) => {
+    await new Promise((r) => setTimeout(r, 60));
+    const r = Object.keys(DATA).find((k) => decodeURIComponent(u).endsWith(`/${k}.aspx`));
+    return { ok: !!r, status: r ? 200 : 404, url: u, text: async () => table(r) };
+  };
+  const show = (r) => {
+    $('tab').innerHTML = table(r);
+    $('drh-stats-host')?.remove();
+    loc.href = url(r);
+    runUserscript({ ...loc }, site, { getItem: () => null, setItem() {} }, memory);
+  };
+  $('reg').innerHTML = Object.keys(DATA).map((r) => `<option value="${r}">${DATA[r].label}</option>`).join('');
+  $('reg').onchange = (e) => show(e.target.value);
+  $('open').onclick = () => $('drh-stats-host').shadowRoot.querySelector('.fab').click();
+  $('copy').onclick = async () => {
+    try {
+      const res = await fetch('drh-concours-stats.user.js');
+      if (!res.ok) throw new Error();
+      await navigator.clipboard.writeText(await res.text());
+      $('done').textContent = 'Script copié.';
+    } catch (e) { $('done').textContent = 'Copie refusée par le navigateur. Utilisez le fichier reçu dans la conversation.'; }
+  };
+  $('reg').value = 'Concours_Ex_C';
+  show('Concours_Ex_C');
+}
+</script></body></html>

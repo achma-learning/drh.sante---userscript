@@ -1,1 +1,84 @@
-# drh.sante---userscript
+# DRH Santé Assistant
+
+> A button for the HR site of Morocco's Ministry of Health that tells you which contests are still open for your profession, and how many posts usually come up.
+
+**Quick start:** 1. Install [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/) · 2. [Install the script](https://github.com/achma-learning/drh.sante---userscript/raw/main/drh-concours-stats.user.js) · 3. Open [drh.sante.gov.ma](https://drh.sante.gov.ma/Pages/Accueil.aspx) and click "Assistant DRH", bottom right.
+
+![The panel for a doctor: two exams to check now on the left, exam statistics on the right](./docs/preview.png)
+
+_The panel on sample pages saved on 26 December 2026. The interface is in French, like the site._
+
+## What it is
+
+The official site announces contests, promotion exams, transfers and management posts on about 70 separate pages, and its tables never show when applications close. This userscript reads those pages for you and sorts them for your profession: doctor, pharmacist, nurse or health technician, technician, dentist, administrative staff.
+
+It runs in your browser, on that site only. It has no account, no server and no dependency, and it sends nothing anywhere. Your profession stays in your browser.
+
+It is an independent project, not an official ministry tool. **Only the official notice is authoritative.**
+
+## Install & run
+
+It is a userscript, a small script that a browser extension runs on one site.
+
+1. Add [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/) to your browser.
+2. Open [the install link](https://github.com/achma-learning/drh.sante---userscript/raw/main/drh-concours-stats.user.js) and accept.
+3. If you had version 2 or older, delete it in the extension. The script was renamed, so the old copy stays beside the new one.
+
+To try it without installing anything, run the offline demo:
+
+```bash
+git clone https://github.com/achma-learning/drh.sante---userscript
+```
+
+```bash
+cd drh.sante---userscript && sh demo/build.sh && python3 -m http.server -d demo/dist 8765
+```
+
+Then open http://127.0.0.1:8765.
+
+To run the tests, you need Node 22 and Playwright with Chromium:
+
+```bash
+node --test test/*.test.js
+```
+
+## Usage
+
+Say you are a doctor. Click "Assistant DRH", choose "Médecin", and wait while it reads 17 pages. On 26 December 2026 the first lines were:
+
+```text
+2 annonces à vérifier pour « Médecin », 1 225 postes.
+La plus proche : Médecin hors grade, épreuve le 10/01/2027, dans 15 jours.
+Dépôt clos, épreuve à venir : 1 annonce, 74 postes.
+```
+
+So two exams need a quick look at their notice, and one contest no longer takes applications, because its candidate list is already out.
+
+The other tabs:
+
+- **Rapport** — posts per year and per grade, a typical year, a trend when there is one, and how far to trust the numbers. Only on contest, exam, transfer, promotion and management pages.
+- **Données** — every row it read, with an Excel export.
+- **Liens** — the pages for your staff group, and official websites worth knowing.
+- **Guide** — what each status means and what to do next.
+
+"À vérifier vite" means the exam is 16 days away or less. The site doesn't publish closing dates, so the script estimates and says so.
+
+## What's new
+
+**v3.0.0** — the assistant: what is open now for your profession, across the whole site. [Full changelog →](./CHANGELOG.md)
+
+It has been tested on saved copies of the site's pages, and not yet on the live site. If a page shows "Aucun tableau reconnu", use "Copier le diagnostic" and [open an issue](https://github.com/achma-learning/drh.sante---userscript/issues).
+
+## Why I built this
+
+I wanted to see the number of posts per specialty, what is still open, and the average per year. The site has all of it, scattered over pages built in 2013, and shows none of it at a glance.
+
+## License
+
+_No license chosen yet._
+
+## See also
+
+- [`CONTEXT.md`](./CONTEXT.md) — for AI assistants joining the project
+- [`CHANGELOG.md`](./CHANGELOG.md) — what shipped when
+- [`TRAJECTORY.md`](./TRAJECTORY.md) — the final goal and the to-do list
