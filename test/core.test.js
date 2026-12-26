@@ -216,13 +216,16 @@ test('grades : étape n/total et étape suivante', () => {
 });
 
 test('faits médicaux : le script dit exactement ce que dit snapshot/faits-medicaux.csv', () => {
-  const [head, ...lines] = require('node:fs').readFileSync(require('node:path').join(__dirname, '../snapshot/faits-medicaux.csv'), 'utf8').replace(/^\ufeff/, '').trim().split(/\r?\n/);
-  eq.equal(head, 'rubrique,session,metier,grade,region,date_limite,postes,convoques,admis,annonce_site');
-  const csv = lines.map((l) => l.split(',')).map(([kind, session, job, grade, ...rest]) => [kind === 'Concours' ? 'concours' : 'eap', session, C.classify(`${job} ${grade}`).key, ...rest].join('|'));
-  const own = [...C.EXAMS, ...C.CONTESTS].map((x) => [x.kind, x.session, x.gradeKey, x.region ?? '', x.closing, x.posts, x.invited ?? '', x.admitted ?? '', x.announced ? 'oui' : 'non'].join('|'));
-  eq.equal(C.EXAMS.length, 60);
-  eq.equal(C.CONTESTS.length, 106);
-  eq.deepEqual(own.sort(), csv.sort());
+  const { block, current, parse } = require('../snapshot/embed.js');
+  const read = (f) => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', f), 'utf8');
+  eq.equal(current(read('drh-concours-stats.user.js')), block(C.REGION_NAMES), 'relancer node snapshot/embed.js');
+  const same = (csv, own) => eq.deepEqual(own.map((l) => l.map((x) => x ?? '').join('|')).sort(), csv.map((l) => l.join('|')).sort());
+  const kind = (r) => ({ Concours: 'concours', "Examens d'aptitude": 'eap' })[r.rubrique];
+  same(parse(read('snapshot/faits-medicaux.csv')).map((r) => [kind(r), r.session, C.classify(`${r.metier} ${r.grade}`).key, r.region || 'Médical', r.date_limite, r.postes, r.convoques, r.admis, r.annonce_site]),
+    C.FACTS.map((x) => [x.kind, x.session, x.gradeKey, x.region, x.closing, x.posts, x.invited, x.admitted, x.announced ? 'oui' : 'non']));
+  same(parse(read('snapshot/annonces.csv')).filter(kind).map((r) => [kind(r), r.corps, r.session, r.publication, r.grade, r.region || r.corps, r.postes]),
+    C.SHOWN.map((x) => [x.kind, x.corps, x.session, x.publication, x.gradeLabel, x.region, x.posts]));
+  eq.deepEqual([C.EXAMS.length, C.CONTESTS.length, C.SHOWN.length], [60, 106, 409]);
   for (const x of [...C.EXAMS, ...C.CONTESTS]) eq.equal(C.classify(x.gradeLabel).key, x.gradeKey);
   for (const { region } of C.CONTESTS) eq.ok(region === C.CENTRAL || C.REGION_NAMES.includes(region), region);
 });
@@ -265,4 +268,85 @@ test('concours médicaux : convoqués par poste et admis, inconnu n’est pas z�
   eq.equal(only({ announced: false }).length, 12);
   const dec = C.EXAMS.filter((x) => x.session === '2022-12-04' && /^medecin/.test(x.gradeKey)).map((x) => x.invited);
   eq.deepEqual(dec.sort(), [312, 501]);
+});
+
+const byYear = (rows) => rows.reduce((o, r) => { o[C.yearOf(r)] = (o[C.yearOf(r)] || 0) + (r.posts || 0); return o; }, {});
+const medical = (rows) => rows.filter((r) => r.corps === 'Médical');
+/** Le site tel qu'il était le jour de l'instantané. */
+const siteThen = (kind) => C.SHOWN.filter((r) => r.kind === kind).map((r) => ({ ...r, page: 'p', table: 0, href: 'a', processed: false }));
+
+test('postes par an : l’avis l’emporte, et rien n’est compté deux fois', () => {
+  const contests = C.merge(siteThen('concours'));
+  eq.deepEqual(byYear(medical(contests)), { 2023: 30, 2024: 102, 2025: 933, 2026: 593, 2027: 112 });
+  eq.equal(medical(contests).length, 106, '94 annoncés (Rabat l’est deux fois), et 12 lus seulement dans un avis');
+  eq.equal(contests.filter((r) => r.added === 'notice').length, 12);
+  eq.equal(contests.filter((r) => r.added === 'snapshot').length, 0, 'tout est encore sur le site');
+  eq.deepEqual(byYear(contests.filter((r) => r.corps !== 'Médical')), byYear(siteThen('concours').filter((r) => r.corps !== 'Médical')), 'les autres corps ne changent pas');
+  // Examens : année de publication ; seul le 20/12/2026 change (550, 30 et 20 sur le site ; 660, 55 et 51 dans l'avis).
+  const exams = C.merge(siteThen('eap'));
+  eq.deepEqual(byYear(medical(exams)), { 2020: 2313, 2021: 1054, 2022: 2169, 2023: 955, 2024: 992, 2025: 2219, 2026: 2226 });
+  const { fixed, notice, site } = C.sources(medical(exams));
+  eq.deepEqual(fixed.map((r) => [r.session, r.sitePosts, r.posts]).sort((a, b) => a[1] - b[1]), [['2026-12-20', 20, 51], ['2026-12-20', 30, 55], ['2026-12-20', 550, 660]]);
+  eq.deepEqual([notice.count, site.count], [60, 0]);
+  // Le même résultat si l'on réunit une deuxième fois.
+  eq.deepEqual(byYear(C.merge(exams)), byYear(exams));
+});
+
+test('postes par an : lignes disparues, ajoutées, changées ou écrites autrement', () => {
+  const all = siteThen('eap');
+  // Le site ne montre plus que 2026 : les années passées viennent de l'instantané.
+  const few = C.merge(all.filter((r) => r.publication >= '2026'));
+  eq.deepEqual(byYear(few), byYear(C.merge(all)));
+  eq.ok(few.some((r) => r.added === 'snapshot'));
+  const rep = C.report(medical(few), '2026-12-26', few);
+  eq.deepEqual(rep.years, [2020, 2021, 2022, 2023, 2024, 2025], 'historique entier : ces années comptent dans la moyenne');
+  eq.equal(rep.all.total, 11928);
+  // Corps dont l'historique est coupé dans l'instantané : ses années ajoutées s'affichent, mais n'entrent pas dans la moyenne.
+  const adm = few.filter((r) => r.corps === 'Administratif et technique');
+  eq.ok(!C.report(adm, '2026-12-26', few).years.includes(2024));
+  // Tableau coupé : l'instantané le complète seulement s'il contient tout l'historique.
+  eq.deepEqual([...C.openCuts(new Set(['Médical|Médical', 'Administratif et technique|Administratif et technique']), all)], ['Administratif et technique|Administratif et technique']);
+
+  const one = all.find((r) => r.session === '2026-12-20' && r.gradeKey === 'medecin-principal');
+  const at = (o) => C.merge([{ ...one, ...o }], null)[0];
+  eq.deepEqual([at({}).posts, at({}).sitePosts, at({}).source], [660, 550, 'notice']);
+  eq.deepEqual([at({ posts: 700 }).posts, at({ posts: 700 }).source], [700, 'site'], 'le site a changé après la relecture : son nombre est plus récent');
+  eq.equal(at({ posts: null }).posts, 660);
+  eq.equal(C.merge([one], null).length, 1, 'corriger sans rien ajouter');
+  eq.equal(at({ publication: null }).publication, one.publication, 'sans elle, l’année serait fausse');
+
+  // Un corps ou une région seulement ; une épreuve à venir retirée du site n'est pas rajoutée.
+  eq.ok(C.merge([one], (r) => r.corps === 'Médical').every((r) => r.corps === 'Médical'));
+  const contests = siteThen('concours');
+  const gone = C.merge(contests.filter((r) => r.session <= '2026-12-26'));
+  eq.ok(gone.every((r) => r.session <= '2026-12-26'), 'peut-être reportée ou annulée');
+
+  // Rabat, 26/01/2025 : une fois, quelle que soit la façon dont le site l'affiche.
+  const rabat = (list) => C.merge(list).filter((r) => r.session === '2025-01-26' && r.gradeKey === 'medecin1').map((r) => [r.region, r.posts].join(' '));
+  const [two, rest] = [true, false].map((v) => contests.filter((r) => (r.session === '2025-01-26' && r.gradeKey === 'medecin1') === v));
+  eq.equal(two.length, 2);
+  for (const list of [two, [two[0]], [two[1]], []]) eq.deepEqual(rabat([...rest, ...list]), ['Rabat-Salé-Kénitra 30']);
+
+  // Un grade écrit autrement reste la même épreuve ; pharmacien et dentiste, mêmes postes le même jour, restent deux épreuves.
+  const nurse = (r) => /^infirmier/.test(r.gradeKey);
+  const renamed = contests.map((r) => (nurse(r) ? { ...r, gradeKey: 'infirmier et technicien de sante 1er grade' } : r));
+  eq.equal(C.merge(renamed).length, C.merge(contests).length);
+  const typo = contests.map((r) => (nurse(r) ? { ...r, gradeKey: 'infirmiers techniciens sante' } : r));
+  eq.equal(C.merge(typo).length, C.merge(contests).length);
+  const july = (r) => r.session === '2026-07-19' && r.region === 'Souss-Massa';
+  eq.equal(C.merge(contests.filter((r) => !(july(r) && r.gradeKey === 'dentiste1'))).filter((r) => july(r) && r.posts === 4).length, 2);
+  eq.deepEqual(C.merge([]), []);
+});
+
+test('un autre corps se branche par ses données seulement', () => {
+  const live = siteThen('concours');
+  const nurse = live.find((r) => r.corps === 'Paramédical' && r.session === '2026-11-22' && r.region === "L'Oriental");
+  const fact = { ...nurse, posts: 600, closing: '2026-11-15', invited: 900, admitted: null, announced: true, job: 'Infirmier' };
+  const [r] = C.merge([nurse], null, { facts: [fact] });
+  eq.deepEqual([r.posts, r.sitePosts, r.source, r.processed], [600, 594, 'notice', false]);
+  // Une épreuve que le site coupe en trois lignes : l'avis donne le total, il n'est compté qu'une fois.
+  const split = siteThen('eap').filter((x) => x.session === '2025-12-14' && /principal/.test(x.gradeKey) && x.corps === 'Paramédical');
+  eq.deepEqual(split.map((x) => x.posts).sort((a, b) => a - b), [16, 164, 1318]);
+  const total = (posts) => C.merge(split, null, { facts: [{ ...split[0], posts, admitted: null }] }).map((x) => x.posts).reduce((a, b) => a + b, 0);
+  eq.deepEqual([total(1498), total(1600)], [1498, 1600]);
 });

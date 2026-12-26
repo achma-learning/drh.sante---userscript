@@ -2,6 +2,7 @@
 // HTML, lignes 2026-2027 et dates marquées (f) : FICTIFS.
 const test = require('node:test');
 const eq = require('node:assert').strict;
+const BARE = require('./bare.js');
 const path = require('node:path');
 const { chromium } = require('playwright');
 const C = require('../drh-concours-stats.user.js');
@@ -84,7 +85,7 @@ test('variantes dans le navigateur', { concurrency: true }, async (t) => {
       r.fulfill({ contentType: 'text/html; charset=utf-8', body: html || PAGES[f] || wrap('') });
     });
     await page.goto(`${BASE + file}.aspx#drh-stats`);
-    await page.addScriptTag({ path: path.join(__dirname, '../drh-concours-stats.user.js') });
+    await page.addScriptTag({ content: BARE });
     return page;
   };
   const go = (file, role) => open(file, null, role);

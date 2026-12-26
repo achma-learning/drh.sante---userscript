@@ -218,7 +218,7 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       await long(p, 'concours-medecin');
       await p.locator('details summary', { hasText: 'un par un' }).click();
       const fes = await list.filter({ hasText: '03/11/2024' }).innerText();
-      eq.ok(/Non annoncé sur le site[\s\S]*30\s+—\s+—\s+01\/11\/2024/.test(fes), fes);
+      eq.ok(/Avis seul, absent des pages lues[\s\S]*30\s+—\s+—\s+01\/11\/2024/.test(fes), fes);
       eq.ok(/\s0\s+—\s/.test(await list.filter({ hasText: '08/03/2026' }).innerText()), 'personne convoqué = 0, admis = inconnu');
       await long(p, 'concours-liste');
       await p.locator('select[data-id=region]').selectOption('Dakhla-Oued Ed-Dahab');
@@ -332,7 +332,10 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       eq.equal(await line(p, 'Médecin grade principal'), before);
       eq.ok(/lignes au lieu de 60/.test(await text(p, '.warn')), await text(p, '.warn'));
       await again();
-      eq.notEqual(await line(p, 'Médecin grade principal'), before, 'deux lectures identiques : la nouvelle liste est crue');
+      const w2 = (await p.locator('.warn').allTextContents()).join();
+      eq.ok(!/lignes au lieu de/.test(w2), 'deux lectures identiques : la nouvelle liste est crue');
+      eq.equal(await line(p, 'Médecin grade principal'), before, 'les années disparues du site viennent du relevé');
+      eq.ok((await text(p, 'main')).includes('du relevé du 26/12/2026, car les pages lues ne les montrent pas'));
       eq.deepEqual(p.errors, []);
     }),
     t.test('diagnostic : pages lues et pannes, sans rien de personnel', async () => {
@@ -365,13 +368,14 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       eq.equal(await p.getByRole('tab', { name: 'Rapport' }).getAttribute('aria-selected'), 'true');
       await settled(p);
       eq.ok(p.seen.includes('EAP_D_Medical'));
-      eq.equal(await line(p, 'Médecin grade principal'), '3 848 | 7 | 0 | 549,7 | 570 | 341 – 750'.replace(/ (?=848)/, '\u202f'));
+      eq.equal(await line(p, 'Médecin grade principal'), '3 958 | 7 | 0 | 549,7 | 570 | 341 – 750'.replace(/ (?=958)/, '\u202f'));
       await long(p, 'eap-medecin');
       const main = (await p.locator('main').innerText()).replace(/[\u202f\u00a0]/g, ' ');
-      for (const s of ['Dernier résultat connu (12/10/2025) : 352 admis pour 462 postes.', '6 874 admis pour 8 587 postes, soit 80 %, sur 17 résultats connus', 'Chiffres relus un par un']) eq.ok(main.includes(s), s);
+      for (const s of ["Quand l'avis et le site diffèrent, l'avis est retenu : Médecin grade principal du 20/12/2026, 660 et non 550", 'Source : avis officiels vérifiés.', 'Dernier résultat connu (12/10/2025) : 352 admis pour 462 postes.', '6 874 admis pour 8 587 postes, soit 80 %, sur 17 résultats connus', 'Chiffres relus un par un']) eq.ok(main.includes(s), s);
       eq.ok(!main.includes('Le statut est estimé'), 'les deux dates limites sont connues');
       await p.getByRole('tab', { name: 'Données' }).click();
       eq.ok((await p.locator('.data tbody tr', { hasText: '21/12/2025' }).first().innerText()).includes("dépôt jusqu'au 16/12/2025"));
+      eq.ok(/660\s*site : 550/.test(await p.locator('.data tbody tr', { hasText: '20/12/2026' }).first().innerText()));
       await p.getByRole('tab', { name: 'Liens' }).click();
       eq.deepEqual(await p.locator('.quick').first().locator('.btn').allTextContents(), ['Toutes les sessions : Médical', 'Toutes les sessions : Paramédical', 'Toutes les sessions : Administratif et technique']);
       await p.locator('button', { hasText: 'Métier : ' }).click();

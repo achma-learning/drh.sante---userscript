@@ -2,6 +2,7 @@
 // Seul l'historique de Dakhla et les pages « Administratif » et « Paramédical » servis ici sont fabriqués.
 const test = require('node:test');
 const eq = require('node:assert').strict;
+const BARE = require('./bare.js');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
@@ -36,7 +37,7 @@ test('pages réelles', { concurrency: true }, async (t) => {
       return site[f] ? r.fulfill({ contentType: 'text/html; charset=utf-8', body: site[f] }) : r.fulfill({ status: 503, body: 'x' });
     });
     await p.goto(`${BASE + file}.aspx#drh-stats`);
-    await p.addScriptTag({ path: path.join(__dirname, '../drh-concours-stats.user.js') });
+    await p.addScriptTag({ content: BARE });
     return p;
   };
   const tiles = (p) => p.locator('.tile .val').allTextContents();

@@ -73,11 +73,13 @@ The regional health groups (GST) and university hospitals run contests that are 
 
 ## What's new
 
+**v3.6.0** — "Postes par an" and every total now use the numbers checked in the official notices, and the report says when a figure comes from the site alone.
+
 **v3.5.0** — for doctors, pharmacists and dentists: posts, people invited per post and people admitted in 106 contests, by year, region and profession.
 
 **v3.4.0** — for doctors, pharmacists and dentists: how many people were admitted for how many posts, exam by exam since December 2020, with the real closing dates.
 
-**v3.3.0** — choose your current grade (step n out of the total) to see only what leads to the next one, and find where each regional health group (GST) publishes. [Full changelog →](./CHANGELOG.md)
+[Full changelog →](./CHANGELOG.md)
 
 Version 3.3.0 read the live site without a failure on 26 December 2026. If a page shows "Aucun tableau reconnu", or something is missing, use "Copier le diagnostic" (Guide tab) and [open an issue](https://github.com/achma-learning/drh.sante---userscript/issues).
 

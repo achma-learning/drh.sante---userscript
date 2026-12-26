@@ -2,6 +2,7 @@
 // texte indexé du site. HTML FICTIF ; contenu de Concours_.aspx inconnu, supposé être une liste de liens.
 const test = require('node:test');
 const eq = require('node:assert').strict;
+const BARE = require('./bare.js');
 const path = require('node:path');
 const { chromium } = require('playwright');
 const C = require('../drh-concours-stats.user.js');
@@ -50,7 +51,7 @@ test('vues', { concurrency: true }, async (t) => {
       p.seen.push(f); r.fulfill({ contentType: 'text/html; charset=utf-8', body: site[f] || page('') });
     });
     await p.goto(`${BASE + file}.aspx#drh-stats`);
-    await p.addScriptTag({ path: path.join(__dirname, '../drh-concours-stats.user.js') });
+    await p.addScriptTag({ content: BARE });
     return p;
   };
   const total = async (p) => (await p.locator('.tile .val').allTextContents())[0];
