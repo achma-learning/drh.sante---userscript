@@ -96,7 +96,7 @@ test('variantes dans le navigateur', { concurrency: true }, async (t) => {
     t.test('mutation', async () => {
       const p = await go('MA_D');
       eq.deepEqual(await tiles(p), ['5', '2', '1']); // 2023 : 2, 2024 : 1, 2025 : 0
-      eq.deepEqual(await p.locator('.live .chip').allTextContents(), ['!À vérifier vite', '≈Probablement ouvert']);
+      eq.deepEqual(await p.locator('.live .chip').allTextContents(), ['!À vérifier vite', '!À vérifier vite']);
       eq.equal(await line(p, 'Mouvement régulier'), '2 | 1 | 0,3 | 0');
       eq.deepEqual(await p.getByLabel('Corps').locator('option').allTextContents(), ['Tous les corps', 'Médical', 'Paramédical']);
       await p.getByRole('button', { name: 'Lire toute la rubrique' }).click();

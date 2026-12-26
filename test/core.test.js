@@ -43,11 +43,13 @@ test('statut', () => {
   eq.equal(s({ session: T }), 'closed');
   eq.equal(s({ session: '2026-12-29' }), 'check');
   eq.equal(s({ session: '2027-01-11' }), 'check');
-  eq.equal(s({ session: '2027-01-12' }), 'likely');
+  eq.equal(s({ session: '2027-02-02' }), 'check'); // 38 jours : plus long écart relevé entre clôture et épreuve
+  eq.equal(s({ session: '2027-02-03' }), 'likely');
   eq.equal(s({ session: '2027-02-01', processed: true }), 'listed'); // liste publiée avant l'épreuve
   eq.equal(s({ processed: true }), 'closed');
   eq.equal(s({ session: '2027-02-01', deadline: T }), 'open');
-  eq.equal(s({ session: '2027-02-01', deadline: '2026-12-25' }), 'closed');
+  eq.equal(s({ session: '2027-02-01', deadline: '2026-12-25' }), 'listed'); // clôture passée, épreuve à venir
+  eq.equal(s({ session: '2026-12-20', deadline: '2026-12-10' }), 'closed');
   eq.equal(s({ session: null }), 'unknown');
 });
 test('moyenne : année en cours exclue, année creuse = 0, indépendante du filtre', () => {
@@ -173,4 +175,17 @@ test('régions : une annonce sans région n’est jamais cachée, la centrale a 
   eq.ok(!C.inRegions(at('Fès-Meknès'), ['Souss-Massa']));
   for (const x of [C.NO_REGION, 'Médical', '', null]) eq.ok(C.inRegions(at(x), ['Souss-Massa'], false), String(x));
   for (const x of [C.CENTRAL, 'Services centraux']) { eq.ok(C.inRegions(at(x), ['Souss-Massa'])); eq.ok(!C.inRegions(at(x), [], false)); }
+});
+test('dates limites d’emploi-public.ma : seulement si épreuve, grade et postes correspondent', () => {
+  const adm = { session: '2027-01-31', gradeKey: 'administrateur 3eme grade', posts: 70 };
+  const at = (day, o) => C.statusOf(row({ ...adm, ...o }), day);
+  eq.equal(C.closingOf(row(adm)).date, '2027-01-13');
+  eq.equal(at('2027-01-13'), 'open', 'le jour même, le dépôt est encore ouvert');
+  eq.equal(at('2027-01-14'), 'listed', 'le lendemain, il ne doit plus sembler ouvert');
+  eq.equal(at('2027-02-01'), 'closed');
+  for (const o of [{ posts: 71 }, { posts: null }, { session: '2027-02-07' }, { gradeKey: 'administrateur 2eme grade' }, { kind: 'eap' }]) eq.equal(C.closingOf(row({ ...adm, ...o })), null, JSON.stringify(o));
+  eq.equal(C.closingOf(row({ ...adm, deadline: '2027-01-20' })).date, '2027-01-20', 'la date du site passe avant');
+  eq.ok(C.toCsv([row(adm)], T).includes('2027-01-13'));
+  eq.equal(new Set(C.CLOSING.map((x) => x.slice(0, 3).join('|'))).size, C.CLOSING.length, 'une ligne ambiguë donnerait une fausse date');
+  for (const [session, , , end] of C.CLOSING) { const n = C.daysBetween(end, session); eq.ok(n >= 0 && n <= C.GAP_MAX, `${end} → ${session}`); }
 });

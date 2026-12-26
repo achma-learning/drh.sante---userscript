@@ -116,7 +116,10 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       eq.equal(p.seen.length, n, 'lecture gardée : rien n’est relu');
       await p.getByRole('tab', { name: 'Liens' }).click();
       const out = await p.locator('.links a[target=_blank]').evaluateAll((l) => l.map((a) => [a.textContent, a.rel, a.protocol]));
-      eq.equal(out[0][0], 'Médicaments (AMMPS)');
+      const ep = await p.locator('.links a[href*="concours-liste"]').evaluateAll((l) => l.map((a) => decodeURIComponent(a.search)));
+      eq.deepEqual(ep.slice(0, 2), ['?stat=service_etat&corps=9911&establishment[]=16&procedure=avis',
+        '?stat=etab_publics&establishment[]=593&establishment[]=63&establishment[]=61&establishment[]=53&establishment[]=68&establishment[]=246&establishment[]=616&establishment[]=759&establishment[]=763&procedure=avis']);
+      eq.equal(out.filter((x) => !/^(Ministère|Hôpitaux|Provinces)/.test(x[0]))[0][0], 'Médicaments (AMMPS)');
       eq.ok(out.every((x) => x[1].includes('noopener') && x[2] === 'https:'));
       await p.locator('summary', { hasText: 'Concours' }).click();
       eq.equal(await p.locator('details[open] .links').nth(1).locator('li').count(), 12);

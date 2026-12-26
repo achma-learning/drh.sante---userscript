@@ -18,6 +18,7 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 
 ### Next
 - [ ] **T006** — Check the 11 region pages never seen — only Dakhla was compared with its source; the pages come from the private archive · `(chat, CONTEXT §6)`
+- [ ] **T031** — Refresh the closing dates when new contests appear — they are written in the script and only cover contests known on 2026-12-26 · `(chat)`
 - [ ] **T002** — Tag the versions — `main` has the script, but there is no tag to go back to · `(chat)`
 
 ### Later
@@ -27,6 +28,7 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 - [ ] **T007** — Add the medical council (`cnom.ma`) to the useful websites — its hosting was suspended on 2026-12-26 · start when: the site works again · `(chat, 4f3ad05)`
 
 ## ✔️ Done (latest 10)
+- [x] **T030** — Real closing dates and ready-made searches from emploi-public.ma, and a note on regional health groups (GST) · v3.2.0
 - [x] **T026** — Choose specific regions and see only their data · `(50616dc)`
 - [x] **T027** — Keep a dated backup of the site's data; moved to the private repo, with a snapshot without names here · `(07ce068)`
 - [x] **T005** — Mutation history: `MA_D_Medical`, `MA_D_Paramedical`, `MA_D_Admin` and `MA_Details` read correctly from real copies · `(07ce068)`
@@ -36,7 +38,6 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 - [x] **T016** — Intelligence button: current open contests and quick access to relevant websites · `(4f3ad05)`
 - [x] **T015** — Postes de responsabilité (`AC_D`) · `(4f3ad05)`
 - [x] **T014** — Mutation (`MA_D`) · `(4f3ad05)`
-- [x] **T013** — Examens d'aptitude professionnelle (`EAP_D`, medical history) · `(4f3ad05)`
 
 ## ❌ Won't Do
 - **T018, T019, T022, T023** — Copying documents, saving missing pages, OCR and its database: moved to the private repo `drh-sante-docs`, as D001 to D008.
@@ -47,7 +48,7 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 ## ❓ Questions for me
 - Contests count by exam date, exams by publication date. Should contests also use the publication date? It would move all the January 2027 contests into 2026.
 - Should the button also appear on other websites? It would need an extra permission in the browser.
-- After you asked how to improve the script, three ideas were offered and never answered: exact closing dates from emploi-public.ma, a deadline calendar, news from the home page. Keep any?
+- After you asked how to improve the script, two ideas were offered and never answered: a deadline calendar, news from the home page. Keep any?
 - Which license? Without one, nobody else may legally reuse the code.
 
 ---

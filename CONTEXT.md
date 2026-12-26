@@ -19,7 +19,7 @@ _Last synced: 2026-12-26 @ 386c913
   sh demo/build.sh && python3 -m http.server -d demo/dist 8765
   ```
   Then open http://127.0.0.1:8765.
-- **Run the tests:** `node --test test/*.test.js` (74 tests, about 15 seconds).
+- **Run the tests:** `node --test test/*.test.js` (75 tests, about 15 seconds).
 - **Build / deploy:** none. The `.user.js` file is the product. Userscript managers update from the raw file on `main` (`@updateURL`), and only when `@version` goes up.
 - **Required env vars:** none. No keys, no accounts.
 
@@ -37,9 +37,10 @@ Open `drh-concours-stats.user.js` first. It has two halves:
   - `parseDoc`: turns one HTML page into rows. `COLS` recognises the column titles.
   - `corpsButtons` / `historyCorps`: which staff group (Médical, Paramédical, Administratif) a page is about, from the site's own buttons.
   - `shortTables` + `fullYears` + `yearsFor`: which years are complete enough to be averaged.
+  - `CLOSING` + `closingOf`: real closing dates copied from emploi-public.ma, matched on exam date, grade key and posts.
   - `statusOf`: open, probably open, to check, closed.
   - `forRole`, `inRegions`: is this row for this profession, for these regions?
-- **`TEXTS`, `ROLES`, `SITE_MAP`, `SITES`**: every label, profession and link.
+- **`TEXTS`, `ROLES`, `SITE_MAP`, `SITES`**: every label, profession and link. `epLinks` builds the emploi-public.ma searches, `GST` lists the regions that recruit on their own.
 - **`startApp`** (rest of the file): the panel.
   - `scan`: the "En ce moment" reading, 17 pages. `readLater`: history pages for the report. `readAll`: a whole section.
   - `loadRows`: one page, plus its next screens when the site cuts a list. `readSure` wraps it with the last good copy of each page.
@@ -71,7 +72,10 @@ Open `drh-concours-stats.user.js` first. It has two halves:
   - `dedupe`: the same contest sits on several pages, but two identical rows on **one** page are two contests. Mutations keep one row per staff group.
   - `_Ts` pages of the exams show 10 rows at a time; `fullPage` reads the page without `_Ts` instead.
   - `nextScreen`: next screens need a POST of the page's own form, with the link's argument percent-decoded.
-  - `GAP_MAX = 16` days: longest gap seen between closing date and exam date on 3 notices. Below it, "à vérifier vite".
+  - `GAP_MAX = 38` days: longest gap between closing date and exam date over 260 ministry contests on emploi-public.ma (median 9). Below it, "à vérifier vite". It was 16, from 3 notices, and wrong for 43 of the 260.
+  - `CLOSING` goes stale: new contests need new rows and a new `CLOSING_READ`, then a version bump. Two rows must never share exam date, grade and posts (a test checks it).
+  - The script can't read emploi-public.ma itself: `@grant none` keeps it on the DRH site. Hence dates written in the file.
+  - emploi-public.ma searches: `key_word` finds nothing for the ministry, so filter by `corps`. Dates are day first (`31-12-2026`); another order is ignored without a warning. A notice for several grades carries no `corps`, so the hospital search has none.
   - `readSure`: a failed page keeps its last good copy. A list that loses more than half its rows is believed only when a second reading says the same.
   - Regions: exams, transfers and promotions carry no region, so the filter never hides them. A region page opened on purpose is never emptied by it.
 - **Not checked live:** the 17-page reading has only run on saved pages, because the site refuses connections from the development machine. `nextScreen` picks the right button on 55 real pages, but its request has never been sent to the site.
@@ -79,7 +83,7 @@ Open `drh-concours-stats.user.js` first. It has two halves:
 - **Pages never seen, only guessed:** 11 of the 12 region pages (all but Dakhla). The other pages were read correctly from the real copies kept in the private archive.
 
 ## 7. Current State
-- **Last shipped:** v3.1.0, with the regions setting, the last good copy and a diagnostic.
+- **Last shipped:** v3.2.0, with real closing dates, emploi-public.ma searches and the GST note.
 - **Archive:** moved to `drh-sante-docs` on 2026-12-26. No document is copied there yet.
 - **Working on now:** trying the script on the live site.
 - **Next up:** see `TRAJECTORY.md`.
