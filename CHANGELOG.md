@@ -1,0 +1,60 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The version is the `@version` line of `drh-concours-stats.user.js`.
+
+**How to read this:**
+- Newest first. Dates are commit dates. The whole history is here; search it (`Ctrl+F`) for an error message, a file name or a feature.
+- `(a3f291)` is a short SHA — `git show a3f291` to see the diff.
+- Entries explain symptom + cause, not just "fixed."
+- Last known-good commit: search for `✅`. The first hit from the top is the newest version or change that was checked and worked.
+
+---
+
+## [Unreleased]
+_Changes since the last version._
+
+---
+
+## 2026-12-26 — tests, demo and project docs
+
+### Added
+- `CONTEXT.md`: what the project is, how to run it, and what not to break, for the next AI assistant. `(2683e61)`
+- Offline demo (`demo/`): the unmodified script runs on rows taken from the saved real pages by `demo/extract.js`. The site cannot be reached from the development machine. `(ded5e6a)`
+- 68 tests in 6 files. `real` and `assistant` run on real pages saved on 2026-12-26 (`test/fixtures/`), against totals counted by hand. ✅ verified (c734f9f): `node --test test/*.test.js`, 68 of 68 pass. `(c734f9f)`
+
+---
+
+## [v3.0.0] — 2026-12-26
+_First version stored in this repository; no tag yet. "Changed" and "Fixed" compare it with v2.1.0, which was only shared as a file. Checked on saved pages, not yet on the live site._
+
+### Added
+- "En ce moment" tab: what is still open for your profession, read from 17 pages (5 sections, 12 regions), most urgent first. The button now appears on the whole site with a count. `(4f3ad05)`
+- Profession setting (doctor, pharmacist, nurse, technician, dentist, administrative): everything else is filtered out, and fewer history pages are read. `(4f3ad05)`
+- "Liens" tab: the Médical / Paramédical / Administratif buttons found on the current page, all known pages of the 5 sections, and official websites. `(4f3ad05)`
+- "Année typique" (median), reliability with its reasons, and an exact Mann-Kendall trend test, because one exceptional year distorts the average. `(4f3ad05)`
+- Lists cut into screens by the site (`AC_D`) are read to the end by submitting the page's own form. `(4f3ad05)`
+- "Nouveau" mark on notices that were absent from the previous reading. `(4f3ad05)`
+- Automatic updates through `@updateURL`, active once the file is on `main`. `(4f3ad05)`
+
+### Changed
+- **Breaking:** the script has a new name, so userscript managers install it beside older copies. Delete the old one, or it may open in place of v3. `(4f3ad05)`
+- Exams are counted by publication year instead of exam date: a January exam belongs to the previous year's round. Contests still use the exam date. `(4f3ad05)`
+- The panel opens on "En ce moment" instead of the report. A link ending in `#drh-stats` still opens the report. `(4f3ad05)`
+
+### Fixed
+- `Aucun tableau reconnu sur cette page.` on `MA_D` (mutations) — caused by requiring a "type" column that this page does not have. The type now comes from the block title. `(4f3ad05)`
+- Too few posts on some exams (720 instead of 750) — caused by reading only the first number of cells such as `720 30 TTA`, shared between two employers. `(4f3ad05)`
+- Averages too low — caused by counting as zero the years that the site hides (12, 10 or 2 rows per table). History pages are read, and unproven years are left out. `(4f3ad05)`
+- Closed contests shown as open — caused by candidate lists that are image links without text. `(4f3ad05)`
+- "Liste des candidats" opened the notice — caused by taking the first link of a cell that holds both. `(4f3ad05)`
+
+---
+
+## 2026-12-26 — first commit
+- Project started: the repository with its name only. Versions 1 to 2.1.0 were shared as files before it existed, so they have no commit to cite here. `(3a6bc9a)`
+
+---
+
+[Unreleased]: https://github.com/achma-learning/drh.sante---userscript/compare/4f3ad05...HEAD
