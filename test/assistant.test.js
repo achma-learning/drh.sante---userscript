@@ -1,0 +1,224 @@
+// Pages RÉELLES (test/fixtures, 26/12/2026) : examens, mutations, postes de responsabilité, et l'assistant qui les réunit.
+// FICTIFS : AAC_D, EAP_D_Paramedical, EAP_D_D, MA_D_* et l'écran 2 de AC_D (contenu jamais vu).
+const test = require('node:test');
+const eq = require('node:assert').strict;
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium } = require('playwright');
+const SHOTS = process.env.SHOTS;
+const BASE = 'https://drh.sante.gov.ma/Pages/';
+const SRC = path.join(__dirname, '../drh-concours-stats.user.js');
+const read = (f) => fs.readFileSync(path.join(__dirname, 'fixtures', `${f}.html`), 'utf8')
+  .replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style id="SPThemeHideForms"[\s\S]*?<\/style>/, '');
+const R = Object.fromEntries(['Concours_Ex_C', 'EAP_D', 'EAP_D_Medical', 'EAP_D_Medical_Ts', 'MA_D', 'AC_D'].map((f) => [f, read(f)]));
+R['ConcoursRegion/Dakhla-Oued-Ed-Dahab'] = read('Dakhla');
+const doc = (b) => `<!DOCTYPE html><meta charset="utf-8"><body>${b}`;
+const table = (head, rows) => `<table><tr>${head.map((x) => `<td>${x}</td>`).join('')}</tr>${rows.map((r) => `<tr>${r.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+const CAP = doc(table(['Date CAP', 'Date Publication', 'Grade', 'Liste', 'Résultat CAP'], [['20/01/2027', '20/12/2026', 'Technicien 2ème Grade', '<a href="/l.pdf">Liste</a>', '']]));
+const quiet = doc(table(['Date de Session', 'Date de Publication', 'Grade', 'Avis', 'Postes Ouverts', 'Résultat'], [['14/07/2024', '14/06/2024', 'Medecin Premier Grade', '<a href="/a.pdf">Avis</a>', '5', '<a href="/r.pdf">R</a>']]));
+const REGIONS = ['Tanger-Tétouan-Al-Houceima', 'Oriental', 'Fés-Meknès', 'Rabat-Salé-Kénitra', 'Béni-Mellal-Khenifra', 'Casablanca-Settat', 'Marrakech-Safi', 'Drâa-Tafilalet', 'Souss-Massa', 'Guelmim-Oued-Noun', 'Laâyoune-Saguia-al-Hamra'];
+const SITE = { ...Object.fromEntries(REGIONS.map((x) => [`ConcoursRegion/${x}`, quiet])), ...R, AAC_D: CAP };
+
+test('assistant et pages réelles', { concurrency: true }, async (t) => {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const start = async (file, { role = null, site = SITE, hash = '', opts = {}, post } = {}) => {
+    const ctx = await browser.newContext({ viewport: { width: 1200, height: 1000 }, ...opts });
+    if (role !== null) await ctx.addInitScript((r) => { if (localStorage.getItem('drh-concours-stats:role') === null) localStorage.setItem('drh-concours-stats:role', r); }, role);
+    const p = await ctx.newPage();
+    p.seen = []; p.errors = []; p.on('pageerror', (e) => p.errors.push(e.message));
+    await p.clock.setFixedTime(new Date('2026-12-26T12:00:00Z'));
+    p.site = { ...site };
+    await p.route('**/*', (r) => {
+      const q = r.request();
+      if (!['document', 'fetch'].includes(q.resourceType())) return r.fulfill({ status: 404, body: '' });
+      const f = decodeURIComponent(q.url().split('#')[0]).replace(BASE, '').replace('.aspx', '');
+      p.seen.push(q.method() === 'POST' ? `POST ${f}` : f);
+      if (q.method() === 'POST') return r.fulfill({ contentType: 'text/html; charset=utf-8', body: post(new URLSearchParams(q.postData()), p) });
+      return p.site[f] ? r.fulfill({ contentType: 'text/html; charset=utf-8', body: p.site[f] }) : r.fulfill({ status: 404, body: 'x' });
+    });
+    await p.goto(`${BASE + file}.aspx${hash}`);
+    await p.addScriptTag({ path: SRC });
+    return p;
+  };
+  const fab = (p) => p.getByRole('button', { name: 'Assistant DRH' });
+  const settled = (p) => p.waitForFunction(() => { const x = document.getElementById('drh-stats-host').shadowRoot.querySelector('[aria-live]'); return x && !/^Lecture|pas encore/.test(x.textContent); }, null, { timeout: 40000 });
+  const text = (p, s) => p.locator(s).first().innerText();
+  const tiles = (p) => p.locator('.tile .val').allTextContents();
+  const line = async (p, n) => (await p.locator('tbody tr', { has: p.locator('th', { hasText: n }) }).locator('td').allTextContents()).join(' | ');
+  const fits = (p) => p.locator('main').evaluate((m) => m.scrollWidth <= m.clientWidth);
+  const long = async (p, n) => { if (!SHOTS) return; const v = p.viewportSize(); await p.setViewportSize({ width: v.width, height: 2400 }); await p.screenshot({ path: `${SHOTS}/a-${n}.png` }); await p.setViewportSize(v); };
+  /** Lit une page réelle avec le code du script, sans interface. */
+  const parse = async (file) => {
+    const p = await browser.newPage();
+    const src = fs.readFileSync(SRC, 'utf8');
+    const core = src.slice(src.indexOf('const Core ='), src.indexOf('/** Mots de l'));
+    return p.evaluate(([c, h, u]) => { const Core = new Function(`${c}; return Core;`)(); const d = new DOMParser().parseFromString(h, 'text/html');
+      return { rows: Core.parseDoc(d, u).map((r) => ({ ...r, st: Core.statusOf(r, '2026-12-26'), y: Core.yearOf(r) })), near: Core.related(d, u), short: Core.shortTables(d, u, Core.parseDoc(d, u)), next: Core.nextScreen(d)?.toString() }; },
+    [core, R[file], `${BASE + file}.aspx`]);
+  };
+  const by = (rows, f, v = (r) => r.posts) => rows.reduce((o, r) => { o[f(r)] = (o[f(r)] || 0) + v(r); return o; }, {});
+
+  await Promise.all([
+    t.test('EAP_D : 30 lignes, 5308 postes, cellules réparties additionnées', async () => {
+      const { rows, short } = await parse('EAP_D');
+      eq.equal(rows.length, 30);
+      eq.deepEqual(by(rows, (r) => r.corps), { Médical: 2120, Paramédical: 2936, 'Administratif et technique': 252 });
+      eq.deepEqual(short.map((x) => x.url.split('/').pop()), ['EAP_D_Medical.aspx', 'EAP_D_Paramedical.aspx', 'EAP_D_D.aspx']);
+      eq.ok(rows.every((r) => !/^.+[A-ZÉ]{3}|1 ére|Redac|Ingenieur/.test(r.gradeLabel)), [...new Set(rows.map((r) => r.gradeLabel))].join(' / '));
+    }),
+    t.test('EAP_D_Medical : totaux par exercice', async () => {
+      const { rows } = await parse('EAP_D_Medical');
+      eq.equal(rows.length, 60);
+      eq.deepEqual(by(rows, (r) => r.y), { 2020: 2313, 2021: 1054, 2022: 2169, 2023: 955, 2024: 992, 2025: 2219, 2026: 2060 });
+      eq.equal(rows.filter((r) => r.st === 'check').reduce((s, r) => s + r.posts, 0), 1460);
+    }),
+    t.test('boutons des corps : le texte dit le corps, pas le nom du fichier', async () => {
+      const { near } = await parse('EAP_D_Medical_Ts');
+      eq.deepEqual(near.map((x) => [x.url.split('/').pop(), x.corps]).sort(), [['EAP_D_D.aspx', 'Administratif et technique'], ['EAP_D_Medical.aspx', 'Médical'], ['EAP_D_Paramedical.aspx', 'Paramédical']]);
+    }),
+    t.test('MA_D : 24 lignes, type lu dans le titre du bloc', async () => {
+      const { rows } = await parse('MA_D');
+      eq.equal(rows.length, 24);
+      eq.deepEqual(by(rows, (r) => r.gradeLabel, () => 1), { 'Réunion de conjoint': 6, 'Mouvement régulier': 6, 'Raisons de santé': 6, 'Appel à candidature': 6 });
+      eq.deepEqual(by(rows, (r) => r.region, () => 1), { Médical: 8, Paramédical: 8, 'Administratif et technique': 8 });
+      eq.ok(rows.every((r) => r.st === 'done'), 'rien d’ouvert');
+    }),
+    t.test('AC_D : 10 lignes, écran suivant reconnu', async () => {
+      const { rows, next } = await parse('AC_D');
+      eq.equal(rows.length, 10);
+      eq.equal(rows.filter((r) => /ISPITS/.test(r.gradeLabel)).length, 7);
+      const f = new URLSearchParams(next);
+      eq.ok(f.get('__EVENTTARGET').startsWith('ctl00$PlaceHolderMain$g_'));
+      eq.ok(f.get('__EVENTARGUMENT').includes('p_Date_Session=20251223 00:00:00'), f.get('__EVENTARGUMENT'));
+      eq.equal(f.get('__VIEWSTATE'), 'VS');
+    }),
+
+    t.test('médecin : ce qui est d’actualité sur tout le site', async () => {
+      const p = await start('Accueil', { site: { ...SITE, Accueil: doc('<h1>Accueil</h1>') } });
+      eq.deepEqual(await fab(p).allTextContents(), ['Assistant DRH']);
+      await fab(p).click();
+      eq.equal(p.seen.length, 1, 'rien n’est lu avant le choix du métier');
+      await p.locator('.choose button', { hasText: 'Médecin' }).click();
+      await settled(p);
+      const b = await text(p, '.brief');
+      for (const s of ['2 annonces à vérifier pour « Médecin », 1 225 postes', 'épreuve le 10/01/2027, dans 15 jours', 'Dépôt clos, épreuve à venir : 1 annonce, 74 postes']) eq.ok(b.replace(/\u202f|\u00a0/g, ' ').includes(s), `${s} ← ${b}`);
+      eq.equal(await p.locator('main > .live li').count(), 2);
+      eq.equal(await p.locator('.miss').count(), 0, (await p.locator('.miss').allTextContents()).join());
+      eq.equal(await p.locator('.new').count(), 0, 'première lecture : rien n’est « nouveau »');
+      eq.deepEqual(await p.locator('.card strong').allTextContents(), ['Concours de la Santé', "Examens d'aptitude", 'Mutations', 'Avancement au choix', 'Postes de responsabilité']);
+      await long(p, 'medecin');
+      eq.equal(p.seen.filter((x) => x === 'EAP_D').length, 1);
+      const n = p.seen.length;
+      await p.getByRole('button', { name: 'Fermer' }).click();
+      eq.equal(await fab(p).textContent(), 'Assistant DRH2');
+      await fab(p).click();
+      eq.equal(p.seen.length, n, 'lecture gardée : rien n’est relu');
+      await p.getByRole('tab', { name: 'Liens' }).click();
+      const out = await p.locator('.links a[target=_blank]').evaluateAll((l) => l.map((a) => [a.textContent, a.rel, a.protocol]));
+      eq.equal(out[0][0], 'Médicaments (AMMPS)');
+      eq.ok(out.every((x) => x[1].includes('noopener') && x[2] === 'https:'));
+      await p.locator('summary', { hasText: 'Concours' }).click();
+      eq.equal(await p.locator('details[open] .links').nth(1).locator('li').count(), 12);
+      await long(p, 'liens');
+      eq.deepEqual(p.errors, []);
+    }),
+    t.test('technicien : tableau plein et d’actualité → la suite est lue ; annonce nouvelle signalée', async () => {
+      const more = doc(`<span>Corps : Administratif et Technique</span>${table(['Date de Session', 'Date de Publication', "Grade d'accès", 'Avis', 'Postes Ouverts', 'Résultat'], [['17/01/2027', '21/12/2026', 'Technicien 1er grade', '<a href="/t.pdf">Avis</a>', '33', '']])}`);
+      const p = await start('Accueil', { role: 'technicien', site: { ...SITE, Accueil: doc('x'), EAP_D_D: more } });
+      await fab(p).click();
+      await settled(p);
+      eq.ok(p.seen.includes('EAP_D_D') && !p.seen.includes('EAP_D_Medical'), 'seul le tableau plein est complété');
+      const b = (await text(p, '.brief')).replace(/\u202f|\u00a0/g, ' ');
+      eq.ok(b.startsWith('6 annonces à vérifier'), b); // 4 concours + 1 examen caché + 1 CAP
+      p.site.AAC_D = CAP.replace('</table>', '<tr><td>25/01/2027</td><td>24/12/2026</td><td>Technicien 1er Grade</td><td><a href="/n.pdf">Liste</a></td><td></td></tr></table>');
+      await p.getByRole('button', { name: 'Actualiser' }).click();
+      await p.locator('.new').waitFor({ timeout: 40000 });
+      await settled(p);
+      eq.equal(await p.locator('.new').count(), 1);
+      await long(p, 'technicien');
+      eq.deepEqual(p.errors, []);
+    }),
+    t.test('panne : la page est nommée, ses annonces précédentes restent', async () => {
+      const p = await start('Accueil', { role: 'medecin', site: { ...SITE, Accueil: doc('x') } });
+      await fab(p).click();
+      await settled(p);
+      delete p.site.EAP_D;
+      await p.getByRole('button', { name: 'Actualiser' }).click();
+      await p.locator('.miss').waitFor({ timeout: 40000 });
+      eq.ok((await p.locator('.miss').textContent()).includes('EAP_D (HTTP 404)'));
+      eq.equal(await p.locator('main > .live li').count(), 2);
+    }),
+    t.test('site muet : message clair, sans erreur', async () => {
+      const p = await start('Accueil', { role: 'medecin', site: { Accueil: doc('x') } });
+      await fab(p).click();
+      await p.locator('.miss').waitFor({ timeout: 40000 });
+      eq.ok((await text(p, '.brief')).includes('Rien à afficher'), await text(p, '.brief'));
+      eq.deepEqual(p.errors, []);
+    }),
+    t.test('carte de rubrique → rapport ouvert sur la page', async () => {
+      const p = await start('EAP_D', { role: 'medecin' });
+      await fab(p).click();
+      await settled(p);
+      const hrefs = await p.locator('.card').evaluateAll((l) => l.map((a) => a.href));
+      eq.ok(hrefs[2].endsWith('/Pages/MA_D.aspx#drh-stats'));
+      await p.locator('.card').nth(1).click(); // rubrique de la page affichée : pas de rechargement
+      eq.equal(await p.getByRole('tab', { name: 'Rapport' }).getAttribute('aria-selected'), 'true');
+      await settled(p);
+      eq.ok(p.seen.includes('EAP_D_Medical'));
+      eq.equal(await line(p, 'Médecin grade principal'), '3 848 | 7 | 0 | 549,7 | 570 | 341 – 750'.replace(/ (?=848)/, '\u202f'));
+      await long(p, 'eap-medecin');
+      await p.getByRole('tab', { name: 'Liens' }).click();
+      eq.deepEqual(await p.locator('.quick').first().locator('.btn').allTextContents(), ['Toutes les sessions : Médical', 'Toutes les sessions : Paramédical', 'Toutes les sessions : Administratif et technique']);
+      eq.deepEqual(p.errors, []);
+    }),
+    t.test('EAP_D_Medical_Ts : la page complète est lue à la place des écrans', async () => {
+      const p = await start('EAP_D_Medical_Ts', { role: 'medecin', hash: '#drh-stats' });
+      await settled(p);
+      eq.deepEqual(p.seen, ['EAP_D_Medical_Ts', 'EAP_D_Medical']);
+      eq.equal(await p.locator('.warn').count(), 0);
+      eq.equal(await line(p, 'Médecin hors grade').then((x) => x.split(' | ')[3]), '397,3');
+      await p.getByRole('tab', { name: 'Liens' }).click();
+      eq.deepEqual((await p.locator('.quick').first().locator('.btn').allTextContents()).sort(), ['Administratif et technique', 'Médical', 'Paramédical']);
+      await long(p, 'liens-ts');
+    }),
+    t.test('AC_D : les écrans suivants sont lus par le formulaire de la page', async () => {
+      const row = (d, n) => `<tr><td>${d}</td><td>${d}</td><td>Appel à candidature pour le poste de directeur ${n}</td><td><a href="/${n}.pdf">Avis</a></td><td></td><td></td><td></td></tr>`;
+      const screen = (rows, more) => doc(`<form><table><tr><td>Date Session</td><td>Date Publication</td><td>Titre</td><td>Avis</td><td>Formulaire</td><td>Planning</td><td>Résultat</td></tr>${rows}</table><table><tr><td class="ms-paging">${more ? `<a href="javascript: __doPostBack('ctl00$x','${more}')"><img src="next.gif" alt="Suivant"></a>` : '11 - 13'}</td></tr></table></form>`);
+      const post = (f) => (f.get('__EVENTARGUMENT') === 'p3' ? screen(row('05/03/2023', 'c'), '') : screen(row('10/06/2025', 'a') + row('11/06/2024', 'b'), 'p3'));
+      const p = await start('AC_D', { role: 'medecin', hash: '#drh-stats', post });
+      await settled(p);
+      eq.deepEqual(p.seen, ['AC_D', 'AC_D', 'POST AC_D', 'POST AC_D']);
+      eq.equal((await tiles(p))[0], '13');
+      eq.equal(await p.locator('.warn').count(), 0);
+      await long(p, 'ac');
+      const q = await start('AC_D', { role: 'medecin', hash: '#drh-stats', post: () => R.AC_D }); // le site renvoie toujours le même écran
+      await settled(q);
+      eq.equal((await tiles(q))[0], '10');
+      eq.ok((await text(q, '.warn')).includes('plusieurs écrans'));
+      eq.deepEqual(q.errors, []);
+    }),
+    t.test('MA_D : rapport par type, historique du corps', async () => {
+      const p = await start('MA_D', { role: 'infirmier', hash: '#drh-stats' });
+      await settled(p);
+      eq.deepEqual(p.seen, ['MA_D', 'MA_D_Paramedical']);
+      eq.deepEqual(await tiles(p), ['8', '0', '—'], 'deux lignes par type : une année vide ne prouve rien');
+      eq.ok((await text(p, '.warn')).includes('MA_D_Paramedical (HTTP 404)'));
+      await long(p, 'ma-infirmier');
+      eq.deepEqual(p.errors, []);
+    }),
+    t.test('mobile, clair et sombre : rien ne déborde', async () => {
+      for (const colorScheme of ['light', 'dark']) {
+        const p = await start('EAP_D', { role: 'medecin', opts: { viewport: { width: 375, height: 760 }, colorScheme } });
+        await fab(p).click();
+        await settled(p);
+        await long(p, `mobile-${colorScheme}`);
+        for (const tab of ['Liens', 'Guide', 'Données', 'Rapport', 'En ce moment']) {
+          await p.getByRole('tab', { name: tab }).click();
+          eq.ok(await fits(p), `${colorScheme} ${tab}`);
+          if (tab === 'Liens') await long(p, `mobile-liens-${colorScheme}`);
+        }
+      }
+    }),
+  ]);
+});

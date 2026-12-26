@@ -1,0 +1,157 @@
+const test = require('node:test');
+const eq = require('node:assert').strict;
+const C = require('../drh-concours-stats.user.js');
+const T = '2026-12-26';
+const row = (o) => ({ kind: 'concours', title: '', session: '2024-07-14', publication: '2024-06-14', deadline: null, gradeKey: 'medecin1', gradeLabel: 'M', region: 'R', posts: 10, processed: false, href: 'a', page: 'p', ...o });
+
+test('dates', () => {
+  eq.equal(C.parseDate('22/09/2024'), '2024-09-22');
+  eq.equal(C.parseDate('\u200b 22 / 09 / 2024 '), '2024-09-22');
+  eq.equal(C.parseDate('1er août 2024'), '2024-08-01');
+  eq.equal(C.parseDate('14/07/2024 reporté au 21/07/2024'), '2024-07-21');
+  eq.equal(C.parseDate('31/02/2024'), null);
+  eq.equal(C.parseDate(''), null);
+});
+test('postes : inconnu n’est pas zéro', () => {
+  eq.equal(C.parsePosts('07'), 7);
+  eq.equal(C.parsePosts('40 postes'), 40);
+  eq.equal(C.parsePosts('1 200'), 1200);
+  eq.equal(C.parsePosts('-'), null);
+  eq.equal(C.parsePosts('\u200b'), null);
+});
+test('grades', () => {
+  const k = (g, s) => C.classify(g, s).key;
+  for (const g of ['Medecin Premier Grade', 'Médecin 1er grade', 'MÉDECINS DU 1 er GRADE', 'Médecins généralistes premier grade']) eq.equal(k(g), 'medecin1', g);
+  eq.equal(k('Pharmacien Premier Grade'), 'pharmacien1');
+  eq.notEqual(k('Technicien de santé 1er grade (préparateur en pharmacie)'), 'pharmacien1');
+  eq.notEqual(k('Médecin principal'), 'medecin1');
+  eq.notEqual(k('Médecin spécialiste 1er grade'), 'medecin1');
+  eq.equal(k('Infirmier Premier Grade'), k('Infirmier 1er grade'));
+  eq.notEqual(k('Administrateur 2eme Grade'), k('Administrateur 3eme Grade'));
+});
+test('régions, avec les orthographes du site', () => {
+  eq.equal(C.pageRegion('https://drh.sante.gov.ma/Pages/ConcoursRegion/F%C3%A9s-Mekn%C3%A8s.aspx'), 'Fès-Meknès');
+  eq.equal(C.pageRegion('https://drh.sante.gov.ma/Pages/ConcoursRegion/La%C3%A2youne-Saguia-al-Hamra.aspx'), 'Laâyoune-Sakia El Hamra');
+  eq.equal(C.pageRegion('https://drh.sante.gov.ma/Pages/ConcoursRegion/Tanger-T%C3%A9touan-Al-Houceima.aspx'), 'Tanger-Tétouan-Al Hoceïma');
+  eq.equal(C.pageRegion('https://drh.sante.gov.ma/Pages/ConcoursRegion/Concours_Ex_D_Adminstratif_D_BMK.aspx'), 'Béni Mellal-Khénifra');
+  eq.equal(C.findRegion('Beni mellal-Khénifra'), 'Béni Mellal-Khénifra');
+  eq.equal(C.pageRegion('https://drh.sante.gov.ma/Pages/ConcoursRegion/%E9.aspx'), null);
+});
+test('statut', () => {
+  const s = (o) => C.statusOf(row(o), T);
+  eq.equal(s({}), 'closed');
+  eq.equal(s({ session: T }), 'closed');
+  eq.equal(s({ session: '2026-12-29' }), 'check');
+  eq.equal(s({ session: '2027-01-11' }), 'check');
+  eq.equal(s({ session: '2027-01-12' }), 'likely');
+  eq.equal(s({ session: '2027-02-01', processed: true }), 'listed'); // liste publiée avant l'épreuve
+  eq.equal(s({ processed: true }), 'closed');
+  eq.equal(s({ session: '2027-02-01', deadline: T }), 'open');
+  eq.equal(s({ session: '2027-02-01', deadline: '2026-12-25' }), 'closed');
+  eq.equal(s({ session: null }), 'unknown');
+});
+test('moyenne : année en cours exclue, année creuse = 0, indépendante du filtre', () => {
+  const med = [['2022-05-01', 10], ['2024-05-01', 20], ['2026-05-01', 999]].map(([session, posts]) => row({ session, posts }));
+  const pha = [row({ session: '2024-05-01', posts: 6, gradeKey: 'pharmacien1' })];
+  const all = C.report([...med, ...pha], T);
+  eq.deepEqual(all.years, [2022, 2023, 2024, 2025]); // des lignes 2026 existent : 2025 est un vrai zéro
+  eq.equal(all.grades[0].perYear, 7.5);
+  eq.equal(all.grades[1].perYear, 1.5);
+  eq.equal(C.report(pha, T, [...med, ...pha]).grades[0].perYear, 1.5);
+  eq.equal(C.report([med[2]], T).all.perYear, null);
+});
+test('postes inconnus : le concours compte, pas ses postes', () => {
+  const r = C.report([row({ posts: 10 }), row({ posts: null })], T).all;
+  eq.equal(r.total, 10); eq.equal(r.count, 2);
+});
+test('doublons', () => {
+  eq.equal(C.dedupe([row({}), row({ page: 'q', href: 'b' })]).length, 1);
+  eq.equal(C.dedupe([row({}), row({})]).length, 1);
+  eq.equal(C.dedupe([row({}), row({ href: 'b' })]).length, 2);
+  eq.equal(C.dedupe([row({}), row({ page: 'q', processed: true })])[0].processed, true);
+});
+test('CSV : formule neutralisée, guillemets, BOM', () => {
+  const csv = C.toCsv([row({ gradeLabel: '=1+1', region: 'a;"b"' })], T);
+  eq.ok(csv.startsWith('\ufeff')); eq.ok(csv.includes("'=1+1")); eq.ok(csv.includes('"a;""b"""'));
+});
+test('12 régions : adresses identiques à la liste du site', () => {
+  const urls = require('node:fs').readFileSync(`${__dirname}/fixtures/regions.txt`, 'utf8').trim().split(/\s+/).map(decodeURIComponent).sort();
+  const seeds = C.PROFILES[0].seeds.filter((x) => x.startsWith('ConcoursRegion/')).map((x) => `https://drh.sante.gov.ma/Pages/${x}.aspx`).sort();
+  eq.equal(urls.length, 12);
+  eq.deepEqual(seeds, urls);
+  eq.equal(new Set(urls.map(C.pageRegion)).size, 12);
+});
+test('historiques « Toutes les Sessions » : corps et organisateur', () => {
+  const u = (x) => `https://drh.sante.gov.ma/Pages/${x}.aspx`;
+  eq.equal(C.historyCorps(u('Concours_Ex_D_ParaMedical_D_DOAD')), 'Paramédical');
+  eq.equal(C.historyCorps(u('ConcoursRegion/Concours_Ex_D_Medical_D_DOAD')), 'Médical');
+  eq.equal(C.historyCorps(u('Concours_Ex_D_Adminstratif_C')), 'Administratif et technique');
+  eq.equal(C.historyCorps(u('Concours_Ex_C')), null);
+  eq.equal(C.originOf(u('Concours_Ex_D_Adminstratif_D_DOAD')), 'regional');
+  eq.equal(C.originOf(u('Concours_Ex_D_Adminstratif_C')), 'central');
+  eq.equal(C.pageRegion(u('Concours_Ex_D_ParaMedical_D_DOAD')), 'Dakhla-Oued Ed-Dahab');
+});
+test('métiers : chacun voit ses concours, rien ne se perd', () => {
+  const who = (gradeLabel, corps, kind = 'concours') => ['medecin', 'pharmacien', 'dentiste', 'infirmier', 'technicien', 'administratif'].filter((k) => C.forRole({ kind, gradeLabel, title: '', corps, region: '' }, k)).join();
+  eq.equal(who('Médecin 1er grade'), 'medecin');
+  eq.equal(who('Chirurgien-dentiste 1er grade'), 'dentiste');
+  eq.equal(who('Médecin + Pharmacien (avis commun)'), 'medecin,pharmacien');
+  eq.equal(who('Infirmier(e) et Technicien de Santé 1ER GRADE'), 'infirmier');
+  eq.equal(who('Technicien 4eme Grade'), 'technicien');
+  eq.equal(who('Adjoint Technique 3eme Grade'), 'technicien');
+  for (const g of ['Administrateur 2eme Grade', "Ingénieur d'Etat 1er Grade", 'Architecte 1er grade']) eq.equal(who(g), 'administratif', g);
+  eq.equal(who('Psychologue', 'Administratif et technique'), 'administratif', 'le titre du tableau tranche');
+  eq.equal(who('Mouvement régulier', undefined, 'mutation').split(',').length, 6, 'sans précision : visible par tous');
+});
+test('grades : « (N.S) », capitales et numéros', () => {
+  const g = (x) => C.classify(x);
+  eq.equal(g('Technicien 3eme Grade (N.S)').key, g('Technicien 3ème grade').key);
+  eq.equal(g('Technicien Troisième Grade').key, g('Technicien 3eme Grade').key);
+  eq.notEqual(g('Technicien 3eme Grade').key, g('Technicien 4eme Grade').key);
+  eq.equal(g('Technicien 4eme Grade').label, 'Technicien 4e grade');
+  eq.equal(g('Infirmier(e) et Technicien de Santé 1ER GRADE').label, 'Infirmier(e) et Technicien de Santé 1er grade');
+  eq.equal(g("INGENIEUR D'ETAT 1ER GRADE").label, "Ingenieur d'etat 1er grade");
+});
+test('spécialité écrite après la région', () => {
+  eq.equal(C.detailOf('Dakhla-Oued Eddahab-Mécanique Auto'), 'Mécanique Auto');
+  eq.equal(C.detailOf('Dahkla-Oued Eddahab chauffeur'), 'Chauffeur');
+  eq.equal(C.detailOf('Dakhla-Oued Eddahab Avis'), '');
+  eq.equal(C.detailOf('Avis de concours'), '');
+});
+test('statistiques vérifiées à la main', () => {
+  const s = C.yearStats([5, 5, 5, 45]);
+  eq.deepEqual([s.mean, s.median, s.min, s.max, s.spike, s.cover], [15, 5, 5, 45, 3, 0.6]);
+  eq.equal(C.yearStats([8, 10, 12]).spike, -1);
+  eq.equal(C.trend([1, 2, 3]), null, 'trois années ne prouvent rien');
+  const t = C.trend([1, 3, 5, 7]);
+  eq.deepEqual([t.slope, t.clear], [2, true]);
+  eq.ok(Math.abs(t.p - 2 / 24) < 1e-12); // 2 ordres parfaits sur 4! = 24
+  eq.ok(Math.abs(C.trend([10, 20, 15, 30]).p - 8 / 24) < 1e-12);
+  eq.equal(C.trend([7, 7, 7, 7]).clear, false);
+});
+test('fiabilité : années, pages manquantes, tableau coupé, site en retard', () => {
+  const f = (o) => C.reliability({ years: [2021, 2022, 2023, 2024, 2025], last: '2026-05-01', today: T, unreadable: 0, ...o }).level;
+  eq.equal(f({}), 2);
+  eq.equal(f({ years: [2023, 2024, 2025] }), 1);
+  eq.equal(f({ years: [2025] }), 0);
+  eq.equal(f({ partial: true }), 1);
+  eq.equal(f({ cut: true }), 1);
+  eq.equal(f({ last: '2024-10-01' }), 0);
+});
+test('tableau coupé : sa première année ne compte pas, et chaque corps a son début', () => {
+  const r = (y, corps, posts) => row({ session: `${y}-05-01`, publication: null, region: 'R', corps, posts });
+  const rows = [r(2024, 'A', 4), r(2025, 'A', 8), r(2026, 'A', 2), r(2022, 'B', 10), r(2023, 'B', 20), r(2024, 'B', 30), r(2025, 'B', 40), r(2026, 'B', 5)];
+  const A = rows.filter((x) => x.corps === 'A');
+  eq.deepEqual(C.report(A, T, rows).years, [2024, 2025]); // et non 2022-2025, qui diviserait par deux
+  eq.equal(C.report(A, T, rows).all.perYear, 6);
+  eq.deepEqual(C.report(A, T, rows, true, new Set(['R|A'])).years, [2025]);
+  eq.deepEqual(C.report(rows, T, rows).years, [2024, 2025], 'total : années connues pour tous les corps');
+});
+test('année en cours : comptée seulement quand elle ne peut plus changer', () => {
+  const r = [20, 25, 30].map((d, i) => row({ session: '2026-06-30', publication: `2026-06-${String(30 - d + 0).padStart(2, '0') === '00' ? '01' : String(30 - d).padStart(2, '0')}`, posts: i + 1 }));
+  eq.equal(C.yearIsClosed(r, '2026-12-26'), true); // 5 jours restants, délai le plus court : 20
+  eq.equal(C.yearIsClosed(r, '2026-12-01'), false); // 30 jours restants
+  eq.equal(C.yearIsClosed(r.slice(1), '2026-12-26'), false, 'moins de 3 délais : prudence');
+  eq.deepEqual(C.report(r, '2026-12-26').years, [2026]);
+  eq.deepEqual(C.report(r, '2026-12-01').years, []);
+});
