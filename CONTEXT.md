@@ -19,7 +19,7 @@ _Last synced: 2026-12-26 @ 386c913
   sh demo/build.sh && python3 -m http.server -d demo/dist 8765
   ```
   Then open http://127.0.0.1:8765.
-- **Run the tests:** `node --test test/*.test.js` (78 tests, about 15 seconds).
+- **Run the tests:** `node --test test/*.test.js` (79 tests, about 15 seconds).
 - **Build / deploy:** none. The `.user.js` file is the product. Userscript managers update from the raw file on `main` (`@updateURL`), and only when `@version` goes up.
 - **Required env vars:** none. No keys, no accounts.
 
@@ -38,6 +38,7 @@ Open `drh-concours-stats.user.js` first. It has two halves:
   - `corpsButtons` / `historyCorps`: which staff group (Médical, Paramédical, Administratif) a page is about, from the site's own buttons.
   - `shortTables` + `fullYears` + `yearsFor`: which years are complete enough to be averaged.
   - `CLOSING` + `closingOf`: real closing dates copied from emploi-public.ma, matched on exam date, grade key and posts.
+  - `EAP_NOTICES`: closing date and posts per employer of coming promotion exams, read by eye in the scanned notice.
   - `statusOf`: open, probably open, to check, closed.
   - `forRole`, `forGrade`, `inRegions`: is this row for this profession, this current grade, these regions?
   - `LADDERS` + `stepOf`: the grades of each staff group in order, and the step (n) of a row.
@@ -82,14 +83,14 @@ Open `drh-concours-stats.user.js` first. It has two halves:
   - "Étape" is the grade's place in the staff group, never the "échelon" (pay step). Ladder lengths come from the decrees named above `LADDERS`; two of them (rédacteurs, auxiliary nurses) come from published pay grids and the site's own exams.
   - GST: publishing is moving from the DRH site to the regional groups, region by region. The script only links to them: `@grant none` can't read another site. Update `GST` and `GST_READ` when a group starts or opens a website.
   - Regions: exams, transfers and promotions carry no region, so the filter never hides them. A region page opened on purpose is never emptied by it.
-- **Not checked live:** the 17-page reading has only run on saved pages, because the site refuses connections from the development machine. `nextScreen` picks the right button on 55 real pages, but its request has never been sent to the site.
+- **Live check (2026-12-26, v3.3.0):** all 17 pages read without failure in a real browser, 24 to 36 rows per region page. The development machine itself can't reach the site. `nextScreen` picks the right button on 55 real pages, but its request has never been sent to the site.
 - **Skip on cleanup passes:** `retry` (SharePoint fills some lists late), the zero-width character filter in `clean`, and `skip: /^concours_ex_d$/`. That page lists the latest contests of every organiser; the script already reads them on the central page and the 12 region pages.
-- **Pages never seen, only guessed:** 11 of the 12 region pages (all but Dakhla). The other pages were read correctly from the real copies kept in the private archive.
+- **Region pages:** all 12 are read live; only Dakhla has a fixture. The other pages were read correctly from the real copies kept in the private archive.
 
 ## 7. Current State
-- **Last shipped:** v3.3.0, with the current grade (step n/total) and the 12 GST links.
+- **Last shipped:** v3.3.1, with the real closing date of the medical promotion exams. Before it, v3.3.0 added the current grade (step n/total) and the 12 GST links.
 - **Archive:** moved to `drh-sante-docs` on 2026-12-26. No document is copied there yet.
-- **Working on now:** trying the script on the live site.
+- **Working on now:** an hourly review until 2026-12-28.
 - **Next up:** see `TRAJECTORY.md`.
 
 ## 8. Update Protocol (Verbatim)
