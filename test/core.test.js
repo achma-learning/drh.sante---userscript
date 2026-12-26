@@ -217,15 +217,14 @@ test('grades : étape n/total et étape suivante', () => {
 
 test('faits médicaux : le script dit exactement ce que dit snapshot/faits-medicaux.csv', () => {
   const [head, ...lines] = require('node:fs').readFileSync(require('node:path').join(__dirname, '../snapshot/faits-medicaux.csv'), 'utf8').replace(/^\ufeff/, '').trim().split(/\r?\n/);
-  eq.equal(head, 'rubrique,session,metier,grade,region,date_limite,postes,admis,convoques_environ');
-  const key = (job, grade) => C.classify(`${job} ${grade}`).key;
-  const csv = lines.map((l) => l.split(',')).map(([kind, session, job, grade, region, ...rest]) => [kind === 'Concours' ? 'concours' : 'eap', session, key(job, grade), region, ...rest].join('|'));
-  const own = [...C.EXAMS.map((x) => ['eap', x.session, x.gradeKey, '', x.closing, x.posts, x.admitted ?? '', x.invited ?? ''].join('|')),
-    ...C.CONTEST_FACTS.flatMap(([session, closing, region, keys]) => keys.split(' ').map((k) => ['concours', session, k, region, closing, '', '', ''].join('|')))];
-  eq.equal(own.length, 127);
+  eq.equal(head, 'rubrique,session,metier,grade,region,date_limite,postes,convoques,admis,annonce_site');
+  const csv = lines.map((l) => l.split(',')).map(([kind, session, job, grade, ...rest]) => [kind === 'Concours' ? 'concours' : 'eap', session, C.classify(`${job} ${grade}`).key, ...rest].join('|'));
+  const own = [...C.EXAMS, ...C.CONTESTS].map((x) => [x.kind, x.session, x.gradeKey, x.region ?? '', x.closing, x.posts, x.invited ?? '', x.admitted ?? '', x.announced ? 'oui' : 'non'].join('|'));
+  eq.equal(C.EXAMS.length, 60);
+  eq.equal(C.CONTESTS.length, 106);
   eq.deepEqual(own.sort(), csv.sort());
-  for (const x of C.EXAMS) eq.equal(C.classify(x.gradeLabel).key, x.gradeKey);
-  for (const [, , region] of C.CONTEST_FACTS) eq.ok(region === C.CENTRAL || C.REGION_NAMES.includes(region), region);
+  for (const x of [...C.EXAMS, ...C.CONTESTS]) eq.equal(C.classify(x.gradeLabel).key, x.gradeKey);
+  for (const { region } of C.CONTESTS) eq.ok(region === C.CENTRAL || C.REGION_NAMES.includes(region), region);
 });
 
 test('faits médicaux : dates limites des épreuves passées, dernier résultat, admis sur postes', () => {
@@ -243,4 +242,27 @@ test('faits médicaux : dates limites des épreuves passées, dernier résultat,
   // Hors grade : 312 + 320 + 673 + 15 + 631 admis pour 380 + 410 + 816 + 30 + 748 postes ; janvier 2027 n'est pas compté.
   eq.deepEqual(C.admission(C.EXAMS.filter((x) => x.gradeKey === 'medecin-hors')), { exams: 5, admitted: 1951, posts: 2384, share: 82 });
   eq.equal(C.admission(C.EXAMS.filter((x) => x.session > '2026-01-01')), null);
+});
+
+test('concours médicaux : convoqués par poste et admis, inconnu n’est pas zéro', () => {
+  const only = (o) => C.CONTESTS.filter((x) => Object.entries(o).every(([k, v]) => x[k] === v));
+  // Dentistes, additionnés à la main dans findings/medical.md : 21 concours au résultat connu, 78 postes, 977 convoqués, 78 admis.
+  const dent = C.tally(only({ gradeKey: 'dentiste1' }).filter((x) => x.admitted !== null));
+  eq.deepEqual([dent.count, dent.posts, dent.invited, dent.admitted, dent.resultPosts, dent.perPost.toFixed(1), dent.partialInvited], [21, 78, 977, 78, 78, '12.5', false]);
+  const doctors = C.tally(only({ gradeKey: 'medecin1' }).filter((x) => x.admitted !== null));
+  eq.deepEqual([doctors.count, doctors.posts, doctors.invited, doctors.admitted], [50, 1421, 1677, 703]);
+  // Mars 2026 à Dakhla : la liste dit « personne » (0), et il n'y a donc pas de résultat (inconnu).
+  const [none] = only({ session: '2026-03-08' });
+  eq.deepEqual([none.invited, none.admitted], [0, null]);
+  eq.deepEqual([C.tally([none]).perPost, C.tally([none]).admitted], [0, null]);
+  // Fès, novembre 2024, médecins : dans l'avis, pas sur le site, ni liste ni résultat.
+  const [fes] = only({ session: '2024-11-03', gradeKey: 'medecin1' });
+  eq.deepEqual([fes.posts, fes.invited, fes.admitted, fes.announced], [30, null, null, false]);
+  eq.deepEqual([C.tally([fes]).perPost, C.tally([fes]).admitted, C.tally([fes]).resultPosts], [null, null, null]);
+  // Un concours sans chiffre n'entre dans aucun rapport : ses 30 postes ne font pas baisser les convoqués par poste.
+  const mix = C.tally([fes, ...only({ session: '2024-11-03', gradeKey: 'dentiste1' })]);
+  eq.deepEqual([mix.posts, mix.perPost, mix.admitted, mix.resultPosts, mix.partialInvited], [32, 24.5, 2, 2, true]);
+  eq.equal(only({ announced: false }).length, 12);
+  const dec = C.EXAMS.filter((x) => x.session === '2022-12-04' && /^medecin/.test(x.gradeKey)).map((x) => x.invited);
+  eq.deepEqual(dec.sort(), [312, 501]);
 });
