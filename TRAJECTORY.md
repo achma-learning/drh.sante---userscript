@@ -1,44 +1,48 @@
 # TRAJECTORY
-_Last synced: 2026-12-26 @ 34fa186 · built from: my requests (chat) + GitHub issues (none exist yet)_
+_Last synced: 2026-12-26 @ 386c913 · built from: my requests (chat) + GitHub issues (none exist yet)_
 
 ## 🎯 Final Goal
-An "intelligence button for health professionals" on the Ministry of Health's HR site: a guide buddy that knows the current open contests for my profession, gives quick access to the relevant websites, and shows statistics like a statistics professor would, but easy to read. It covers contests, exams, mutations, promotions and management posts, for the central administration and the 12 regions.
+An "intelligence button for health professionals" on the Ministry of Health's HR site: a guide buddy that knows the current open contests for my profession, gives quick access to the relevant websites, and shows statistics like a statistics professor would, but easy to read. It covers contests, exams, mutations, promotions and management posts, for the central administration and the 12 regions. It shows current and past years, fed by a snapshot without names that comes from the private archive (`drh-sante-docs`).
 
 **Done when:**
 - [ ] The button works on the live site, on the pages of all 5 sections.
 - [ ] Every section is read exactly, checked against its real pages.
 - [ ] A doctor, pharmacist, nurse or technician sees only what concerns them, and what is still open comes first.
 - [ ] Anyone can install it from GitHub in one click and receive updates.
+- [ ] Past years removed from the site are still in the statistics, thanks to the snapshot.
 
 ## ✅ To Do
 
 ### Now
-- [ ] **T001** — Try v3.0.0 on the live site — so far it has only run on saved pages · `(CONTEXT §7)`
-- [ ] **T002** — Put v3.0.0 on `main` and tag it — the install link and updates read from `main` · `(chat)`
-- [ ] **T003** — Read "Avancement au choix" (`AAC_D`) on its real page — its columns are guessed; needs the page source · `(chat)`
+- [ ] **T001** — Try the script on the live site — so far it has only run on saved pages; the Guide tab has a diagnostic to copy · `(CONTEXT §7)`
 
 ### Next
-- [ ] **T004** — Check the exam history pages `EAP_D_Paramedical` and `EAP_D_D` — nurses and technicians depend on them · `(chat, CONTEXT §6)`
-- [ ] **T005** — Check `MA_D_Medical`, `MA_D_Paramedical`, `MA_D_Admin` and `MA_Details` — mutation statistics need the older years · `(chat, CONTEXT §6)`
-- [ ] **T006** — Check the 11 region pages never seen — only Dakhla was compared with its source · `(chat, CONTEXT §6)`
+- [ ] **T006** — Check the 11 region pages never seen — only Dakhla was compared with its source; the pages come from the private archive · `(chat, CONTEXT §6)`
+- [ ] **T002** — Tag the versions — `main` has the script, but there is no tag to go back to · `(chat)`
 
 ### Later
+- [ ] **T028** — Let the script use `snapshot/` for the years the site no longer shows — old rows disappear from the site · start when: T001 is done · `(chat)`
+- [ ] **T029** — Show real closing dates and posts per place, read by OCR in the private archive — the site never shows them · start when: the archive has checked facts for one full section · `(chat)`
+- [ ] **T025** — Read `Concours_Ex_D` instead of 13 pages for the current contests — fewer requests on a fragile server · start when: T001 shows it lists the same contests · `(chat)`
 - [ ] **T007** — Add the medical council (`cnom.ma`) to the useful websites — its hosting was suspended on 2026-12-26 · start when: the site works again · `(chat, 4f3ad05)`
 
 ## ✔️ Done (latest 10)
+- [x] **T026** — Choose specific regions and see only their data · `(50616dc)`
+- [x] **T027** — Keep a dated backup of the site's data; moved to the private repo, with a snapshot without names here · `(07ce068)`
+- [x] **T005** — Mutation history: `MA_D_Medical`, `MA_D_Paramedical`, `MA_D_Admin` and `MA_Details` read correctly from real copies · `(07ce068)`
+- [x] **T004** — Exam history: `EAP_D_Paramedical` and `EAP_D_D` read correctly from real copies · `(07ce068)`
+- [x] **T003** — "Avancement au choix" (`AAC_D`) read correctly from its real copy · `(07ce068)`
 - [x] **T017** — Follow the Médical / Paramédical / Administratif buttons and list every related page · `(4f3ad05)`
 - [x] **T016** — Intelligence button: current open contests and quick access to relevant websites · `(4f3ad05)`
 - [x] **T015** — Postes de responsabilité (`AC_D`) · `(4f3ad05)`
 - [x] **T014** — Mutation (`MA_D`) · `(4f3ad05)`
 - [x] **T013** — Examens d'aptitude professionnelle (`EAP_D`, medical history) · `(4f3ad05)`
-- [x] **T012** — Profession setting: doctor, pharmacist, technician… · `(4f3ad05)`
-- [x] **T011** — Statistics like a statistics professor, easy to read · `(4f3ad05)`
-- [x] **T010** — Central and regional views, with the 12 regions · `(4f3ad05)`
-- [x] **T009** — A page to try the script without installing it · `(ded5e6a)`
-- [x] **T008** — Posts per specialty, still open, average per year, and a guide · `(4f3ad05)`
 
 ## ❌ Won't Do
-_Nothing rejected so far._
+- **T018, T019, T022, T023** — Copying documents, saving missing pages, OCR and its database: moved to the private repo `drh-sante-docs`, as D001 to D008.
+- **T020** — Public search page: the archive is private because it holds lists of people.
+- **T021** — Private place for the lists: settled, it is `drh-sante-docs`.
+- **T024** — Opening the archived copy from the script: visitors can't read a private repo. T028 covers the figures.
 
 ## ❓ Questions for me
 - Contests count by exam date, exams by publication date. Should contests also use the publication date? It would move all the January 2027 contests into 2026.

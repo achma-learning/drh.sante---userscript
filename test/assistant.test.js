@@ -149,6 +149,92 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       eq.ok((await p.locator('.miss').textContent()).includes('EAP_D (HTTP 404)'));
       eq.equal(await p.locator('main > .live li').count(), 2);
     }),
+    t.test('régions : choix gardé, annonces filtrées, le reste est annoncé', async () => {
+      const exam = (g, n) => doc(table(['Date de Session', 'Date de Publication', 'Grade', 'Avis', 'Postes Ouverts', 'Résultat'], [['24/01/2027', '20/12/2026', g, '<a href="/s.pdf">Avis</a>', n, '']]));
+      const site = { ...SITE, Accueil: doc('x'), 'ConcoursRegion/Souss-Massa': exam('Medecin Premier Grade', '7'), 'ConcoursRegion/Marrakech-Safi': exam('Medecin Premier Grade', '9') };
+      const p = await start('Accueil', { role: 'medecin', site });
+      await fab(p).click();
+      await settled(p);
+      eq.equal(await p.locator('main > .live li').count(), 4);
+      eq.equal(await p.locator('.link').count(), 0);
+      const n = p.seen.length;
+      await p.getByRole('button', { name: 'Régions : toutes' }).click();
+      eq.equal(await p.locator('.ticks').first().locator('.tick').count(), 12);
+      eq.equal((await p.locator('.tick', { hasText: 'Souss-Massa' }).textContent()), 'Souss-Massa1 à vérifier');
+      await long(p, 'regions');
+      await p.getByLabel('Souss-Massa').check();
+      await p.getByRole('button', { name: 'Afficher', exact: true }).click();
+      const live = async () => (await p.locator('main > .live li strong').allTextContents()).length;
+      const b = (await text(p, '.brief')).replace(/\u202f|\u00a0/g, ' ');
+      eq.ok(b.includes('région Souss-Massa') && b.includes('Hors de votre choix de régions : 1 autre annonce à vérifier.'), b);
+      eq.equal(await live(), 3, 'la région choisie et les 2 annonces nationales');
+      eq.equal(await p.locator('main > .live li', { hasText: 'Marrakech-Safi' }).count(), 0);
+      eq.equal(p.seen.length, n, 'filtrer ne relit rien');
+      await long(p, 'regions-souss');
+      await p.getByRole('button', { name: 'Fermer' }).click();
+      eq.equal(await fab(p).textContent(), 'Assistant DRH3', 'le badge suit le choix');
+      await p.reload();
+      await p.addScriptTag({ path: SRC });
+      await fab(p).click();
+      eq.equal(await p.getByRole('button', { name: 'Régions : Souss-Massa' }).count(), 1, 'choix gardé');
+      await p.getByRole('button', { name: 'Tout afficher' }).click();
+      eq.equal(await live(), 4);
+      eq.deepEqual(p.errors, []);
+    }),
+    t.test('régions : rapport limité au choix, page régionale ouverte exprès jamais vidée', async () => {
+      const p = await start('Concours_Ex_C', { role: 'medecin' });
+      await p.evaluate(() => localStorage.setItem('drh-concours-stats:regions', '{"list":["Souss-Massa","<b>x</b>"],"central":false}'));
+      await p.reload();
+      await p.addScriptTag({ path: SRC });
+      await fab(p).click();
+      await p.getByRole('tab', { name: 'Rapport' }).click();
+      eq.notEqual((await tiles(p))[0], '0', 'page centrale ouverte exprès');
+      await p.getByRole('button', { name: 'Lire tous les concours' }).first().click();
+      await p.waitForFunction(() => /page/.test(document.getElementById('drh-stats-host').shadowRoot.querySelector('[aria-live]').textContent) && !/Lecture/.test(document.getElementById('drh-stats-host').shadowRoot.querySelector('[aria-live]').textContent), null, { timeout: 40000 });
+      await p.getByRole('tab', { name: 'Données' }).click();
+      eq.deepEqual([...new Set(await p.locator('main tbody td:nth-child(3)').allTextContents())], ['Souss-Massa']);
+      const d = await start('ConcoursRegion/Dakhla-Oued-Ed-Dahab', { role: 'medecin' });
+      await d.evaluate(() => localStorage.setItem('drh-concours-stats:regions', '{"list":["Souss-Massa"],"central":true}'));
+      await d.reload();
+      await d.addScriptTag({ path: SRC });
+      await fab(d).click();
+      await d.getByRole('tab', { name: 'Rapport' }).click();
+      eq.ok(await d.locator('.tiles').count(), 'la région affichée garde ses chiffres');
+      eq.deepEqual([...p.errors, ...d.errors], []);
+    }),
+    t.test('copie de secours : une panne n’efface pas la dernière bonne lecture', async () => {
+      const p = await start('EAP_D', { role: 'medecin', hash: '#drh-stats' });
+      await settled(p);
+      const before = await line(p, 'Médecin grade principal');
+      const again = async () => { await p.evaluate(() => sessionStorage.clear()); await p.reload(); await p.addScriptTag({ path: SRC }); await settled(p); };
+      delete p.site.EAP_D_Medical;
+      await again();
+      eq.equal(await line(p, 'Médecin grade principal'), before, 'mêmes chiffres');
+      const w = await text(p, '.warn');
+      eq.ok(w.includes('EAP_D_Medical, copie du 26/12/2026 (HTTP 404)') && !w.includes('totaux incomplets'), w);
+      const cut = R.EAP_D_Medical.replace(/<tr/g, (m, i, all) => (i > all.length / 4 ? '<tr hidden data-cut' : m));
+      const few = await p.evaluate((html) => { const d = new DOMParser().parseFromString(html, 'text/html'); d.querySelectorAll('[data-cut]').forEach((x) => x.remove()); return d.documentElement.outerHTML; }, cut);
+      p.site.EAP_D_Medical = few;
+      await again();
+      eq.equal(await line(p, 'Médecin grade principal'), before);
+      eq.ok(/lignes au lieu de 60/.test(await text(p, '.warn')), await text(p, '.warn'));
+      await again();
+      eq.notEqual(await line(p, 'Médecin grade principal'), before, 'deux lectures identiques : la nouvelle liste est crue');
+      eq.deepEqual(p.errors, []);
+    }),
+    t.test('diagnostic : pages lues et pannes, sans rien de personnel', async () => {
+      const p = await start('Accueil', { role: 'medecin', site: { ...SITE, Accueil: doc('x'), MA_D: undefined } });
+      await fab(p).click();
+      await settled(p);
+      await p.getByRole('tab', { name: 'Guide' }).click();
+      await p.locator('summary', { hasText: 'Diagnostic' }).click();
+      const d = await p.locator('textarea').inputValue();
+      const version = fs.readFileSync(SRC, 'utf8').match(/@version\s+(\S+)/)[1];
+      for (const s of [`Assistant DRH ${version},`, 'Page : /Pages/Accueil.aspx', 'EAP_D : 30 lignes', 'ÉCHEC MA_D : HTTP 404']) eq.ok(d.includes(s), `${s} ← ${d}`);
+      await p.getByRole('button', { name: 'Copier le diagnostic' }).click();
+      await p.getByRole('button', { name: /Copié|Copiez/ }).waitFor();
+      eq.deepEqual(p.errors, []);
+    }),
     t.test('site muet : message clair, sans erreur', async () => {
       const p = await start('Accueil', { role: 'medecin', site: { Accueil: doc('x') } });
       await fab(p).click();

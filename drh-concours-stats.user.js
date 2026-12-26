@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DRH Santé – Assistant et statistiques
 // @namespace    drh-concours-stats
-// @version      3.0.0
+// @version      3.1.0
 // @description  Assistant pour les professionnels de santé sur le site de la DRH : ce qui est ouvert en ce moment pour votre métier, statistiques par rubrique, accès rapides et guide.
 // @homepageURL  https://github.com/achma-learning/drh.sante---userscript
 // @updateURL    https://raw.githubusercontent.com/achma-learning/drh.sante---userscript/main/drh-concours-stats.user.js
@@ -189,6 +189,12 @@ const Core = (() => {
   /** Corps du site où chaque métier est recruté : seules ces pages d'historique sont lues. */
   const ROLE_CORPS = { medecin: 'Médical', pharmacien: 'Médical', dentiste: 'Médical', infirmier: 'Paramédical',
     technicien: 'Administratif et technique', administratif: 'Administratif et technique' };
+  /** Une annonce sans région (examen national, mouvement…) concerne tout le monde : le choix des régions ne la cache jamais. */
+  function inRegions(r, list, central = true) {
+    if (r.region === CENTRAL || r.region === 'Services centraux') return central;
+    return !list.length || !REGIONS.some((x) => x[0] === r.region) || list.includes(r.region);
+  }
+
   /**
    * La ligne concerne-t-elle ce métier ? Dans le doute, on montre : une mutation ou un appel
    * sans profession précisée reste visible par tous.
@@ -221,7 +227,7 @@ const Core = (() => {
       seeds: ['Concours', 'Concours_Ex_C', 'Concours_Ex_D_Medical_C', 'Concours_Ex_D_ParaMedical_C', 'Concours_Ex_D_Adminstratif_C',
         'Concours_', ...REGION_PAGES],
       quiet: /^concours_?$/, // pages de liens : sans tableau, elles ne sont pas suspectes
-      skip: /^concours_ex_d$/, // ancienne page, liée en bas de tout le site, hors de l'arborescence
+      skip: /^concours_ex_d$/, // derniers concours de tous les organisateurs : déjà lus sur la page centrale et les 12 régions
       classify: (at) => classify(at('grade'), at('spec')) },
     { id: 'eap', name: "Examens d'aptitude professionnelle", path: /^eap_.+$/,
       need: ['session', 'grade', 'posts'], posts: true, limit: 10, now: ['EAP_D'],
@@ -770,7 +776,7 @@ const Core = (() => {
     return '\ufeff' + [head, ...body].map((l) => l.map(esc).join(';')).join('\r\n');
   }
 
-  return { GAP_MAX, RECENT, PROFILES, NO_CORPS, CENTRAL, LINKS, REGION_NAMES: REGIONS.map((x) => x[0]), ROLE_CORPS, nextScreen, related, fullPage, historyCorps, shortTables, fullYears, yearIsClosed, detailOf, hubLinks, originOf, pageKey, fileName, setOrigins, forRole, trend, yearStats, reliability, profileOf, corpsOf, decode, STATUS, NO_REGION, MONTHS, clean, norm, textOf, parseDate, parsePosts,
+  return { GAP_MAX, RECENT, PROFILES, NO_CORPS, CENTRAL, LINKS, REGION_NAMES: REGIONS.map((x) => x[0]), ROLE_CORPS, nextScreen, related, fullPage, historyCorps, shortTables, fullYears, yearIsClosed, detailOf, hubLinks, originOf, pageKey, fileName, setOrigins, forRole, inRegions, trend, yearStats, reliability, profileOf, corpsOf, decode, STATUS, NO_REGION, MONTHS, clean, norm, textOf, parseDate, parsePosts,
     findRegion, pageRegion, classify, parseDoc, isPaged, dedupe, statusOf, daysBetween, todayMorocco,
     yearOf, report, toCsv, safeUrl };
 })();
@@ -882,6 +888,7 @@ function startApp() {
   if (document.getElementById('drh-stats-host') || !document.body || document.contentType !== 'text/html') return;
 
   const HERE = location.href.split(/[?#]/)[0];
+  const VERSION = '3.1.0';
   const P = Core.profileOf(HERE); // null hors des rubriques : l'assistant fonctionne quand même, sans rapport
   const T = P && TEXTS[P.id];
   const CACHE = `drh-concours-stats:v3:${P?.id}`;
@@ -894,7 +901,7 @@ function startApp() {
   let hub = isConcours ? Core.hubLinks(document, HERE) : null;
   const today = Core.todayMorocco();
   const thisYear = +today.slice(0, 4);
-  const state = { rows: [], scope: 'page', grade: 'all', role: null, asking: false, region: '', view: '', loaded: '', tab: 'now',
+  const state = { rows: [], scope: 'page', grade: 'all', role: null, regions: [], central: true, asking: '', region: '', view: '', loaded: '', tab: 'now',
     paged: false, failed: [], empty: [], pages: 1, busy: '', note: '', open: false,
     later: [], short: [], read: [] }; // historiques non lus, tableaux coupés par le site, adresses déjà lues
 
@@ -903,14 +910,27 @@ function startApp() {
   try { const v = localStorage.getItem(ROLE_KEY); if (v !== null && v in ROLES) state.role = v; } catch (_) { /* stockage refusé */ }
   function setRole(v) {
     state.role = v;
-    state.asking = false;
+    state.asking = '';
     state.grade = 'all';
     try { localStorage.setItem(ROLE_KEY, v); } catch (_) { /* le choix vaut pour cette page */ }
-    render();
-    body.scrollTop = 0;
-    body.focus();
-    start();
+    settle();
   }
+  const settle = () => { render(); body.scrollTop = 0; body.focus(); start(); };
+
+  /* ---------- réglage des régions : liste vide = toutes ---------- */
+  const REGIONS_KEY = 'drh-concours-stats:regions';
+  try {
+    const v = JSON.parse(localStorage.getItem(REGIONS_KEY));
+    if (Array.isArray(v?.list)) Object.assign(state, { regions: Core.REGION_NAMES.filter((n) => v.list.includes(n)), central: v.central !== false });
+  } catch (_) { /* stockage refusé */ }
+  function setRegions(list, central) {
+    Object.assign(state, { regions: Core.REGION_NAMES.filter((n) => list.includes(n)), central, region: '' });
+    try { localStorage.setItem(REGIONS_KEY, JSON.stringify({ list: state.regions, central })); } catch (_) { /* le choix vaut pour cette page */ }
+  }
+  const allRegions = () => !state.regions.length && state.central;
+  const shortRegions = () => (state.regions.length === 1 ? state.regions[0] : state.regions.length ? `${state.regions.length} sur ${Core.REGION_NAMES.length}` : 'toutes');
+  /** Annonces du métier et des régions choisis. */
+  const mineOnly = (r) => Core.forRole(r, state.role) && Core.inRegions(r, state.regions, state.central);
 
   /* ---------- petits outils ---------- */
   const nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 });
@@ -952,7 +972,7 @@ function startApp() {
     state.regionsRead = 0;
     state.read = [id(HERE)];
     state.short = Core.shortTables(document, HERE, state.rows);
-    state.later = historiesOf(document, HERE);
+    state.later = historiesOf(linksOf(document, HERE), HERE);
     if (state.paged) state.later.unshift({ url: HERE, region: Core.pageRegion(HERE), corps: null, self: true }); // écrans suivants de cette page
   }
 
@@ -963,10 +983,10 @@ function startApp() {
         && !P.skip?.test(Core.fileName(u).toLowerCase()));
   }
   /** Pages « Toutes les Sessions » citées par une page, avec la région de cette page. */
-  function historiesOf(doc, base, region = Core.pageRegion(base)) {
+  function historiesOf(links, base, region = Core.pageRegion(base)) {
     const seen = new Set([id(base)]);
     const full = Core.fullPage(base);
-    return [...(full === base ? [] : [full]), ...linksOf(doc, base)].filter((u) => Core.historyCorps(u) && !seen.has(id(u)) && seen.add(id(u)))
+    return [...(full === base ? [] : [full]), ...links].filter((u) => Core.historyCorps(u) && !seen.has(id(u)) && seen.add(id(u)))
       .map((url) => ({ url, region, corps: Core.historyCorps(url) }));
   }
   /** Un médecin n'a pas besoin de l'historique des ingénieurs : on lit trois fois moins de pages. */
@@ -1028,6 +1048,30 @@ function startApp() {
     }
     return { doc: first, rows, rest };
   }
+  /**
+   * Dernière bonne lecture de chaque page de la rubrique, gardée d'une visite à l'autre. Une panne ne l'efface jamais : elle la remplace
+   * à l'écran, avec sa date. Une liste qui perd plus de la moitié de ses lignes n'est crue qu'à la deuxième lecture identique.
+   */
+  const COPIES = `drh-concours-stats:copies:v3:${P?.id}`;
+  let copies = null;
+  async function readSure(url, region) {
+    if (!copies) { try { copies = JSON.parse(localStorage.getItem(COPIES)) || {}; } catch (_) { copies = {}; } }
+    const old = Array.isArray(copies[id(url)]?.rows) ? copies[id(url)] : null;
+    const write = (c) => { copies[id(url)] = c; try { localStorage.setItem(COPIES, JSON.stringify(copies)); } catch (_) { /* quota : la lecture vaut pour cette page */ } };
+    let page = { rows: [] };
+    let why = '';
+    try {
+      page = await loadRows(url, P, region);
+      const n = page.rows.length;
+      if (old && !n) why = 'rien de reconnu';
+      else if (old && page.rest && n < old.rows.length) why = 'écrans suivants non lus';
+      else if (old && old.rows.length >= 10 && n < old.rows.length / 2 && old.low !== n) { why = `${n} lignes au lieu de ${old.rows.length}`; write({ ...old, low: n }); }
+    } catch (e) { if (!old) throw e; why = e.message; }
+    if (why) return { rows: [...page.rows, ...old.rows.map((r) => ({ ...r }))], links: old.links, short: old.short, rest: false, at: old.at, why };
+    const got = { rows: page.rows, links: linksOf(page.doc, url), short: Core.shortTables(page.doc, url, page.rows), rest: page.rest, doc: page.doc };
+    if (got.rows.length && !(old && got.rest)) write({ at: Date.now(), rows: got.rows.map((r) => ({ ...r })), links: got.links, short: got.short });
+    return got;
+  }
   /** Deux lectures à la fois, avec une pause : on ménage un serveur souvent fragile. `queue` peut grandir en route. */
   async function crawl(queue, visit) {
     let running = 0;
@@ -1077,11 +1121,11 @@ function startApp() {
       try {
         let data = cached(`h:${keyOf(x)}`);
         if (!data) {
-          const page = await loadRows(x.url, P, x.region);
+          const page = await readSure(x.url, x.region);
           if (!page.rows.length) throw new Error('rien de reconnu');
-          data = { rows: page.rows, rest: page.rest, short: x.self ? [] : Core.shortTables(page.doc, x.url, page.rows),
-            more: x.self ? [] : historiesOf(page.doc, x.url, x.region).filter((y) => y.corps === x.corps) };
-          keep(`h:${keyOf(x)}`, data);
+          data = { rows: page.rows, rest: page.rest, short: x.self ? [] : page.short,
+            more: x.self ? [] : historiesOf(page.links, x.url, x.region).filter((y) => y.corps === x.corps) };
+          if (page.why) failed.push({ url: x.url, why: page.why, at: page.at }); else keep(`h:${keyOf(x)}`, data);
         }
         got.push(...data.rows);
         short.push(...data.short);
@@ -1157,19 +1201,20 @@ function startApp() {
     const short = [];
     const read = [];
     const hint = (url) => Core.pageRegion(url) || regionOf.get(id(url)) || null;
-    const visit = (doc, url, list, more) => {
+    const visit = ({ doc, rows: list, rest: more, links, short: cut }, url) => {
       const region = hint(url);
       const found = Core.setOrigins(list, hub);
       if (!read.includes(id(url))) read.push(id(url));
       rest.set(id(url), more);
-      if (isConcours && !hub) { hub = Core.hubLinks(doc, url); hubUrls().forEach((u) => add(u)); }
-      short.push(...Core.shortTables(doc, url, found));
+      if (isConcours && !hub && doc) { hub = Core.hubLinks(doc, url); hubUrls().forEach((u) => add(u)); }
+      short.push(...cut);
       if (!found.length && id(url) !== id(HERE) && !quiet(url) && (!isConcours || region || Core.originOf(url, hub) === 'central')) empty.push(url);
       rows = rows.concat(found);
-      linksOf(doc, url).forEach((u) => add(u, Core.historyCorps(u) ? region : null));
+      links.forEach((u) => add(u, Core.historyCorps(u) ? region : null));
     };
     const cutHere = Core.isPaged(document) && Core.fullPage(HERE) === HERE;
-    visit(document, HERE, Core.parseDoc(document, HERE, P, hint(HERE)), cutHere);
+    const first = Core.parseDoc(document, HERE, P, hint(HERE));
+    visit({ doc: document, rows: first, rest: cutHere, links: linksOf(document, HERE), short: Core.shortTables(document, HERE, first) }, HERE);
     if (cutHere) { queue.push(HERE); total++; } // relue pour obtenir ses écrans suivants
     [...hubUrls(), ...SEEDS].forEach((u) => add(u));
     const progress = () => { state.busy = `Lecture du site : ${done} / ${total} pages…`; if (onSection()) say(state.busy); };
@@ -1177,7 +1222,7 @@ function startApp() {
     render();
     await crawl(queue, async (url) => {
       // Les pages de liens ne portent que des adresses déjà connues : leur panne n'enlève aucune ligne.
-      try { const page = await loadRows(url, P, hint(url)); visit(page.doc, url, page.rows, page.rest); } catch (e) { if (!quiet(url)) failed.push({ url, why: e.message }); }
+      try { const page = await readSure(url, hint(url)); visit(page, url); if (page.why) failed.push({ url, why: page.why, at: page.at }); } catch (e) { if (!quiet(url)) failed.push({ url, why: e.message }); }
       done++;
       progress();
     });
@@ -1195,7 +1240,9 @@ function startApp() {
   /** Tableaux coupés dont l'historique manque encore : leur première année n'est pas sûre. */
   const cuts = () => new Set(state.short.filter((x) => !state.read.includes(id(x.url))).map((x) => x.unit));
 
-  const inScope = (r) => (!state.region || r.region === state.region) && (!state.view || r.origin === state.view);
+  /** Une page de région ou du niveau central a été ouverte exprès : le choix des régions ne la vide pas. */
+  const inPlace = (r) => (isConcours && state.scope === 'page' && !!(Core.pageRegion(HERE) || Core.originOf(HERE, hub))) || Core.inRegions(r, state.regions, state.central);
+  const inScope = (r) => (!state.region || r.region === state.region) && (!state.view || r.origin === state.view) && inPlace(r);
   const visible = () => state.rows.filter((r) => inScope(r) && Core.forRole(r, state.role)
     && (state.grade === 'all' || r.gradeKey === state.grade));
 
@@ -1348,7 +1395,10 @@ function startApp() {
     const missing = rows.filter((r) => r.posts === null).length;
     const guessed = rows.filter((r) => r.guessed).length;
     const undated = rows.filter((r) => !r.session).length;
-    if (state.failed.length) w.push(`${plural(state.failed.length, 'page')} non lue(s) : totaux incomplets. ${state.failed.map((f) => `${fileOf(f.url)} (${f.why})`).join(', ')}.`);
+    const lost = state.failed.filter((f) => !f.at);
+    const saved = state.failed.filter((f) => f.at);
+    if (lost.length) w.push(`${plural(lost.length, 'page')} non lue(s) : totaux incomplets. ${lost.map((f) => `${fileOf(f.url)} (${f.why})`).join(', ')}.`);
+    if (saved.length) w.push(`${plural(saved.length, 'page')} mal lue(s) aujourd'hui, complétée(s) par votre dernière bonne copie : ${saved.map((f) => `${fileOf(f.url)}, copie du ${new Date(f.at).toLocaleDateString('fr-FR')} (${f.why})`).join(', ')}.`);
     if (state.empty.length) w.push(`Rien de reconnu sur : ${state.empty.map(fileOf).join(', ')}.`);
     const last = rows.map((r) => r.session || r.publication).sort().pop();
     if (last && Core.daysBetween(last, today) > 365) w.push(`Date la plus récente lue : ${frDate(last)}. Cette partie du site n'est peut-être plus mise à jour : cherchez aussi les avis récents ailleurs.`);
@@ -1379,12 +1429,13 @@ function startApp() {
 
   /* ---------- assistant : ce qui est d'actualité, toutes rubriques confondues ---------- */
   const NOW_KEY = 'drh-concours-stats:now:v3';
-  const now = { at: 0, rows: [], failed: [], seen: {}, busy: false, done: 0, total: 0 };
+  const now = { at: 0, rows: [], failed: [], seen: {}, log: {}, busy: false, done: 0, total: 0 };
   const recall = () => { try { const c = JSON.parse(localStorage.getItem(NOW_KEY)); if (c && Array.isArray(c.rows) && c.at > now.at) Object.assign(now, c); } catch (_) { /* rien de gardé */ } };
   const itemKey = (r) => [r.kind, r.session, r.publication, r.gradeKey, r.region, r.title, r.posts].join('|');
   const isNew = (r) => Date.now() - (now.seen[itemKey(r)] || 0) < 3 * 86400000;
   const current = (r) => { const k = Core.statusOf(r, today); return k === 'listed' || Core.STATUS[k].live; };
   const dated = (r) => r.publication || r.session;
+  const isLive = (r) => Core.STATUS[Core.statusOf(r, today)].live;
 
   /** Lit la page d'accueil de chaque rubrique et les 12 régions. Rien n'est lu avant l'ouverture du panneau. */
   async function scan(force) {
@@ -1396,7 +1447,7 @@ function startApp() {
     const before = { at: now.at, rows: now.rows, failed: now.failed, seen: now.seen };
     const got = [];
     const failed = [];
-    Object.assign(now, { busy: true, done: 0, total: queue.length });
+    Object.assign(now, { busy: true, done: 0, total: queue.length, log: {} });
     const show = () => { if (state.tab === 'now') say(nowLine()); };
     if (state.tab === 'now') render();
     await crawl(queue, async (x) => {
@@ -1413,11 +1464,14 @@ function startApp() {
         }
         got.push(...page.rows);
         const all = Core.dedupe(Core.setOrigins(got.map((r) => ({ ...r })), null));
-        // On garde l'actualité, plus la dernière annonce de chaque rubrique pour chaque métier.
-        const last = Core.PROFILES.flatMap((p) => Object.keys(ROLES).map((role) => all.filter((r) => r.kind === p.id && Core.forRole(r, role)).sort((a, b) => dated(b).localeCompare(dated(a)))[0]));
-        now.rows = [...new Set([...all.filter(current), ...last.filter(Boolean)])];
+        // On garde l'actualité, plus la dernière annonce de chaque rubrique pour chaque métier et chaque région.
+        const known = new Set();
+        const last = [...all].sort((a, b) => dated(b).localeCompare(dated(a))).filter((r) => Object.keys(ROLES).filter((role) => Core.forRole(r, role))
+          .map((role) => `${r.kind}|${role}|${r.region}`).filter((k) => !known.has(k) && known.add(k)).length);
+        now.rows = [...new Set([...all.filter(current), ...last])];
+        now.log[fileOf(x.url)] = page.rows.length;
         now.done++;
-        if (state.tab === 'now' && page.rows.some((r) => current(r) && Core.forRole(r, state.role))) render(); else show();
+        if (state.tab === 'now' && page.rows.some((r) => current(r) && mineOnly(r))) render(); else show();
       } catch (e) { failed.push({ url: x.url, why: e.message }); now.done++; show(); }
     });
     now.busy = false;
@@ -1430,7 +1484,7 @@ function startApp() {
       const stamp = Date.now();
       now.seen = Object.fromEntries(now.rows.filter(current).map((r) => [itemKey(r), before.seen[itemKey(r)] ?? (before.at && !missed.has(id(r.page)) ? stamp : 0)]));
       Object.assign(now, { at: stamp, failed });
-      try { localStorage.setItem(NOW_KEY, JSON.stringify({ at: now.at, rows: now.rows, failed, seen: now.seen })); } catch (_) { /* quota */ }
+      try { localStorage.setItem(NOW_KEY, JSON.stringify({ at: now.at, rows: now.rows, failed, seen: now.seen, log: now.log })); } catch (_) { /* quota */ }
     }
     badge();
     if (state.tab === 'now') render();
@@ -1439,7 +1493,7 @@ function startApp() {
   const nowLine = () => (now.busy ? `Lecture du site : ${now.done} / ${now.total} pages…` : now.at ? `Site lu ${clock(now.at)}` : 'Le site n\'a pas encore été lu');
   /** Nombre d'annonces à vérifier, tiré de la dernière lecture si elle a moins d'un jour. */
   function badge() {
-    const n = state.role !== null && Date.now() - now.at < 86400000 ? now.rows.filter((r) => Core.STATUS[Core.statusOf(r, today)].live && Core.forRole(r, state.role)).length : 0;
+    const n = state.role !== null && Date.now() - now.at < 86400000 ? now.rows.filter((r) => isLive(r) && mineOnly(r)).length : 0;
     fab.replaceChildren('Assistant DRH', ...(n ? [h('b', { 'aria-hidden': 'true' }, n)] : []));
     fab.setAttribute('aria-label', `Assistant DRH${n ? ` : ${plural(n, 'annonce')} à vérifier` : ''}`);
   }
@@ -1453,23 +1507,27 @@ function startApp() {
   const shortRole = () => (state.role ? ROLES[state.role][0].split(/ ou |, /)[0] : 'tous');
 
   function tabNow() {
-    const mine = now.rows.filter((r) => Core.forRole(r, state.role));
+    const mine = now.rows.filter(mineOnly);
+    const away = now.rows.filter((r) => isLive(r) && Core.forRole(r, state.role) && !mineOnly(r)).length; // cachées par le choix des régions
     const order = (r) => (r.session >= today ? r.session : `9${r.session}`);
     const pickOf = (f) => mine.filter(f).sort((a, b) => order(a).localeCompare(order(b)));
-    const live = pickOf((r) => Core.STATUS[Core.statusOf(r, today)].live);
+    const live = pickOf(isLive);
     const listed = pickOf((r) => Core.statusOf(r, today) === 'listed');
     const posts = (list) => list.reduce((t, r) => t + (r.posts || 0), 0);
     const next = live.find((r) => r.session >= today);
-    const role = state.role ? ` pour « ${ROLES[state.role][0]} »` : '';
+    const role = `${state.role ? ` pour « ${ROLES[state.role][0]} »` : ''}${state.regions.length === 1 ? `, région ${state.regions[0]}` : state.regions.length ? `, dans vos ${state.regions.length} régions` : ''}`;
     const MAX = 8;
     const empty = !now.at && !now.rows.length;
-    const failed = now.failed.filter((f) => needed(Core.historyCorps(f.url))); // la panne d'un autre corps ne concerne pas ce métier
+    const failed = now.failed.filter((f) => needed(Core.historyCorps(f.url)) // la panne d'un autre corps ou d'une autre région ne concerne pas ce choix
+      && Core.inRegions({ region: Core.pageRegion(f.url) }, state.regions));
     return [
       h('section', { class: 'brief', 'aria-label': 'En bref' },
         live.length ? h('p', null, h('strong', null, `${plural(live.length, 'annonce')} à vérifier`), `${role}${posts(live) ? `, ${plural(posts(live), 'poste')}` : ''}.`)
           : h('p', null, empty ? (now.busy ? 'Je lis les cinq rubriques et les 12 régions. Les annonces apparaissent ici au fur et à mesure.' : 'Rien à afficher pour le moment.') : `Rien d'ouvert repéré${role}${now.busy ? " pour l'instant" : ''}.`),
         next && h('p', null, 'La plus proche : ', h('strong', null, next.gradeLabel), `, ${TEXTS[next.kind].date} ${frDate(next.session)}${next.session > today ? `, dans ${plural(Core.daysBetween(today, next.session), 'jour')}` : ", aujourd'hui"}.`),
         listed.length > 0 && h('p', null, `Dépôt clos, épreuve à venir : ${plural(listed.length, 'annonce')}${posts(listed) ? `, ${plural(posts(listed), 'poste')}` : ''}.`),
+        away > 0 && h('p', { class: 'hint' }, `Hors de votre choix de régions : ${plural(away, 'autre annonce', 'autres annonces')} à vérifier. `,
+          h('button', { class: 'link', 'data-id': 'everywhere', onclick: () => { setRegions([], true); settle(); } }, 'Tout afficher')),
         h('div', { class: 'row' }, h('button', { 'data-id': 'refresh', disabled: now.busy, onclick: () => scan(true) }, now.busy ? 'Lecture en cours…' : 'Actualiser'))),
       failed.length > 0 && !now.busy && h('details', { class: 'miss' }, h('summary', null, `${plural(failed.length, 'page')} non ${failed.length > 1 ? 'lues' : 'lue'} : des annonces peuvent manquer`),
         h('p', { class: 'hint' }, `${failed.map((f) => `${fileOf(f.url)} (${f.why})`).join(', ')}. Ce qui s'affiche pour ces pages vient de la lecture précédente, s'il y en a eu une.`)),
@@ -1485,7 +1543,7 @@ function startApp() {
       h('h3', null, 'Les cinq rubriques'),
       h('div', { class: 'cards' }, Core.PROFILES.map((p) => {
         const own = mine.filter((r) => r.kind === p.id);
-        const n = own.filter((r) => Core.STATUS[Core.statusOf(r, today)].live).length;
+        const n = own.filter(isLive).length;
         const last = own.map(dated).sort().pop();
         const url = pageUrl(p.now[0]);
         return h('a', { class: 'card', href: `${url}#drh-stats`, onclick: (e) => { if (p === P) { e.preventDefault(); goTab('report'); } } },
@@ -1528,13 +1586,13 @@ function startApp() {
     const first = Math.min(...ys);
     const allYears = Array.from({ length: Math.max(...ys) - first + 1 }, (_, i) => first + i); // axe continu, sans année sautée
     const warn = warnings(rows);
-    const rel = Core.reliability({ years: rep.years, today, partial: state.failed.length > 0 || state.paged,
+    const rel = Core.reliability({ years: rep.years, today, partial: state.failed.some((f) => !f.at) || state.paged,
       cut: state.rows.some((x) => inScope(x) && same.has(x.corps) && cut.has(`${x.region}|${x.corps}`)),
       last: state.rows.filter((x) => inScope(x) && same.has(x.corps)).map((x) => x.session || x.publication).filter((x) => x <= today).sort().pop(),
       unreadable: P.posts ? rows.filter((x) => x.posts === null).length / rows.length : 0 });
     // Régions lues, avec des concours, mais aucun pour ce métier : une absence est aussi une information.
     const silent = isConcours && state.scope === 'all' && !state.region
-      ? Core.REGION_NAMES.filter((n) => state.rows.some((x) => x.region === n) && !rep.regions.some((x) => x[0] === n)) : [];
+      ? Core.REGION_NAMES.filter((n) => Core.inRegions({ region: n }, state.regions) && state.rows.some((x) => x.region === n) && !rep.regions.some((x) => x[0] === n)) : [];
     const typical = rep.grades.some((g) => g.years.length >= 3);
     const cols = P.posts
       ? [['Postes', (g) => num(g.total)], [cap(T.many), (g) => num(g.count)], ['Ouverts', (g) => num(g.livePosts)], ['Moy. / an', (g) => num(g.perYear)],
@@ -1600,6 +1658,27 @@ function startApp() {
     ];
   }
 
+  /** Idée reprise du script des thèses FMPM : le site n'est lisible que du Maroc, ce texte dit donc ce que le script y a vu. */
+  function diagnostic() {
+    const page = (f) => `${fileOf(f.url)} : ${f.why}${f.at ? `, copie du ${new Date(f.at).toLocaleDateString('fr-FR')}` : ''}`;
+    return [`Assistant DRH ${VERSION}, ${new Date().toISOString()}`, `Page : ${location.pathname}`, `Navigateur : ${navigator.userAgent}`,
+      `Métier : ${state.role || 'tous'}. Régions : ${state.regions.join(', ') || 'toutes'}${state.central ? '' : ', sans la centrale'}`,
+      `En ce moment : ${now.at ? new Date(now.at).toISOString() : 'jamais lu'}, ${now.rows.length} annonces gardées`,
+      ...Object.entries(now.log || {}).map(([f, n]) => `  ${f} : ${n} lignes`), ...now.failed.map((f) => `  ÉCHEC ${page(f)}`),
+      ...(P ? [`Rubrique ${P.id} (${state.scope}) : ${state.pages} pages, ${state.rows.length} lignes${state.paged ? ', écrans suivants manquants' : ''}`,
+        ...state.failed.map((f) => `  ÉCHEC ${page(f)}`), ...state.empty.map((u) => `  VIDE ${fileOf(u)}`)] : [])].join('\n');
+  }
+  async function copyDiagnostic(e) {
+    const button = e.target;
+    const area = button.closest('details').querySelector('textarea');
+    let ok = true;
+    try { await navigator.clipboard.writeText(area.value); } catch (_) { // http ou permission refusée : l'ancienne méthode
+      area.select();
+      try { ok = document.execCommand('copy'); } catch (__) { ok = false; }
+    }
+    button.textContent = ok ? 'Copié ✔' : 'Copiez le texte ci-dessus';
+  }
+
   function tabGuide() {
     const statuses = P ? T.statuses : ['open', 'likely', 'check', 'listed', 'soon'];
     const meaning = {
@@ -1617,6 +1696,7 @@ function startApp() {
       h('h3', null, "Utiliser l'assistant"),
       h('ol', { class: 'steps' }, [
         ['En ce moment', "Tout ce qui est d'actualité pour votre métier, dans les cinq rubriques et les 12 régions. Le plus proche est en haut."],
+        ['Vos régions', 'Le bouton « Régions » en haut limite les annonces, le rapport et les données aux régions cochées.'],
         ["Ouvrez l'avis", "Conditions, pièces et date limite n'y sont écrites que là."],
         ['Revenez voir', `Le bouton affiche le nombre d'annonces à vérifier. La lecture est gardée ${CACHE_MS / 3600000} heures dans votre navigateur ; « Actualiser » la refait.`],
       ].map(([a, b]) => h('li', null, h('strong', null, a), h('br'), b))),
@@ -1635,6 +1715,10 @@ function startApp() {
       ].filter(Boolean).map(([a, b]) => [h('dt', null, h('strong', null, a)), h('dd', null, b)])),
       h('details', null, h('summary', null, 'Question : 5, 5, 5 et 45 en quatre ans. Quelle année prévoir ?'),
         h('p', null, "La moyenne dit 15, mais aucune année n'a ressemblé à 15. La médiane dit 5 : c'est l'année typique. Regardez donc toujours les barres avant de croire la moyenne.")),
+      h('details', null, h('summary', null, "Diagnostic : quelque chose manque ou s'affiche mal ?"),
+        h('p', { class: 'hint' }, 'Ce texte aide à trouver la panne. Il contient les pages lues, vos réglages et la version du navigateur, rien de personnel.'),
+        h('textarea', { readonly: true, rows: '8', 'aria-label': 'Texte du diagnostic' }, diagnostic()),
+        h('div', { class: 'row' }, h('button', { 'data-id': 'copy', onclick: copyDiagnostic }, 'Copier le diagnostic'))),
       h('h3', null, 'Limites'),
       h('p', null, 'Le script lit seulement ce que le site affiche. Une annonce retirée du site, ou publiée ailleurs, n’est pas comptée. Une session reportée et republiée peut compter deux fois.'),
     ];
@@ -1661,11 +1745,33 @@ function startApp() {
     ];
   }
 
+  /** Chaque case est prise en compte tout de suite ; le nombre d'annonces à vérifier aide à choisir. */
+  function regionChooser() {
+    const live = now.rows.filter((r) => isLive(r) && Core.forRole(r, state.role));
+    const box = (key, name, on, test, set) => {
+      const n = live.filter(test).length;
+      return h('label', { class: 'tick' }, h('input', { type: 'checkbox', 'data-id': key, checked: on, onchange: (e) => set(e.target.checked) }),
+        h('span', null, name), n > 0 && h('span', { class: 'hint' }, `${num(n)} à vérifier`));
+    };
+    return [
+      h('h3', null, 'Quelles régions vous intéressent ?'),
+      h('p', { class: 'hint' }, 'Cochez-en une ou plusieurs. Rien de coché : toutes les régions. Ce choix reste dans votre navigateur.'),
+      h('div', { class: 'ticks' }, Core.REGION_NAMES.map((name) => box(`r:${name}`, name, state.regions.includes(name), (r) => r.region === name,
+        (on) => setRegions(on ? [...state.regions, name] : state.regions.filter((x) => x !== name), state.central)))),
+      h('div', { class: 'ticks one' }, box('central', "Garder aussi l'administration centrale", state.central, (r) => Core.inRegions(r, [], true) && !Core.inRegions(r, [], false),
+        (on) => setRegions(state.regions, on))),
+      h('p', { class: 'hint' }, "Examens d'aptitude, mutations et avancements sont publiés sans région : ils restent toujours affichés."),
+      h('div', { class: 'row' }, h('button', { class: 'main', 'data-id': 'ok', onclick: () => { state.asking = ''; settle(); } }, 'Afficher'),
+        h('button', { 'data-id': 'all', onclick: () => { setRegions([], true); state.asking = ''; settle(); } }, 'Toutes les régions')),
+    ];
+  }
+
   function emptyState() {
     if (isChoicePage && state.scope === 'page' && !state.rows.length) return state.busy ? [h('p', null, 'Lecture en cours…')] : chooser();
     return [
       h('p', null, !state.rows.length ? 'Aucun tableau reconnu sur cette page.' : state.role ? `Rien pour « ${ROLES[state.role][0]} » avec ces filtres.` : 'Rien ne correspond à ces filtres.'),
       state.rows.length > 0 && state.role && h('button', { onclick: () => setRole('') }, 'Voir tous les métiers'),
+      state.rows.some((r) => !inPlace(r)) && h('button', { onclick: () => { setRegions([], true); settle(); } }, 'Voir toutes les régions'),
       !state.rows.length && [
         h('p', { class: 'hint' }, `Essayez « ${T.readAll} ». Si rien n'apparaît, le site a peut-être changé de format : copiez le diagnostic et transmettez-le pour adapter le script. Il contient seulement la structure des tableaux publics de la page.`),
         h('button', { onclick: async (e) => {
@@ -1704,7 +1810,11 @@ main{overflow:auto;padding:16px 18px 40px;flex:1} main:focus{outline:none} main>
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .brief{border:1px solid var(--line);border-radius:12px;padding:14px 16px 8px;margin-bottom:12px;font-size:16px} .brief p{margin:0 0 7px} .rel{display:flex;flex-wrap:wrap;gap:3px 10px;align-items:center}
 .choose button[aria-pressed=true]{border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}
-.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 6px} .acts button{min-height:34px;padding:4px 11px;font-size:14px}
+.ticks{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px} .ticks.one{grid-template-columns:1fr;margin:12px 0}
+.tick{display:flex;align-items:center;gap:9px;min-height:42px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer} .tick:hover{background:var(--soft)} .tick:has(input:checked){border-color:var(--act)} .tick input{width:18px;height:18px;flex:none;margin:0;accent-color:var(--act)} .tick .hint{margin-left:auto;white-space:nowrap}
+.link{border:0;background:none;padding:0;min-height:0;color:var(--act);font-size:13px;text-decoration:underline} button.main{border-color:var(--act);font-weight:600}
+textarea{box-sizing:border-box;width:100%;margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);font:12px/1.5 ui-monospace,monospace}
 .choose{display:grid;gap:10px} .choose button{display:grid;gap:2px;text-align:left;padding:14px 16px}
 .tile{background:var(--soft);border-radius:10px;padding:11px 13px}
 .lab,.note,.hint{color:var(--ink2);font-size:13px} .val{font-size:26px;font-weight:650;line-height:1.25}
@@ -1735,7 +1845,7 @@ svg text{font:12px system-ui,sans-serif;fill:var(--ink2);text-anchor:middle} svg
 .steps li{margin:0 0 10px} dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 14px;margin:0;font-size:14px} dd{margin:0}
 details{border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin-top:8px} summary{cursor:pointer} details p{margin:8px 0 0}
 .tip{position:fixed;z-index:2147483002;background:var(--ink);color:var(--bg);font-size:13px;padding:5px 9px;border-radius:6px;pointer-events:none;max-width:280px}
-@media (max-width:480px){header{padding:12px 12px 0}main{padding:14px 12px 40px}h2{font-size:16px}.top button{padding:6px 9px;min-height:36px;font-size:14px}.acts{flex-wrap:nowrap}[role=tab]{padding:7px 6px;font-size:14px}.tiles{gap:6px}.tile{padding:9px}.val{font-size:21px}.hb{grid-template-columns:120px 1fr}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}
+@media (max-width:480px){header{padding:12px 12px 0}main{padding:14px 12px 40px}h2{font-size:16px}.top button{padding:6px 9px;min-height:36px;font-size:14px}[role=tab]{padding:7px 6px;font-size:14px}.tiles{gap:6px}.tile{padding:9px}.val{font-size:21px}.hb{grid-template-columns:120px 1fr}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}
 @media print{:host{display:none}}`;
 
   const host = h('div', { id: 'drh-stats-host' });
@@ -1764,13 +1874,14 @@ details{border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin-
     }, 1000);
   }
 
+  const ask = (what) => { state.asking = what; render(); body.scrollTop = 0; body.focus(); };
   function render() {
     if (!state.open) return;
     const keepFocus = shadow.activeElement?.dataset?.id;
     const section = onSection();
     const title = section ? T.heading : 'Assistant DRH';
-    const grades = [...new Map(state.rows.filter((r) => Core.forRole(r, state.role)).map((r) => [r.gradeKey, r.gradeLabel]))].sort((a, b) => a[1].localeCompare(b[1], 'fr'));
-    const regions = [...new Set(state.rows.filter((r) => (!state.view || r.origin === state.view) && Core.forRole(r, state.role)).map((r) => r.region))].filter((x) => x !== Core.CENTRAL).sort((a, b) => a.localeCompare(b, 'fr'));
+    const grades = [...new Map(state.rows.filter((r) => inPlace(r) && Core.forRole(r, state.role)).map((r) => [r.gradeKey, r.gradeLabel]))].sort((a, b) => a[1].localeCompare(b[1], 'fr'));
+    const regions = [...new Set(state.rows.filter((r) => (!state.view || r.origin === state.view) && inPlace(r) && Core.forRole(r, state.role)).map((r) => r.region))].filter((x) => x !== Core.CENTRAL).sort((a, b) => a.localeCompare(b, 'fr'));
     if (state.grade !== 'all' && !grades.some((g) => g[0] === state.grade)) state.grade = 'all';
     if (state.region && !regions.includes(state.region)) state.region = '';
     const pick = (id, label, val, opts, set) => h('select', { 'data-id': id, 'aria-label': label, onchange: (e) => { set(e.target.value); render(); } },
@@ -1781,19 +1892,21 @@ details{border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin-
     const close = h('button', { 'data-id': 'close', onclick: () => toggle(false) }, 'Fermer');
     if (asking) {
       head.replaceChildren(h('div', { class: 'top solo' }, h('h2', null, title), close));
-      body.replaceChildren(...roleChooser());
+      body.replaceChildren(...(state.role === null || state.asking === 'role' ? roleChooser() : regionChooser()).filter(Boolean));
       return;
     }
     head.replaceChildren(
-      h('div', { class: 'top' }, h('h2', null, title), h('div', { class: 'acts' },
-        h('button', { 'data-id': 'role', title: 'Changer de métier', onclick: () => { state.asking = true; render(); body.scrollTop = 0; } }, `Métier : ${shortRole()}`), close)),
+      h('div', { class: 'top' }, h('h2', null, title), close),
+      h('div', { class: 'acts' },
+        h('button', { 'data-id': 'role', title: 'Changer de métier', onclick: () => ask('role') }, `Métier : ${shortRole()}`),
+        h('button', { 'data-id': 'regions', title: 'Choisir les régions', onclick: () => ask('regions') }, `Régions : ${shortRegions()}`)),
       h('div', { class: 'hint', 'aria-live': 'polite' }, !section ? (state.tab === 'now' ? nowLine() : '') : state.busy || state.note || (all ? `${state.view ? VIEWS[state.view] : 'Toute la rubrique'} : ${plural(state.pages, 'page')} ${state.pages >= 2 ? 'lues' : 'lue'}${isConcours && state.view !== 'central' && state.regionsRead ? `, ${state.regionsRead} régions sur ${Core.REGION_NAMES.length}` : ''}` : `Cette page${isConcours && (Core.pageRegion(HERE) || Core.originOf(HERE, hub)) ? ` : ${Core.pageRegion(HERE) || VIEWS[Core.originOf(HERE, hub)]}` : ' seulement'}${state.pages > 1 ? ', historique compris' : ''}`)),
       section ? h('div', { class: 'row' },
         isConcours && all && pick('view', 'Organisateur', state.view, Object.entries(VIEWS), (v) => {
           if (state.loaded && state.loaded !== v) readAll(false, v); else state.view = v; // autre vue pas encore lue : on la lit
         }),
         grades.length > 1 && pick('grade', T.group, state.grade, [['all', T.allGroups], ...grades], (v) => { state.grade = v; }),
-        regions.length > 1 && pick('region', T.facet, state.region, [['', T.allFacets], ...regions.map((r) => [r, r])], (v) => { state.region = v; }),
+        regions.length > 1 && pick('region', T.facet, state.region, [['', state.regions.length && regions.some((r) => Core.REGION_NAMES.includes(r)) ? 'Vos régions' : T.allFacets], ...regions.map((r) => [r, r])], (v) => { state.region = v; }),
         (isConcours || SEEDS.length > 1) && h('button', { 'data-id': 'scope', disabled: !!state.busy, onclick: () => readAll(all, all ? state.loaded : '') }, all ? 'Actualiser' : T.readAll),
         all && h('button', { 'data-id': 'page', disabled: !!state.busy, onclick: () => { readPage(); render(); readLater(); } }, 'Cette page')) : '',
       h('div', { role: 'tablist' }, [['now', 'En ce moment'], P && ['report', 'Rapport'], P && ['data', 'Données'], ['links', 'Liens'], ['guide', 'Guide']].filter(Boolean).map(([k, t]) =>

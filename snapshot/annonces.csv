@@ -1,0 +1,584 @@
+id,rubrique,corps,session,publication,grade,region,titre,postes,premier_releve,dernier_releve
+avancement_2026-10-21_infirmier-auxiliaire-de-grade-principal_paramedical,Avancement au choix,Paramédical,2026-10-21,2026-10-21,Infirmier Auxiliaire De grade Principal,,,,2026-12-26,2026-12-26
+avancement_2026-10-21_infirmier-auxiliaire-de-1er-grade_paramedical,Avancement au choix,Paramédical,2026-10-21,2026-10-21,Infirmier Auxiliaire De Premier grade,,,,2026-12-26,2026-12-26
+avancement_2026-10-21_infirmier-auxiliaire-grade-exceptionnel_paramedical,Avancement au choix,Paramédical,2026-10-21,2026-10-21,Infirmier Auxiliaire grade EXCEPTIONNEL,,,,2026-12-26,2026-12-26
+avancement_2026-10-19_ingenieur-d-etat-grade-principal_administratif-et-technique,Avancement au choix,Administratif et technique,2026-10-19,2026-10-19,Ingenieur d'etat grade principal,,,,2026-12-26,2026-12-26
+avancement_2026-10-19_ingenieur-en-chef-1er-grade_administratif-et-technique,Avancement au choix,Administratif et technique,2026-10-19,2026-10-19,Ingenieur En chef 1er grade,,,,2026-12-26,2026-12-26
+avancement_2026-10-08_technicien-1er-grade_administratif-et-technique,Avancement au choix,Administratif et technique,2026-10-08,2026-10-08,Technicien 1er grade,,,,2026-12-26,2026-12-26
+avancement_2026-10-07_adjoint-administratif-1er-grade_administratif-et-technique,Avancement au choix,Administratif et technique,2026-10-07,2026-10-07,Adjoint Administratif 1er grade,,,,2026-12-26,2026-12-26
+avancement_2026-10-07_adjoint-technique-1er-grade_administratif-et-technique,Avancement au choix,Administratif et technique,2026-10-07,2026-10-07,Adjoint Technique 1er grade,,,,2026-12-26,2026-12-26
+avancement_2026-10-07_adjoint-technique-grade-principal_administratif-et-technique,Avancement au choix,Administratif et technique,2026-10-07,2026-10-07,Adjoint Technique grade Principal,,,,2026-12-26,2026-12-26
+avancement_2026-10-07_administrateur-1e-grade_administratif-et-technique,Avancement au choix,Administratif et technique,2026-10-07,2026-10-07,Administrateur 1e grade,,,,2026-12-26,2026-12-26
+avancement_2026-10-07_administrateur-2eme-grade-total_administratif-et-technique,Avancement au choix,Administratif et technique,2026-10-07,2026-10-07,Administrateur 2e grade Total,,,,2026-12-26,2026-12-26
+avancement_2026-10-07_technicien-2eme-grade_administratif-et-technique,Avancement au choix,Administratif et technique,2026-10-07,2026-10-07,Technicien 2e grade,,,,2026-12-26,2026-12-26
+avancement_2026-10-07_technicien-3eme-grade_administratif-et-technique,Avancement au choix,Administratif et technique,2026-10-07,2026-10-07,Technicien 3e grade,,,,2026-12-26,2026-12-26
+avancement_2026-10-02_infirmier-e-et-technicien-de-sante-grade-principal_paramedical,Avancement au choix,Paramédical,2026-10-02,2026-10-02,Infirmier(E) et Technicien de santé grade Principal,,,,2026-12-26,2026-12-26
+avancement_2026-08-03_infirmier-e-et-technicien-de-sante-grade-principal_paramedical,Avancement au choix,Paramédical,2026-08-03,2026-08-03,Infirmier(E) et Technicien de santé grade Principal,,,,2026-12-26,2026-12-26
+avancement_2026-03-04_infirmier-e-et-technicien-de-sante-grade-exceptionnel_paramedical,Avancement au choix,Paramédical,2026-03-04,2026-03-04,Infirmier(E) et Technicien de santé grade Exceptionnel,,,,2026-12-26,2026-12-26
+avancement_2025-07-16_infirmier-e-et-technicien-de-sante-grade-principal_paramedical,Avancement au choix,Paramédical,2025-07-16,2025-07-16,Infirmier(E) et Technicien de santé grade Principal,,,,2026-12-26,2026-12-26
+avancement_2025-06-19_adjoint-administratif-1er-grade_administratif-et-technique,Avancement au choix,Administratif et technique,2025-06-19,2025-06-19,Adjoint Administratif 1er grade,,,,2026-12-26,2026-12-26
+avancement_2025-06-19_adjoint-technique-1er-grade_administratif-et-technique,Avancement au choix,Administratif et technique,2025-06-19,2025-06-19,Adjoint Technique 1er grade,,,,2026-12-26,2026-12-26
+avancement_2025-06-19_adjoint-technique-grade-principal_administratif-et-technique,Avancement au choix,Administratif et technique,2025-06-19,2025-06-19,Adjoint Technique grade Principal,,,,2026-12-26,2026-12-26
+avancement_2025-06-19_administrateur-1e-grade_administratif-et-technique,Avancement au choix,Administratif et technique,2025-06-19,2025-06-19,Administrateur 1e grade,,,,2026-12-26,2026-12-26
+avancement_2025-06-19_administrateur-2eme-grade-total_administratif-et-technique,Avancement au choix,Administratif et technique,2025-06-19,2025-06-19,Administrateur 2e grade Total,,,,2026-12-26,2026-12-26
+avancement_2025-06-19_technicien-1er-grade_administratif-et-technique,Avancement au choix,Administratif et technique,2025-06-19,2025-06-19,Technicien 1er grade,,,,2026-12-26,2026-12-26
+avancement_2025-06-19_technicien-2eme-grade_administratif-et-technique,Avancement au choix,Administratif et technique,2025-06-19,2025-06-19,Technicien 2e grade,,,,2026-12-26,2026-12-26
+avancement_2025-06-19_technicien-3eme-grade_administratif-et-technique,Avancement au choix,Administratif et technique,2025-06-19,2025-06-19,Technicien 3e grade,,,,2026-12-26,2026-12-26
+avancement_2025-01-08_redacteur-1er-grade_administratif-et-technique,Avancement au choix,Administratif et technique,2025-01-08,2025-01-08,Redacteur 1er grade,,,,2026-12-26,2026-12-26
+avancement_2024-09-25_architecte-grade-principal_administratif-et-technique,Avancement au choix,Administratif et technique,2024-09-25,2024-09-25,Architecte grade principal,,,,2026-12-26,2026-12-26
+avancement_2024-07-05_infirmier-e-et-technicien-de-sante-grade-exceptionnel_paramedical,Avancement au choix,Paramédical,2024-07-05,2024-07-05,Infirmier(E) et Technicien de santé grade Exceptionnel,,,,2026-12-26,2026-12-26
+avancement_2024-07-05_infirmier-e-et-technicien-de-sante-grade-principal_paramedical,Avancement au choix,Paramédical,2024-07-05,2024-07-05,Infirmier(E) et Technicien de santé grade Principal,,,,2026-12-26,2026-12-26
+avancement_2023-05-30_infirmier-e-et-technicien-de-sante-grade-exceptionnel_paramedical,Avancement au choix,Paramédical,2023-05-30,2023-01-02,Infirmier(E) et Technicien de santé grade Exceptionnel,,,,2026-12-26,2026-12-26
+avancement_2023-01-02_infirmier-e-diplome-e-d-etat-de-1er-grade_paramedical,Avancement au choix,Paramédical,2023-01-02,2023-01-02,Infirmier(E) Diplome(E) D'Etat De Premier grade,,,,2026-12-26,2026-12-26
+avancement_2023-01-02_infirmier-e-et-technicien-de-sante-grade-principal_paramedical,Avancement au choix,Paramédical,2023-01-02,2023-01-02,Infirmier(E) et Technicien de santé grade Principal,,,,2026-12-26,2026-12-26
+avancement_2022-06-30_infirmier-auxiliaire-de-grade-principal_paramedical,Avancement au choix,Paramédical,2022-06-30,2022-06-23,Infirmier Auxiliaire De grade Principal,,,,2026-12-26,2026-12-26
+avancement_2022-06-30_infirmier-auxiliaire-de-1er-grade_paramedical,Avancement au choix,Paramédical,2022-06-30,2022-06-23,Infirmier Auxiliaire De Premier grade,,,,2026-12-26,2026-12-26
+avancement_2022-06-30_infirmier-auxiliare-de-2eme-grade_paramedical,Avancement au choix,Paramédical,2022-06-30,2022-06-23,Infirmier Auxiliare De Deuxieme grade,,,,2026-12-26,2026-12-26
+avancement_2022-06-30_infirmier-auxiliare-de-2eme-grade_paramedical_2,Avancement au choix,Paramédical,2022-06-30,2022-06-23,Infirmier Auxiliare De Deuxieme grade,,,,2026-12-26,2026-12-26
+avancement_2022-05-05_assistant-medical-grade-principal_medical,Avancement au choix,Médical,2022-05-05,2022-05-05,Assistant médical grade Principal,,,,2026-12-26,2026-12-26
+avancement_2021-12-01_infirmier-e-et-technicien-de-sante-grade-principal_paramedical,Avancement au choix,Paramédical,2021-12-01,2021-12-01,Infirmier(E) et Technicien de santé grade Principal,,,,2026-12-26,2026-12-26
+avancement_2021-06-24_infirmier-e-et-technicien-de-sante-grade-exceptionnel_paramedical,Avancement au choix,Paramédical,2021-06-24,2021-06-24,Infirmier(E) et Technicien de santé grade Exceptionnel,,,,2026-12-26,2026-12-26
+avancement_2021-06-02_infirmier-auxiliaire-de-grade-principal_paramedical,Avancement au choix,Paramédical,2021-06-02,2021-06-02,Infirmier Auxiliaire De grade Principal,,,,2026-12-26,2026-12-26
+avancement_2021-06-02_infirmier-auxiliaire-de-1er-grade_paramedical,Avancement au choix,Paramédical,2021-06-02,2021-06-02,Infirmier Auxiliaire De Premier grade,,,,2026-12-26,2026-12-26
+avancement_2021-06-02_infirmier-auxiliaire-grade-exceptionnel_paramedical,Avancement au choix,Paramédical,2021-06-02,2021-06-02,Infirmier Auxiliaire grade EXCEPTIONNEL,,,,2026-12-26,2026-12-26
+avancement_2021-06-02_infirmier-auxiliare-de-2eme-grade_paramedical,Avancement au choix,Paramédical,2021-06-02,2021-06-02,Infirmier Auxiliare De Deuxieme grade,,,,2026-12-26,2026-12-26
+avancement_2021-04-29_assistant-medical-grade-principal_medical,Avancement au choix,Médical,2021-04-29,2021-04-29,Assistant médical grade Principal,,,,2026-12-26,2026-12-26
+avancement_2021-01-06_infirmier-e-et-technicien-de-sante-grade-principal_paramedical,Avancement au choix,Paramédical,2021-01-06,2021-01-06,Infirmier(E) et Technicien de santé grade Principal,,,,2026-12-26,2026-12-26
+avancement_2020-12-02_infirmier-e-diplome-e-d-etat-principal_paramedical,Avancement au choix,Paramédical,2020-12-02,2020-05-18,Infirmier(E) Diplome(E) D'Etat Principal,,,,2026-12-26,2026-12-26
+avancement_2020-11-30_infirmier-e-et-technicien-de-sante-grade-exceptionnel_paramedical,Avancement au choix,Paramédical,2020-11-30,2020-12-01,Infirmier(E) et Technicien de santé grade Exceptionnel,,,,2026-12-26,2026-12-26
+avancement_2020-07-02_infirmier-auxiliaire-de-grade-principal_paramedical,Avancement au choix,Paramédical,2020-07-02,2020-07-02,Infirmier Auxiliaire De grade Principal,,,,2026-12-26,2026-12-26
+avancement_2020-07-02_infirmier-auxiliaire-de-1er-grade_paramedical,Avancement au choix,Paramédical,2020-07-02,2020-07-02,Infirmier Auxiliaire De Premier grade,,,,2026-12-26,2026-12-26
+avancement_2020-07-02_infirmier-auxiliaire-grade-exceptionnel_paramedical,Avancement au choix,Paramédical,2020-07-02,2020-07-02,Infirmier Auxiliaire grade EXCEPTIONNEL,,,,2026-12-26,2026-12-26
+avancement_2020-07-02_infirmier-auxiliare-de-2eme-grade_paramedical,Avancement au choix,Paramédical,2020-07-02,2020-07-02,Infirmier Auxiliare De Deuxieme grade,,,,2026-12-26,2026-12-26
+avancement_2020-06-03_infirmier-e-diplome-e-d-etat-principal_paramedical,Avancement au choix,Paramédical,2020-06-03,2020-06-03,Infirmier(E) Diplome(E) D'Etat Principal,,,,2026-12-26,2026-12-26
+avancement_2019-10-24_infirmier-auxiliaire-de-grade-principal_paramedical,Avancement au choix,Paramédical,2019-10-24,2019-10-25,Infirmier Auxiliaire De grade Principal,,,,2026-12-26,2026-12-26
+avancement_2019-10-24_infirmier-auxiliaire-de-1er-grade_paramedical,Avancement au choix,Paramédical,2019-10-24,2019-10-25,Infirmier Auxiliaire De Premier grade,,,,2026-12-26,2026-12-26
+avancement_2019-10-24_infirmier-auxiliaire-grade-exceptionnel_paramedical,Avancement au choix,Paramédical,2019-10-24,2019-10-25,Infirmier Auxiliaire grade EXCEPTIONNEL,,,,2026-12-26,2026-12-26
+avancement_2019-10-24_infirmier-auxiliare-de-2eme-grade_paramedical,Avancement au choix,Paramédical,2019-10-24,2019-10-25,Infirmier Auxiliare De Deuxieme grade,,,,2026-12-26,2026-12-26
+avancement_2019-04-05_assistant-medical-grade-principal_medical,Avancement au choix,Médical,2019-04-05,2019-04-05,Assistant médical grade Principal,,,,2026-12-26,2026-12-26
+avancement_2019-04-05_assistant-medical-grade-principal_medical_2,Avancement au choix,Médical,2019-04-05,2019-04-05,Assistant médical grade Principal,,,,2026-12-26,2026-12-26
+avancement_2018-07-16_infirmier-e-diplome-e-d-etat-de-1er-grade_paramedical,Avancement au choix,Paramédical,2018-07-16,2018-07-16,Infirmier(E) Diplome(E) D'Etat De Premier grade,,,,2026-12-26,2026-12-26
+avancement_2018-07-16_infirmier-e-diplome-e-d-etat-de-1er-grade_paramedical_2,Avancement au choix,Paramédical,2018-07-16,2018-07-16,Infirmier(E) Diplome(E) D'Etat De Premier grade,,,,2026-12-26,2026-12-26
+avancement_2018-07-16_infirmier-e-diplome-e-d-etat-principal_paramedical,Avancement au choix,Paramédical,2018-07-16,2018-07-16,Infirmier(E) Diplome(E) D'Etat Principal,,,,2026-12-26,2026-12-26
+avancement_2018-07-16_infirmier-e-diplome-e-d-etat-principal_paramedical_2,Avancement au choix,Paramédical,2018-07-16,2018-07-16,Infirmier(E) Diplome(E) D'Etat Principal,,,,2026-12-26,2026-12-26
+avancement_2018-07-09_infirmier-auxiliare-de-2eme-grade_paramedical,Avancement au choix,Paramédical,2018-07-09,2018-07-09,Infirmier Auxiliare De Deuxieme grade,,,,2026-12-26,2026-12-26
+avancement_2018-07-09_infirmier-auxiliare-de-2eme-grade_paramedical_2,Avancement au choix,Paramédical,2018-07-09,2018-07-09,Infirmier Auxiliare De Deuxieme grade,,,,2026-12-26,2026-12-26
+concours_2027-03-28_technicien-4eme-grade_administration-centrale,Concours,Administratif et technique,2027-03-28,2026-12-22,Technicien 4e grade,Administration centrale,,70,2026-12-26,2026-12-26
+concours_2027-03-07_technicien-3eme-grade_administration-centrale,Concours,Administratif et technique,2027-03-07,2026-11-26,Technicien 3e grade,Administration centrale,,120,2026-12-26,2026-12-26
+concours_2027-02-14_adjoint-technique-2eme-grade_administration-centrale,Concours,Administratif et technique,2027-02-14,2026-11-24,Adjoint Technique 2e grade,Administration centrale,,160,2026-12-26,2026-12-26
+concours_2027-02-14_technicien-4eme-grade_administration-centrale,Concours,Administratif et technique,2027-02-14,2026-11-24,Technicien 4e grade,Administration centrale,,120,2026-12-26,2026-12-26
+concours_2027-01-31_administrateur-3eme-grade_administration-centrale,Concours,Administratif et technique,2027-01-31,2026-11-24,Administrateur 3e grade,Administration centrale,,70,2026-12-26,2026-12-26
+concours_2027-01-17_administrateur-2eme-grade_administration-centrale,Concours,Administratif et technique,2027-01-17,2026-11-24,Administrateur 2e grade,Administration centrale,,100,2026-12-26,2026-12-26
+concours_2027-01-10_dentiste1_guelmim-oued-noun,Concours,Médical,2027-01-10,2026-12-14,Chirurgien-dentiste 1er grade,Guelmim-Oued Noun,,6,2026-12-26,2026-12-26
+concours_2027-01-10_medecin1_guelmim-oued-noun,Concours,Médical,2027-01-10,2026-12-14,Médecin 1er grade,Guelmim-Oued Noun,,8,2026-12-26,2026-12-26
+concours_2027-01-10_pharmacien1_guelmim-oued-noun,Concours,Médical,2027-01-10,2026-12-14,Pharmacien 1er grade,Guelmim-Oued Noun,,4,2026-12-26,2026-12-26
+concours_2027-01-10_ingenieur-d-etat-1er-grade_administration-centrale,Concours,Administratif et technique,2027-01-10,2026-11-24,Ingenieur d'etat 1er grade,Administration centrale,,20,2026-12-26,2026-12-26
+concours_2027-01-03_dentiste1_draa-tafilalet,Concours,Médical,2027-01-03,2026-12-11,Chirurgien-dentiste 1er grade,Drâa-Tafilalet,Tafilelt,6,2026-12-26,2026-12-26
+concours_2027-01-03_pharmacien1_draa-tafilalet,Concours,Médical,2027-01-03,2026-12-11,Pharmacien 1er grade,Drâa-Tafilalet,,10,2026-12-26,2026-12-26
+concours_2027-01-03_infirmier-e-et-technicien-de-sante-1er-grade_administration-centrale,Concours,Paramédical,2027-01-03,2026-12-01,Infirmier(e) et Technicien de Santé 1er grade,Administration centrale,,439,2026-12-26,2026-12-26
+concours_2027-01-03_medecin1_administration-centrale,Concours,Médical,2027-01-03,2026-11-26,Médecin 1er grade,Administration centrale,,74,2026-12-26,2026-12-26
+concours_2027-01-03_pharmacien1_administration-centrale,Concours,Médical,2027-01-03,2026-11-26,Pharmacien 1er grade,Administration centrale,,4,2026-12-26,2026-12-26
+concours_2026-12-27_medecin1_beni-mellal-khenifra,Concours,Médical,2026-12-27,2026-12-09,Médecin 1er grade,Béni Mellal-Khénifra,,8,2026-12-26,2026-12-26
+concours_2026-12-20_medecin1_dakhla-oued-ed-dahab,Concours,Médical,2026-12-20,2026-11-27,Médecin 1er grade,Dakhla-Oued Ed-Dahab,,4,2026-12-26,2026-12-26
+concours_2026-12-20_pharmacien1_dakhla-oued-ed-dahab,Concours,Médical,2026-12-20,2026-11-27,Pharmacien 1er grade,Dakhla-Oued Ed-Dahab,,1,2026-12-26,2026-12-26
+concours_2026-12-13_medecin1_draa-tafilalet,Concours,Médical,2026-12-13,2026-11-24,Médecin 1er grade,Drâa-Tafilalet,,10,2026-12-26,2026-12-26
+concours_2026-11-22_infirmier-e-et-technicien-de-sante-1er-grade_beni-mellal-khenifra,Concours,Paramédical,2026-11-22,2026-11-04,Infirmier(e) et Technicien de Santé 1er grade,Béni Mellal-Khénifra,,550,2026-12-26,2026-12-26
+concours_2026-11-22_infirmier-e-et-technicien-de-sante-1er-grade_dakhla-oued-ed-dahab,Concours,Paramédical,2026-11-22,2026-11-04,Infirmier(e) et Technicien de Santé 1er grade,Dakhla-Oued Ed-Dahab,,50,2026-12-26,2026-12-26
+concours_2026-11-22_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2026-11-22,2026-11-04,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,,100,2026-12-26,2026-12-26
+concours_2026-11-22_infirmier-e-et-technicien-de-sante-1er-grade_guelmim-oued-noun,Concours,Paramédical,2026-11-22,2026-11-04,Infirmier(e) et Technicien de Santé 1er grade,Guelmim-Oued Noun,,300,2026-12-26,2026-12-26
+concours_2026-11-22_infirmier-e-et-technicien-de-sante-1er-grade_l-oriental,Concours,Paramédical,2026-11-22,2026-11-04,Infirmier(e) et Technicien de Santé 1er grade,L'Oriental,,594,2026-12-26,2026-12-26
+concours_2026-11-22_infirmier-e-et-technicien-de-sante-1er-grade_marrakech-safi,Concours,Paramédical,2026-11-22,2026-11-04,Infirmier(e) et Technicien de Santé 1er grade,Marrakech-Safi,,500,2026-12-26,2026-12-26
+concours_2026-07-26_medecin1_marrakech-safi,Concours,Médical,2026-07-26,2026-07-09,Médecin 1er grade,Marrakech-Safi,,10,2026-12-26,2026-12-26
+concours_2026-07-26_medecin1_draa-tafilalet,Concours,Médical,2026-07-26,2026-07-02,Médecin 1er grade,Drâa-Tafilalet,,30,2026-12-26,2026-12-26
+concours_2026-07-19_dentiste1_souss-massa,Concours,Médical,2026-07-19,2026-06-30,Chirurgien-dentiste 1er grade,Souss-Massa,,4,2026-12-26,2026-12-26
+concours_2026-07-19_medecin1_souss-massa,Concours,Médical,2026-07-19,2026-06-30,Médecin 1er grade,Souss-Massa,,22,2026-12-26,2026-12-26
+concours_2026-07-19_pharmacien1_souss-massa,Concours,Médical,2026-07-19,2026-06-30,Pharmacien 1er grade,Souss-Massa,,4,2026-12-26,2026-12-26
+concours_2026-07-19_technicien-3eme-grade_administration-centrale,Concours,Administratif et technique,2026-07-19,2026-06-29,Technicien 3e grade,Administration centrale,,60,2026-12-26,2026-12-26
+concours_2026-07-19_technicien-4eme-grade_administration-centrale,Concours,Administratif et technique,2026-07-19,2026-06-29,Technicien 4e grade,Administration centrale,,20,2026-12-26,2026-12-26
+concours_2026-07-12_dentiste1_fes-meknes,Concours,Médical,2026-07-12,2026-06-19,Chirurgien-dentiste 1er grade,Fès-Meknès,,2,2026-12-26,2026-12-26
+concours_2026-07-12_medecin1_fes-meknes,Concours,Médical,2026-07-12,2026-06-19,Médecin 1er grade,Fès-Meknès,,24,2026-12-26,2026-12-26
+concours_2026-07-12_pharmacien1_fes-meknes,Concours,Médical,2026-07-12,2026-06-19,Pharmacien 1er grade,Fès-Meknès,,4,2026-12-26,2026-12-26
+concours_2026-07-12_infirmier-e-et-technicien-de-sante-1er-grade_casablanca-settat,Concours,Paramédical,2026-07-12,2026-06-16,Infirmier(e) et Technicien de Santé 1er grade,Casablanca-Settat,,300,2026-12-26,2026-12-26
+concours_2026-07-12_infirmier-e-et-technicien-de-sante-1er-grade_fes-meknes,Concours,Paramédical,2026-07-12,2026-06-16,Infirmier(e) et Technicien de Santé 1er grade,Fès-Meknès,,390,2026-12-26,2026-12-26
+concours_2026-07-05_administrateur-2eme-grade_administration-centrale,Concours,Administratif et technique,2026-07-05,2026-06-01,Administrateur 2e grade,Administration centrale,,60,2026-12-26,2026-12-26
+concours_2026-07-05_technicien-4eme-grade_administration-centrale,Concours,Administratif et technique,2026-07-05,2026-06-01,Technicien 4e grade,Administration centrale,,100,2026-12-26,2026-12-26
+concours_2026-06-28_infirmier-e-et-technicien-de-sante-1er-grade_laayoune-sakia-el-hamra,Concours,Paramédical,2026-06-28,2026-05-26,Infirmier(e) et Technicien de Santé 1er grade,Laâyoune-Sakia El Hamra,,400,2026-12-26,2026-12-26
+concours_2026-06-28_infirmier-e-et-technicien-de-sante-1er-grade_rabat-sale-kenitra,Concours,Paramédical,2026-06-28,2026-05-26,Infirmier(e) et Technicien de Santé 1er grade,Rabat-Salé-Kénitra,,230,2026-12-26,2026-12-26
+concours_2026-06-28_infirmier-e-et-technicien-de-sante-1er-grade_souss-massa,Concours,Paramédical,2026-06-28,2026-05-26,Infirmier(e) et Technicien de Santé 1er grade,Souss-Massa,,400,2026-12-26,2026-12-26
+concours_2026-06-28_infirmier-e-et-technicien-de-sante-1er-grade_dakhla-oued-ed-dahab,Concours,Paramédical,2026-06-28,2026-05-25,Infirmier(e) et Technicien de Santé 1er grade,Dakhla-Oued Ed-Dahab,,147,2026-12-26,2026-12-26
+concours_2026-06-28_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2026-06-28,2026-05-22,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,,600,2026-12-26,2026-12-26
+concours_2026-06-21_dentiste1_beni-mellal-khenifra,Concours,Médical,2026-06-21,2026-06-04,Chirurgien-dentiste 1er grade,Béni Mellal-Khénifra,,2,2026-12-26,2026-12-26
+concours_2026-06-21_medecin1_beni-mellal-khenifra,Concours,Médical,2026-06-21,2026-06-04,Médecin 1er grade,Béni Mellal-Khénifra,,24,2026-12-26,2026-12-26
+concours_2026-06-21_pharmacien1_beni-mellal-khenifra,Concours,Médical,2026-06-21,2026-06-04,Pharmacien 1er grade,Béni Mellal-Khénifra,,4,2026-12-26,2026-12-26
+concours_2026-06-21_medecin1_marrakech-safi,Concours,Médical,2026-06-21,2026-06-01,Médecin 1er grade,Marrakech-Safi,,5,2026-12-26,2026-12-26
+concours_2026-06-21_adjoint-technique-2eme-grade_region-non-precisee,Concours,Administratif et technique,2026-06-21,2026-05-26,Adjoint Technique 2e grade,Région non précisée,,400,2026-12-26,2026-12-26
+concours_2026-06-21_technicien-4eme-grade_administration-centrale,Concours,Administratif et technique,2026-06-21,2026-05-20,Technicien 4e grade,Administration centrale,,200,2026-12-26,2026-12-26
+concours_2026-05-24_medecin1_l-oriental,Concours,Médical,2026-05-24,2026-05-06,Médecin 1er grade,L'Oriental,,60,2026-12-26,2026-12-26
+concours_2026-05-10_adjoint-technique-2eme-grade_draa-tafilalet,Concours,Administratif et technique,2026-05-10,2026-04-08,Adjoint Technique 2e grade,Drâa-Tafilalet,,15,2026-12-26,2026-12-26
+concours_2026-04-12_medecin1_marrakech-safi,Concours,Médical,2026-04-12,2026-03-26,Médecin 1er grade,Marrakech-Safi,,39,2026-12-26,2026-12-26
+concours_2026-04-05_dentiste1_laayoune-sakia-el-hamra,Concours,Médical,2026-04-05,2026-03-02,Chirurgien-dentiste 1er grade,Laâyoune-Sakia El Hamra,,3,2026-12-26,2026-12-26
+concours_2026-04-05_medecin1_laayoune-sakia-el-hamra,Concours,Médical,2026-04-05,2026-03-02,Médecin 1er grade,Laâyoune-Sakia El Hamra,,5,2026-12-26,2026-12-26
+concours_2026-04-05_pharmacien1_laayoune-sakia-el-hamra,Concours,Médical,2026-04-05,2026-03-02,Pharmacien 1er grade,Laâyoune-Sakia El Hamra,,2,2026-12-26,2026-12-26
+concours_2026-03-29_adjoint-technique-2eme-grade_l-oriental,Concours,Administratif et technique,2026-03-29,2026-03-06,Adjoint Technique 2e grade,L'Oriental,,10,2026-12-26,2026-12-26
+concours_2026-03-15_adjoint-technique-2eme-grade_l-oriental,Concours,Administratif et technique,2026-03-15,2026-02-19,Adjoint Technique 2e grade,L'Oriental,,7,2026-12-26,2026-12-26
+concours_2026-03-15_medecin1_l-oriental,Concours,Médical,2026-03-15,2026-02-19,Médecin 1er grade,L'Oriental,,76,2026-12-26,2026-12-26
+concours_2026-03-15_technicien-4eme-grade_rabat-sale-kenitra,Concours,Administratif et technique,2026-03-15,2026-02-13,Technicien 4e grade,Rabat-Salé-Kénitra,,30,2026-12-26,2026-12-26
+concours_2026-03-08_medecin1_dakhla-oued-ed-dahab,Concours,Médical,2026-03-08,2026-02-17,Médecin 1er grade,Dakhla-Oued Ed-Dahab,,6,2026-12-26,2026-12-26
+concours_2026-03-08_adjoint-technique-2eme-grade_rabat-sale-kenitra,Concours,Administratif et technique,2026-03-08,2026-02-12,Adjoint Technique 2e grade,Rabat-Salé-Kénitra,Report,45,2026-12-26,2026-12-26
+concours_2026-03-01_medecin1_draa-tafilalet,Concours,Médical,2026-03-01,2026-02-04,Médecin 1er grade,Drâa-Tafilalet,,41,2026-12-26,2026-12-26
+concours_2026-02-22_medecin1_rabat-sale-kenitra,Concours,Médical,2026-02-22,2026-02-02,Médecin 1er grade,Rabat-Salé-Kénitra,,38,2026-12-26,2026-12-26
+concours_2026-02-15_adjoint-technique-2eme-grade_fes-meknes,Concours,Administratif et technique,2026-02-15,2026-01-22,Adjoint Technique 2e grade,Fès-Meknès,,42,2026-12-26,2026-12-26
+concours_2026-02-15_technicien-4eme-grade_fes-meknes,Concours,Administratif et technique,2026-02-15,2026-01-22,Technicien 4e grade,Fès-Meknès,,35,2026-12-26,2026-12-26
+concours_2026-02-01_technicien-4eme-grade_l-oriental,Concours,Administratif et technique,2026-02-01,2025-12-29,Technicien 4e grade,L'Oriental,,36,2026-12-26,2026-12-26
+concours_2026-01-25_technicien-3eme-grade_draa-tafilalet,Concours,Administratif et technique,2026-01-25,2025-12-23,Technicien 3e grade,Drâa-Tafilalet,,6,2026-12-26,2026-12-26
+concours_2026-01-25_technicien-4eme-grade_draa-tafilalet,Concours,Administratif et technique,2026-01-25,2025-12-23,Technicien 4e grade,Drâa-Tafilalet,,1,2026-12-26,2026-12-26
+concours_2026-01-18_medecin1_fes-meknes,Concours,Médical,2026-01-18,2026-01-01,Médecin 1er grade,Fès-Meknès,,20,2026-12-26,2026-12-26
+concours_2026-01-18_adjoint-technique-2eme-grade_l-oriental,Concours,Administratif et technique,2026-01-18,2025-12-30,Adjoint Technique 2e grade,L'Oriental,,20,2026-12-26,2026-12-26
+concours_2026-01-18_technicien-4eme-grade_casablanca-settat,Concours,Administratif et technique,2026-01-18,2025-12-27,Technicien 4e grade,Casablanca-Settat,,30,2026-12-26,2026-12-26
+concours_2026-01-18_medecin1_l-oriental,Concours,Médical,2026-01-18,2025-12-24,Médecin 1er grade,L'Oriental,,91,2026-12-26,2026-12-26
+concours_2026-01-18_medecin1_draa-tafilalet,Concours,Médical,2026-01-18,2025-12-10,Médecin 1er grade,Drâa-Tafilalet,,43,2026-12-26,2026-12-26
+concours_2026-01-18_infirmier-e-et-technicien-de-sante-1er-grade_administration-centrale,Concours,Paramédical,2026-01-18,2025-12-08,Infirmier(e) et Technicien de Santé 1er grade,Administration centrale,,800,2026-12-26,2026-12-26
+concours_2026-01-18_adjoint-technique-2eme-grade_draa-tafilalet,Concours,Administratif et technique,2026-01-18,2025-12-02,Adjoint Technique 2e grade,Drâa-Tafilalet,Prolongation délai dépôt,20,2026-12-26,2026-12-26
+concours_2025-12-14_dentiste1_guelmim-oued-noun,Concours,Médical,2025-12-14,2025-11-07,Chirurgien-dentiste 1er grade,Guelmim-Oued Noun,,2,2026-12-26,2026-12-26
+concours_2025-12-14_medecin1_guelmim-oued-noun,Concours,Médical,2025-12-14,2025-11-07,Médecin 1er grade,Guelmim-Oued Noun,,2,2026-12-26,2026-12-26
+concours_2025-12-14_pharmacien1_guelmim-oued-noun,Concours,Médical,2025-12-14,2025-11-07,Pharmacien 1er grade,Guelmim-Oued Noun,,4,2026-12-26,2026-12-26
+concours_2025-12-07_administrateur-3eme-grade_region-non-precisee,Concours,Administratif et technique,2025-12-07,2025-06-26,Administrateur 3e grade,Région non précisée,,10,2026-12-26,2026-12-26
+concours_2025-11-30_infirmier-e-et-technicien-de-sante-1er-grade_l-oriental,Concours,Paramédical,2025-11-30,2025-11-05,Infirmier(e) et Technicien de Santé 1er grade,L'Oriental,,190,2026-12-26,2026-12-26
+concours_2025-11-30_technicien-3eme-grade_draa-tafilalet,Concours,Administratif et technique,2025-11-30,2025-10-01,Technicien 3e grade,Drâa-Tafilalet,,20,2026-12-26,2026-12-26
+concours_2025-11-30_technicien-4eme-grade_draa-tafilalet,Concours,Administratif et technique,2025-11-30,2025-10-01,Technicien 4e grade,Drâa-Tafilalet,,30,2026-12-26,2026-12-26
+concours_2025-11-23_infirmier-e-et-technicien-de-sante-1er-grade_fes-meknes,Concours,Paramédical,2025-11-23,2025-11-05,Infirmier(e) et Technicien de Santé 1er grade,Fès-Meknès,,100,2026-12-26,2026-12-26
+concours_2025-11-23_infirmier-e-et-technicien-de-sante-1er-grade_beni-mellal-khenifra,Concours,Paramédical,2025-11-23,2025-10-31,Infirmier(e) et Technicien de Santé 1er grade,Béni Mellal-Khénifra,,34,2026-12-26,2026-12-26
+concours_2025-11-16_technicien-4eme-grade_l-oriental,Concours,Administratif et technique,2025-11-16,2025-10-29,Technicien 4e grade,L'Oriental,,5,2026-12-26,2026-12-26
+concours_2025-11-16_medecin1_casablanca-settat,Concours,Médical,2025-11-16,2025-10-24,Médecin 1er grade,Casablanca-Settat,,65,2026-12-26,2026-12-26
+concours_2025-11-16_adjoint-technique-2eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2025-11-16,2025-10-17,Adjoint Technique 2e grade,Béni Mellal-Khénifra,,15,2026-12-26,2026-12-26
+concours_2025-11-16_medecin1_beni-mellal-khenifra,Concours,Médical,2025-11-16,2025-10-17,Médecin 1er grade,Béni Mellal-Khénifra,,30,2026-12-26,2026-12-26
+concours_2025-11-14_professeurs-assistants_region-non-precisee,Concours,Administratif et technique,2025-11-14,2025-09-09,Professeurs Assistants,Région non précisée,,200,2026-12-26,2026-12-26
+concours_2025-10-26_adjoint-technique-2eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2025-10-26,2025-10-06,Adjoint Technique 2e grade,Béni Mellal-Khénifra,,7,2026-12-26,2026-12-26
+concours_2025-10-26_administrateur-2eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2025-10-26,2025-10-06,Administrateur 2e grade,Béni Mellal-Khénifra,,4,2026-12-26,2026-12-26
+concours_2025-10-26_technicien-3eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2025-10-26,2025-10-06,Technicien 3e grade,Béni Mellal-Khénifra,,5,2026-12-26,2026-12-26
+concours_2025-10-26_technicien-4eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2025-10-26,2025-10-06,Technicien 4e grade,Béni Mellal-Khénifra,,5,2026-12-26,2026-12-26
+concours_2025-10-26_technicien-3eme-grade_fes-meknes,Concours,Administratif et technique,2025-10-26,2025-09-30,Technicien 3e grade,Fès-Meknès,,15,2026-12-26,2026-12-26
+concours_2025-10-26_medecin1_rabat-sale-kenitra,Concours,Médical,2025-10-26,2025-09-29,Médecin 1er grade,Rabat-Salé-Kénitra,,43,2026-12-26,2026-12-26
+concours_2025-10-26_technicien-4eme-grade_fes-meknes,Concours,Administratif et technique,2025-10-26,2025-09-29,Technicien 4e grade,Fès-Meknès,,5,2026-12-26,2026-12-26
+concours_2025-10-26_administrateur-2eme-grade_draa-tafilalet,Concours,Administratif et technique,2025-10-26,2025-09-26,Administrateur 2e grade,Drâa-Tafilalet,,25,2026-12-26,2026-12-26
+concours_2025-10-26_technicien-3eme-grade_l-oriental,Concours,Administratif et technique,2025-10-26,2025-09-26,Technicien 3e grade,L'Oriental,,15,2026-12-26,2026-12-26
+concours_2025-10-26_technicien-4eme-grade_l-oriental,Concours,Administratif et technique,2025-10-26,2025-09-26,Technicien 4e grade,L'Oriental,,15,2026-12-26,2026-12-26
+concours_2025-10-19_ingenieur-d-etat-1er-grade_l-oriental,Concours,Administratif et technique,2025-10-19,2025-09-29,Ingenieur d'etat 1er grade,L'Oriental,,2,2026-12-26,2026-12-26
+concours_2025-10-19_dentiste1_administration-centrale,Concours,Médical,2025-10-19,2025-09-16,Chirurgien-dentiste 1er grade,Administration centrale,,10,2026-12-26,2026-12-26
+concours_2025-10-19_dentiste1_l-oriental,Concours,Médical,2025-10-19,2025-09-04,Chirurgien-dentiste 1er grade,L'Oriental,,3,2026-12-26,2026-12-26
+concours_2025-10-12_dentiste1_fes-meknes,Concours,Médical,2025-10-12,2025-09-19,Chirurgien-dentiste 1er grade,Fès-Meknès,,2,2026-12-26,2026-12-26
+concours_2025-10-12_medecin1_fes-meknes,Concours,Médical,2025-10-12,2025-09-19,Médecin 1er grade,Fès-Meknès,,25,2026-12-26,2026-12-26
+concours_2025-10-12_pharmacien1_fes-meknes,Concours,Médical,2025-10-12,2025-09-19,Pharmacien 1er grade,Fès-Meknès,,2,2026-12-26,2026-12-26
+concours_2025-10-12_dentiste1_marrakech-safi,Concours,Médical,2025-10-12,2025-09-17,Chirurgien-dentiste 1er grade,Marrakech-Safi,,3,2026-12-26,2026-12-26
+concours_2025-10-12_medecin1_draa-tafilalet,Concours,Médical,2025-10-12,2025-09-17,Médecin 1er grade,Drâa-Tafilalet,,45,2026-12-26,2026-12-26
+concours_2025-10-12_medecin1_marrakech-safi,Concours,Médical,2025-10-12,2025-09-17,Médecin 1er grade,Marrakech-Safi,,30,2026-12-26,2026-12-26
+concours_2025-10-12_architecte-1er-grade_draa-tafilalet,Concours,Administratif et technique,2025-10-12,2025-09-11,Architecte 1er grade,Drâa-Tafilalet,,2,2026-12-26,2026-12-26
+concours_2025-10-12_medecin1_souss-massa,Concours,Médical,2025-10-12,2025-09-09,Médecin 1er grade,Souss-Massa,,40,2026-12-26,2026-12-26
+concours_2025-10-05_medecin1_beni-mellal-khenifra,Concours,Médical,2025-10-05,2025-09-19,Médecin 1er grade,Béni Mellal-Khénifra,,28,2026-12-26,2026-12-26
+concours_2025-10-05_infirmier-e-et-technicien-de-sante-1er-grade_beni-mellal-khenifra,Concours,Paramédical,2025-10-05,2025-09-03,Infirmier(e) et Technicien de Santé 1er grade,Béni Mellal-Khénifra,,504,2026-12-26,2026-12-26
+concours_2025-10-05_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2025-10-05,2025-09-02,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,,410,2026-12-26,2026-12-26
+concours_2025-10-05_infirmier-e-et-technicien-de-sante-1er-grade_dakhla-oued-ed-dahab,Concours,Paramédical,2025-10-05,2025-09-01,Infirmier(e) et Technicien de Santé 1er grade,Dakhla-Oued Ed-Dahab,,108,2026-12-26,2026-12-26
+concours_2025-10-05_infirmier-e-et-technicien-de-sante-1er-grade_rabat-sale-kenitra,Concours,Paramédical,2025-10-05,2025-08-29,Infirmier(e) et Technicien de Santé 1er grade,Rabat-Salé-Kénitra,,190,2026-12-26,2026-12-26
+concours_2025-10-05_medecin1_laayoune-sakia-el-hamra,Concours,Médical,2025-10-05,2025-08-29,Médecin 1er grade,Laâyoune-Sakia El Hamra,,10,2026-12-26,2026-12-26
+concours_2025-10-05_pharmacien1_laayoune-sakia-el-hamra,Concours,Médical,2025-10-05,2025-08-29,Pharmacien 1er grade,Laâyoune-Sakia El Hamra,,3,2026-12-26,2026-12-26
+concours_2025-10-05_infirmier-e-et-technicien-de-sante-1er-grade_laayoune-sakia-el-hamra,Concours,Paramédical,2025-10-05,2025-08-28,Infirmier(e) et Technicien de Santé 1er grade,Laâyoune-Sakia El Hamra,,160,2026-12-26,2026-12-26
+concours_2025-10-05_infirmier-e-et-technicien-de-sante-1er-grade_fes-meknes,Concours,Paramédical,2025-10-05,2025-08-25,Infirmier(e) et Technicien de Santé 1er grade,Fès-Meknès,,282,2026-12-26,2026-12-26
+concours_2025-10-05_infirmier-e-et-technicien-de-sante-1er-grade_marrakech-safi,Concours,Paramédical,2025-10-05,2025-08-12,Infirmier(e) et Technicien de Santé 1er grade,Marrakech-Safi,,424,2026-12-26,2026-12-26
+concours_2025-10-05_infirmier-e-et-technicien-de-sante-1er-grade_casablanca-settat,Concours,Paramédical,2025-10-05,2025-08-11,Infirmier(e) et Technicien de Santé 1er grade,Casablanca-Settat,,267,2026-12-26,2026-12-26
+concours_2025-10-05_infirmier-e-et-technicien-de-sante-1er-grade_guelmim-oued-noun,Concours,Paramédical,2025-10-05,2025-08-11,Infirmier(e) et Technicien de Santé 1er grade,Guelmim-Oued Noun,,166,2026-12-26,2026-12-26
+concours_2025-10-05_infirmier-e-et-technicien-de-sante-1er-grade_souss-massa,Concours,Paramédical,2025-10-05,2025-08-11,Infirmier(e) et Technicien de Santé 1er grade,Souss-Massa,,320,2026-12-26,2026-12-26
+concours_2025-10-05_infirmier-e-et-technicien-de-sante-1er-grade_l-oriental,Concours,Paramédical,2025-10-05,2025-08-07,Infirmier(e) et Technicien de Santé 1er grade,L'Oriental,,311,2026-12-26,2026-12-26
+concours_2025-09-28_administrateur-2eme-grade_region-non-precisee,Concours,Administratif et technique,2025-09-28,2025-06-26,Administrateur 2e grade,Région non précisée,,100,2026-12-26,2026-12-26
+concours_2025-09-21_adjoint-technique-2eme-grade_region-non-precisee,Concours,Administratif et technique,2025-09-21,2025-08-25,Adjoint Technique 2e grade,Région non précisée,,50,2026-12-26,2026-12-26
+concours_2025-09-14_infirmier-e-et-technicien-de-sante-1er-grade_tanger-tetouan-al-hoceima,Concours,Paramédical,2025-09-14,2025-08-09,Infirmier(e) et Technicien de Santé 1er grade,Tanger-Tétouan-Al Hoceïma,,382,2026-12-26,2026-12-26
+concours_2025-09-14_technicien-3eme-grade_region-non-precisee,Concours,Administratif et technique,2025-09-14,2025-06-26,Technicien 3e grade,Région non précisée,,100,2026-12-26,2026-12-26
+concours_2025-09-07_adjoint-technique-2eme-grade_marrakech-safi,Concours,Administratif et technique,2025-09-07,2025-07-29,Adjoint Technique 2e grade,Marrakech-Safi,,25,2026-12-26,2026-12-26
+concours_2025-09-07_technicien-4eme-grade_marrakech-safi,Concours,Administratif et technique,2025-09-07,2025-07-29,Technicien 4e grade,Marrakech-Safi,,10,2026-12-26,2026-12-26
+concours_2025-09-07_adjoint-technique-2eme-grade_casablanca-settat,Concours,Administratif et technique,2025-09-07,2025-07-24,Adjoint Technique 2e grade,Casablanca-Settat,,50,2026-12-26,2026-12-26
+concours_2025-09-07_adjoint-technique-2eme-grade_dakhla-oued-ed-dahab,Concours,Administratif et technique,2025-09-07,2025-07-24,Adjoint Technique 2e grade,Dakhla-Oued Ed-Dahab,,18,2026-12-26,2026-12-26
+concours_2025-09-07_adjoint-technique-2eme-grade_fes-meknes,Concours,Administratif et technique,2025-09-07,2025-07-24,Adjoint Technique 2e grade,Fès-Meknès,,20,2026-12-26,2026-12-26
+concours_2025-09-07_adjoint-technique-2eme-grade_guelmim-oued-noun,Concours,Administratif et technique,2025-09-07,2025-07-24,Adjoint Technique 2e grade,Guelmim-Oued Noun,,20,2026-12-26,2026-12-26
+concours_2025-09-07_adjoint-technique-2eme-grade_rabat-sale-kenitra,Concours,Administratif et technique,2025-09-07,2025-07-24,Adjoint Technique 2e grade,Rabat-Salé-Kénitra,,30,2026-12-26,2026-12-26
+concours_2025-09-07_technicien-4eme-grade_guelmim-oued-noun,Concours,Administratif et technique,2025-09-07,2025-07-24,Technicien 4e grade,Guelmim-Oued Noun,,6,2026-12-26,2026-12-26
+concours_2025-09-07_technicien-4eme-grade_rabat-sale-kenitra,Concours,Administratif et technique,2025-09-07,2025-07-24,Technicien 4e grade,Rabat-Salé-Kénitra,,10,2026-12-26,2026-12-26
+concours_2025-09-07_adjoint-technique-2eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2025-09-07,2025-07-23,Adjoint Technique 2e grade,Béni Mellal-Khénifra,,20,2026-12-26,2026-12-26
+concours_2025-09-07_adjoint-technique-2eme-grade_draa-tafilalet,Concours,Administratif et technique,2025-09-07,2025-07-23,Adjoint Technique 2e grade,Drâa-Tafilalet,,50,2026-12-26,2026-12-26
+concours_2025-09-07_adjoint-technique-2eme-grade_l-oriental,Concours,Administratif et technique,2025-09-07,2025-07-23,Adjoint Technique 2e grade,L'Oriental,,10,2026-12-26,2026-12-26
+concours_2025-09-07_adjoint-technique-2eme-grade_laayoune-sakia-el-hamra,Concours,Administratif et technique,2025-09-07,2025-07-23,Adjoint Technique 2e grade,Laâyoune-Sakia El Hamra,,12,2026-12-26,2026-12-26
+concours_2025-09-07_adjoint-technique-2eme-grade_souss-massa,Concours,Administratif et technique,2025-09-07,2025-07-23,Adjoint Technique 2e grade,Souss-Massa,,40,2026-12-26,2026-12-26
+concours_2025-09-07_technicien-4eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2025-09-07,2025-07-23,Technicien 4e grade,Béni Mellal-Khénifra,,10,2026-12-26,2026-12-26
+concours_2025-09-07_technicien-4eme-grade_draa-tafilalet,Concours,Administratif et technique,2025-09-07,2025-07-23,Technicien 4e grade,Drâa-Tafilalet,,15,2026-12-26,2026-12-26
+concours_2025-09-07_technicien-4eme-grade_l-oriental,Concours,Administratif et technique,2025-09-07,2025-07-23,Technicien 4e grade,L'Oriental,,5,2026-12-26,2026-12-26
+concours_2025-09-07_technicien-4eme-grade_souss-massa,Concours,Administratif et technique,2025-09-07,2025-07-23,Technicien 4e grade,Souss-Massa,,10,2026-12-26,2026-12-26
+concours_2025-07-27_medecin1_draa-tafilalet,Concours,Médical,2025-07-27,2025-07-04,Médecin 1er grade,Drâa-Tafilalet,,45,2026-12-26,2026-12-26
+concours_2025-07-27_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2025-07-27,2025-07-03,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,,60,2026-12-26,2026-12-26
+concours_2025-07-27_adjoint-technique-2eme-grade_region-non-precisee,Concours,Administratif et technique,2025-07-27,2025-06-23,Adjoint Technique 2e grade,Région non précisée,,35,2026-12-26,2026-12-26
+concours_2025-07-27_ingenieur-d-etat-1er-grade_region-non-precisee,Concours,Administratif et technique,2025-07-27,2025-06-23,Ingenieur d'etat 1er grade,Région non précisée,,10,2026-12-26,2026-12-26
+concours_2025-07-20_technicien-4eme-grade_region-non-precisee,Concours,Administratif et technique,2025-07-20,2025-06-23,Technicien 4e grade,Région non précisée,,45,2026-12-26,2026-12-26
+concours_2025-07-06_infirmier-e-et-technicien-de-sante-1er-grade_beni-mellal-khenifra,Concours,Paramédical,2025-07-06,2025-06-11,Infirmier(e) et Technicien de Santé 1er grade,Béni Mellal-Khénifra,,87,2026-12-26,2026-12-26
+concours_2025-06-15_medecin1_draa-tafilalet,Concours,Médical,2025-06-15,2025-05-22,Médecin 1er grade,Drâa-Tafilalet,,21,2026-12-26,2026-12-26
+concours_2025-06-15_dentiste1_beni-mellal-khenifra,Concours,Médical,2025-06-15,2025-05-20,Chirurgien-dentiste 1er grade,Béni Mellal-Khénifra,,6,2026-12-26,2026-12-26
+concours_2025-06-15_medecin1_beni-mellal-khenifra,Concours,Médical,2025-06-15,2025-05-20,Médecin 1er grade,Béni Mellal-Khénifra,,30,2026-12-26,2026-12-26
+concours_2025-06-15_pharmacien1_beni-mellal-khenifra,Concours,Médical,2025-06-15,2025-05-20,Pharmacien 1er grade,Béni Mellal-Khénifra,,4,2026-12-26,2026-12-26
+concours_2025-05-11_medecin1_l-oriental,Concours,Médical,2025-05-11,2025-04-21,Médecin 1er grade,L'Oriental,,23,2026-12-26,2026-12-26
+concours_2025-05-11_pharmacien1_l-oriental,Concours,Médical,2025-05-11,2025-04-21,Pharmacien 1er grade,L'Oriental,,2,2026-12-26,2026-12-26
+concours_2025-05-11_medecin1_draa-tafilalet,Concours,Médical,2025-05-11,2025-04-15,Médecin 1er grade,Drâa-Tafilalet,,24,2026-12-26,2026-12-26
+concours_2025-04-20_dentiste1_fes-meknes,Concours,Médical,2025-04-20,2025-03-28,Chirurgien-dentiste 1er grade,Fès-Meknès,,1,2026-12-26,2026-12-26
+concours_2025-04-20_medecin1_fes-meknes,Concours,Médical,2025-04-20,2025-03-28,Médecin 1er grade,Fès-Meknès,,26,2026-12-26,2026-12-26
+concours_2025-04-20_pharmacien1_fes-meknes,Concours,Médical,2025-04-20,2025-03-28,Pharmacien 1er grade,Fès-Meknès,,1,2026-12-26,2026-12-26
+concours_2025-04-20_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2025-04-20,2025-03-25,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,,30,2026-12-26,2026-12-26
+concours_2025-04-20_dentiste1_dakhla-oued-ed-dahab,Concours,Médical,2025-04-20,2025-03-19,Chirurgien-dentiste 1er grade,Dakhla-Oued Ed-Dahab,,4,2026-12-26,2026-12-26
+concours_2025-04-20_medecin1_dakhla-oued-ed-dahab,Concours,Médical,2025-04-20,2025-03-19,Médecin 1er grade,Dakhla-Oued Ed-Dahab,,4,2026-12-26,2026-12-26
+concours_2025-04-20_pharmacien1_dakhla-oued-ed-dahab,Concours,Médical,2025-04-20,2025-03-19,Pharmacien 1er grade,Dakhla-Oued Ed-Dahab,,2,2026-12-26,2026-12-26
+concours_2025-04-13_medecin1_marrakech-safi,Concours,Médical,2025-04-13,2025-03-27,Médecin 1er grade,Marrakech-Safi,,20,2026-12-26,2026-12-26
+concours_2025-04-13_medecin1_souss-massa,Concours,Médical,2025-04-13,2025-03-20,Médecin 1er grade,Souss-Massa,,31,2026-12-26,2026-12-26
+concours_2025-04-13_medecin1_tanger-tetouan-al-hoceima,Concours,Médical,2025-04-13,2025-03-19,Médecin 1er grade,Tanger-Tétouan-Al Hoceïma,,36,2026-12-26,2026-12-26
+concours_2025-04-13_dentiste1_guelmim-oued-noun,Concours,Médical,2025-04-13,2025-03-04,Chirurgien-dentiste 1er grade,Guelmim-Oued Noun,,4,2026-12-26,2026-12-26
+concours_2025-04-13_medecin1_guelmim-oued-noun,Concours,Médical,2025-04-13,2025-03-04,Médecin 1er grade,Guelmim-Oued Noun,,10,2026-12-26,2026-12-26
+concours_2025-04-13_pharmacien1_guelmim-oued-noun,Concours,Médical,2025-04-13,2025-03-04,Pharmacien 1er grade,Guelmim-Oued Noun,,4,2026-12-26,2026-12-26
+concours_2025-04-06_infirmier-e-et-technicien-de-sante-1er-grade_souss-massa,Concours,Paramédical,2025-04-06,2025-03-06,Infirmier(e) et Technicien de Santé 1er grade,Souss-Massa,,200,2026-12-26,2026-12-26
+concours_2025-02-23_medecin1_marrakech-safi,Concours,Médical,2025-02-23,2025-02-03,Médecin 1er grade,Marrakech-Safi,,8,2026-12-26,2026-12-26
+concours_2025-02-16_adjoint-technique-2eme-grade_rabat-sale-kenitra,Concours,Administratif et technique,2025-02-16,2025-01-24,Adjoint Technique 2e grade,Rabat-Salé-Kénitra,,40,2026-12-26,2026-12-26
+concours_2025-02-16_medecin1_dakhla-oued-ed-dahab,Concours,Médical,2025-02-16,2025-01-24,Médecin 1er grade,Dakhla-Oued Ed-Dahab,,4,2026-12-26,2026-12-26
+concours_2025-02-16_pharmacien1_dakhla-oued-ed-dahab,Concours,Médical,2025-02-16,2025-01-24,Pharmacien 1er grade,Dakhla-Oued Ed-Dahab,,1,2026-12-26,2026-12-26
+concours_2025-02-16_technicien-4eme-grade_rabat-sale-kenitra,Concours,Administratif et technique,2025-02-16,2025-01-24,Technicien 4e grade,Rabat-Salé-Kénitra,,8,2026-12-26,2026-12-26
+concours_2025-02-16_adjoint-technique-2eme-grade_casablanca-settat,Concours,Administratif et technique,2025-02-16,2025-01-23,Adjoint Technique 2e grade,Casablanca-Settat,,60,2026-12-26,2026-12-26
+concours_2025-02-16_adjoint-technique-2eme-grade_marrakech-safi,Concours,Administratif et technique,2025-02-16,2025-01-23,Adjoint Technique 2e grade,Marrakech-Safi,,30,2026-12-26,2026-12-26
+concours_2025-02-16_adjoint-technique-2eme-grade_souss-massa,Concours,Administratif et technique,2025-02-16,2025-01-23,Adjoint Technique 2e grade,Souss-Massa,,40,2026-12-26,2026-12-26
+concours_2025-02-16_medecin1_casablanca-settat,Concours,Médical,2025-02-16,2025-01-23,Médecin 1er grade,Casablanca-Settat,,55,2026-12-26,2026-12-26
+concours_2025-02-16_technicien-4eme-grade_marrakech-safi,Concours,Administratif et technique,2025-02-16,2025-01-23,Technicien 4e grade,Marrakech-Safi,,5,2026-12-26,2026-12-26
+concours_2025-02-16_technicien-4eme-grade_souss-massa,Concours,Administratif et technique,2025-02-16,2025-01-23,Technicien 4e grade,Souss-Massa,,8,2026-12-26,2026-12-26
+concours_2025-02-16_adjoint-technique-2eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2025-02-16,2025-01-22,Adjoint Technique 2e grade,Béni Mellal-Khénifra,,30,2026-12-26,2026-12-26
+concours_2025-02-16_technicien-4eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2025-02-16,2025-01-22,Technicien 4e grade,Béni Mellal-Khénifra,,5,2026-12-26,2026-12-26
+concours_2025-02-16_adjoint-technique-2eme-grade_fes-meknes,Concours,Administratif et technique,2025-02-16,2025-01-21,Adjoint Technique 2e grade,Fès-Meknès,,15,2026-12-26,2026-12-26
+concours_2025-02-16_technicien-4eme-grade_fes-meknes,Concours,Administratif et technique,2025-02-16,2025-01-21,Technicien 4e grade,Fès-Meknès,,5,2026-12-26,2026-12-26
+concours_2025-02-16_adjoint-technique-2eme-grade_dakhla-oued-ed-dahab,Concours,Administratif et technique,2025-02-16,2025-01-20,Adjoint Technique 2e grade,Dakhla-Oued Ed-Dahab,,6,2026-12-26,2026-12-26
+concours_2025-02-16_adjoint-technique-2eme-grade_tanger-tetouan-al-hoceima,Concours,Administratif et technique,2025-02-16,2025-01-20,Adjoint Technique 2e grade,Tanger-Tétouan-Al Hoceïma,,30,2026-12-26,2026-12-26
+concours_2025-02-16_technicien-4eme-grade_tanger-tetouan-al-hoceima,Concours,Administratif et technique,2025-02-16,2025-01-20,Technicien 4e grade,Tanger-Tétouan-Al Hoceïma,,22,2026-12-26,2026-12-26
+concours_2025-02-16_adjoint-technique-2eme-grade_guelmim-oued-noun,Concours,Administratif et technique,2025-02-16,2025-01-17,Adjoint Technique 2e grade,Guelmim-Oued Noun,,20,2026-12-26,2026-12-26
+concours_2025-02-16_adjoint-technique-2eme-grade_l-oriental,Concours,Administratif et technique,2025-02-16,2025-01-17,Adjoint Technique 2e grade,L'Oriental,,25,2026-12-26,2026-12-26
+concours_2025-02-16_technicien-4eme-grade_draa-tafilalet,Concours,Administratif et technique,2025-02-16,2025-01-17,Technicien 4e grade,Drâa-Tafilalet,,5,2026-12-26,2026-12-26
+concours_2025-02-16_technicien-4eme-grade_guelmim-oued-noun,Concours,Administratif et technique,2025-02-16,2025-01-17,Technicien 4e grade,Guelmim-Oued Noun,,5,2026-12-26,2026-12-26
+concours_2025-02-16_technicien-4eme-grade_l-oriental,Concours,Administratif et technique,2025-02-16,2025-01-17,Technicien 4e grade,L'Oriental,,20,2026-12-26,2026-12-26
+concours_2025-02-09_medecin1_laayoune-sakia-el-hamra,Concours,Médical,2025-02-09,2025-01-13,Médecin 1er grade,Laâyoune-Sakia El Hamra,,8,2026-12-26,2026-12-26
+concours_2025-02-02_dentiste1_l-oriental,Concours,Médical,2025-02-02,2025-01-06,Chirurgien-dentiste 1er grade,L'Oriental,,3,2026-12-26,2026-12-26
+concours_2025-02-02_medecin1_l-oriental,Concours,Médical,2025-02-02,2025-01-06,Médecin 1er grade,L'Oriental,,38,2026-12-26,2026-12-26
+concours_2025-02-02_pharmacien1_l-oriental,Concours,Médical,2025-02-02,2025-01-06,Pharmacien 1er grade,L'Oriental,,3,2026-12-26,2026-12-26
+concours_2025-02-02_medecin1_draa-tafilalet,Concours,Médical,2025-02-02,2024-12-26,Médecin 1er grade,Drâa-Tafilalet,,26,2026-12-26,2026-12-26
+concours_2025-01-26_medecin1_rabat-sale-kenitra,Concours,Médical,2025-01-26,2024-08-23,Médecin 1er grade,Rabat-Salé-Kénitra,,,2026-12-26,2026-12-26
+concours_2025-01-26_medecin1_region-non-precisee,Concours,Médical,2025-01-26,2024-08-23,Médecin 1er grade,Région non précisée,,30,2026-12-26,2026-12-26
+concours_2025-01-05_medecin1_souss-massa,Concours,Médical,2025-01-05,2024-12-13,Médecin 1er grade,Souss-Massa,,37,2026-12-26,2026-12-26
+concours_2024-11-24_dentiste1_tanger-tetouan-al-hoceima,Concours,Médical,2024-11-24,2024-10-17,Chirurgien-dentiste 1er grade,Tanger-Tétouan-Al Hoceïma,,5,2026-12-26,2026-12-26
+concours_2024-11-24_medecin1_tanger-tetouan-al-hoceima,Concours,Médical,2024-11-24,2024-10-17,Médecin 1er grade,Tanger-Tétouan-Al Hoceïma,,45,2026-12-26,2026-12-26
+concours_2024-11-24_pharmacien1_tanger-tetouan-al-hoceima,Concours,Médical,2024-11-24,2024-10-17,Pharmacien 1er grade,Tanger-Tétouan-Al Hoceïma,,6,2026-12-26,2026-12-26
+concours_2024-11-03_dentiste1_fes-meknes,Concours,Médical,2024-11-03,2024-10-17,Chirurgien-dentiste 1er grade,Fès-Meknès,,2,2026-12-26,2026-12-26
+concours_2024-11-03_pharmacien1_fes-meknes,Concours,Médical,2024-11-03,2024-10-17,Pharmacien 1er grade,Fès-Meknès,,2,2026-12-26,2026-12-26
+concours_2024-10-20_dentiste1_dakhla-oued-ed-dahab,Concours,Médical,2024-10-20,2024-09-18,Chirurgien-dentiste 1er grade,Dakhla-Oued Ed-Dahab,,1,2026-12-26,2026-12-26
+concours_2024-10-20_infirmier-e-et-technicien-de-sante-1er-grade_dakhla-oued-ed-dahab,Concours,Paramédical,2024-10-20,2024-09-18,Infirmier(e) et Technicien de Santé 1er grade,Dakhla-Oued Ed-Dahab,,68,2026-12-26,2026-12-26
+concours_2024-10-20_medecin1_dakhla-oued-ed-dahab,Concours,Médical,2024-10-20,2024-09-18,Médecin 1er grade,Dakhla-Oued Ed-Dahab,,4,2026-12-26,2026-12-26
+concours_2024-10-20_pharmacien1_dakhla-oued-ed-dahab,Concours,Médical,2024-10-20,2024-09-18,Pharmacien 1er grade,Dakhla-Oued Ed-Dahab,,1,2026-12-26,2026-12-26
+concours_2024-10-20_infirmier-e-et-technicien-de-sante-1er-grade_souss-massa,Concours,Paramédical,2024-10-20,2024-07-26,Infirmier(e) et Technicien de Santé 1er grade,Souss-Massa,Report,254,2026-12-26,2026-12-26
+concours_2024-09-22_infirmier-e-et-technicien-de-sante-1er-grade_rabat-sale-kenitra,Concours,Paramédical,2024-09-22,2024-08-17,Infirmier(e) et Technicien de Santé 1er grade,Rabat-Salé-Kénitra,,160,2026-12-26,2026-12-26
+concours_2024-09-22_infirmier-e-et-technicien-de-sante-1er-grade_casablanca-settat,Concours,Paramédical,2024-09-22,2024-08-02,Infirmier(e) et Technicien de Santé 1er grade,Casablanca-Settat,,180,2026-12-26,2026-12-26
+concours_2024-09-22_infirmier-e-et-technicien-de-sante-1er-grade_beni-mellal-khenifra,Concours,Paramédical,2024-09-22,2024-07-29,Infirmier(e) et Technicien de Santé 1er grade,Béni Mellal-Khénifra,,348,2026-12-26,2026-12-26
+concours_2024-09-22_infirmier-e-et-technicien-de-sante-1er-grade_guelmim-oued-noun,Concours,Paramédical,2024-09-22,2024-07-29,Infirmier(e) et Technicien de Santé 1er grade,Guelmim-Oued Noun,,157,2026-12-26,2026-12-26
+concours_2024-09-22_infirmier-e-et-technicien-de-sante-1er-grade_fes-meknes,Concours,Paramédical,2024-09-22,2024-07-26,Infirmier(e) et Technicien de Santé 1er grade,Fès-Meknès,,266,2026-12-26,2026-12-26
+concours_2024-09-22_infirmier-e-et-technicien-de-sante-1er-grade_l-oriental,Concours,Paramédical,2024-09-22,2024-07-26,Infirmier(e) et Technicien de Santé 1er grade,L'Oriental,,194,2026-12-26,2026-12-26
+concours_2024-09-22_infirmier-e-et-technicien-de-sante-1er-grade_laayoune-sakia-el-hamra,Concours,Paramédical,2024-09-22,2024-07-24,Infirmier(e) et Technicien de Santé 1er grade,Laâyoune-Sakia El Hamra,,92,2026-12-26,2026-12-26
+concours_2024-09-22_infirmier-e-et-technicien-de-sante-1er-grade_tanger-tetouan-al-hoceima,Concours,Paramédical,2024-09-22,2024-07-24,Infirmier(e) et Technicien de Santé 1er grade,Tanger-Tétouan-Al Hoceïma,,332,2026-12-26,2026-12-26
+concours_2024-09-22_infirmier-e-et-technicien-de-sante-1er-grade_marrakech-safi,Concours,Paramédical,2024-09-22,2024-07-23,Infirmier(e) et Technicien de Santé 1er grade,Marrakech-Safi,,380,2026-12-26,2026-12-26
+concours_2024-09-15_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2024-09-15,2024-07-23,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,Report,330,2026-12-26,2026-12-26
+concours_2024-08-25_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2024-08-25,2024-07-16,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,,20,2026-12-26,2026-12-26
+concours_2024-07-14_infirmier-e-et-technicien-de-sante-1er-grade_l-oriental,Concours,Paramédical,2024-07-14,2024-06-14,Infirmier(e) et Technicien de Santé 1er grade,L'Oriental,,108,2026-12-26,2026-12-26
+concours_2024-04-21_infirmier-e-et-technicien-de-sante-1er-grade_dakhla-oued-ed-dahab,Concours,Paramédical,2024-04-21,2024-03-19,Infirmier(e) et Technicien de Santé 1er grade,Dakhla-Oued Ed-Dahab,,17,2026-12-26,2026-12-26
+concours_2024-04-21_medecin1_dakhla-oued-ed-dahab,Concours,Médical,2024-04-21,2024-03-19,Médecin 1er grade,Dakhla-Oued Ed-Dahab,,6,2026-12-26,2026-12-26
+concours_2024-02-25_adjoint-technique-2eme-grade_dakhla-oued-ed-dahab,Concours,Administratif et technique,2024-02-25,2024-02-01,Adjoint Technique 2e grade,Dakhla-Oued Ed-Dahab,Mécanique Auto,2,2026-12-26,2026-12-26
+concours_2024-02-25_architecte-1er-grade_dakhla-oued-ed-dahab,Concours,Administratif et technique,2024-02-25,2024-02-01,Architecte 1er grade,Dakhla-Oued Ed-Dahab,,1,2026-12-26,2026-12-26
+concours_2024-02-25_ingenieur-d-etat-1er-grade_dakhla-oued-ed-dahab,Concours,Administratif et technique,2024-02-25,2024-02-01,Ingenieur d'etat 1er grade,Dakhla-Oued Ed-Dahab,,2,2026-12-26,2026-12-26
+concours_2024-02-25_technicien-3eme-grade_dakhla-oued-ed-dahab,Concours,Administratif et technique,2024-02-25,2024-02-01,Technicien 3e grade,Dakhla-Oued Ed-Dahab,,8,2026-12-26,2026-12-26
+concours_2024-02-18_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2024-02-18,2024-01-27,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,,150,2026-12-26,2026-12-26
+concours_2023-11-26_infirmier-e-et-technicien-de-sante-1er-grade_fes-meknes,Concours,Paramédical,2023-11-26,2023-11-03,Infirmier(e) et Technicien de Santé 1er grade,Fès-Meknès,Prolongation,248,2026-12-26,2026-12-26
+concours_2023-11-26_infirmier-e-et-technicien-de-sante-1er-grade_rabat-sale-kenitra,Concours,Paramédical,2023-11-26,2023-11-03,Infirmier(e) et Technicien de Santé 1er grade,Rabat-Salé-Kénitra,,120,2026-12-26,2026-12-26
+concours_2023-11-26_infirmier-e-et-technicien-de-sante-1er-grade_souss-massa,Concours,Paramédical,2023-11-26,2023-11-01,Infirmier(e) et Technicien de Santé 1er grade,Souss-Massa,,281,2026-12-26,2026-12-26
+concours_2023-11-26_infirmier-e-et-technicien-de-sante-1er-grade_l-oriental,Concours,Paramédical,2023-11-26,2023-10-31,Infirmier(e) et Technicien de Santé 1er grade,L'Oriental,,298,2026-12-26,2026-12-26
+concours_2023-11-26_infirmier-e-et-technicien-de-sante-1er-grade_casablanca-settat,Concours,Paramédical,2023-11-26,2023-10-27,Infirmier(e) et Technicien de Santé 1er grade,Casablanca-Settat,,110,2026-12-26,2026-12-26
+concours_2023-11-26_infirmier-e-et-technicien-de-sante-1er-grade_marrakech-safi,Concours,Paramédical,2023-11-26,2023-10-26,Infirmier(e) et Technicien de Santé 1er grade,Marrakech-Safi,,398,2026-12-26,2026-12-26
+concours_2023-11-26_infirmier-e-et-technicien-de-sante-1er-grade_tanger-tetouan-al-hoceima,Concours,Paramédical,2023-11-26,2023-10-26,Infirmier(e) et Technicien de Santé 1er grade,Tanger-Tétouan-Al Hoceïma,,283,2026-12-26,2026-12-26
+concours_2023-11-12_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2023-11-12,2023-10-13,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,,25,2026-12-26,2026-12-26
+concours_2023-10-08_infirmier-e-et-technicien-de-sante-1er-grade_dakhla-oued-ed-dahab,Concours,Paramédical,2023-10-08,2023-09-18,Infirmier(e) et Technicien de Santé 1er grade,Dakhla-Oued Ed-Dahab,,61,2026-12-26,2026-12-26
+concours_2023-10-08_infirmier-e-et-technicien-de-sante-1er-grade_laayoune-sakia-el-hamra,Concours,Paramédical,2023-10-08,2023-09-14,Infirmier(e) et Technicien de Santé 1er grade,Laâyoune-Sakia El Hamra,,78,2026-12-26,2026-12-26
+concours_2023-10-01_infirmier-e-et-technicien-de-sante-1er-grade_beni-mellal-khenifra,Concours,Paramédical,2023-10-01,2023-09-14,Infirmier(e) et Technicien de Santé 1er grade,Béni Mellal-Khénifra,,300,2026-12-26,2026-12-26
+concours_2023-10-01_infirmier-e-et-technicien-de-sante-1er-grade_guelmim-oued-noun,Concours,Paramédical,2023-10-01,2023-09-12,Infirmier(e) et Technicien de Santé 1er grade,Guelmim-Oued Noun,,130,2026-12-26,2026-12-26
+concours_2023-09-03_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2023-09-03,2023-08-09,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,,367,2026-12-26,2026-12-26
+concours_2023-07-29_infirmier-e-et-technicien-de-sante-1er-grade_l-oriental,Concours,Paramédical,2023-07-29,2023-07-11,Infirmier(e) et Technicien de Santé 1er grade,L'Oriental,,54,2026-12-26,2026-12-26
+concours_2023-06-11_infirmier-e-et-technicien-de-sante-1er-grade_beni-mellal-khenifra,Concours,Paramédical,2023-06-11,2023-05-24,Infirmier(e) et Technicien de Santé 1er grade,Béni Mellal-Khénifra,,32,2026-12-26,2026-12-26
+concours_2023-05-14_infirmier-e-et-technicien-de-sante-1er-grade_beni-mellal-khenifra,Concours,Paramédical,2023-05-14,2023-04-06,Infirmier(e) et Technicien de Santé 1er grade,Béni Mellal-Khénifra,Reporté,40,2026-12-26,2026-12-26
+concours_2023-05-07_infirmier-e-et-technicien-de-sante-1er-grade_guelmim-oued-noun,Concours,Paramédical,2023-05-07,2023-04-17,Infirmier(e) et Technicien de Santé 1er grade,Guelmim-Oued Noun,,20,2026-12-26,2026-12-26
+concours_2023-05-07_pharmacien1_administration-centrale,Concours,Médical,2023-05-07,2023-04-13,Pharmacien 1er grade,Administration centrale,,30,2026-12-26,2026-12-26
+concours_2023-05-07_infirmier-e-et-technicien-de-sante-1er-grade_rabat-sale-kenitra,Concours,Paramédical,2023-05-07,2023-04-12,Infirmier(e) et Technicien de Santé 1er grade,Rabat-Salé-Kénitra,,115,2026-12-26,2026-12-26
+concours_2023-04-20_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2023-04-20,2023-04-04,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,,67,2026-12-26,2026-12-26
+concours_2023-04-16_architecte-1er-grade_dakhla-oued-ed-dahab,Concours,Administratif et technique,2023-04-16,2023-03-23,Architecte 1er grade,Dakhla-Oued Ed-Dahab,,1,2026-12-26,2026-12-26
+concours_2023-04-16_infirmier-e-et-technicien-de-sante-1er-grade_dakhla-oued-ed-dahab,Concours,Paramédical,2023-04-16,2023-03-23,Infirmier(e) et Technicien de Santé 1er grade,Dakhla-Oued Ed-Dahab,,6,2026-12-26,2026-12-26
+concours_2023-04-02_infirmier-e-et-technicien-de-sante-1er-grade_guelmim-oued-noun,Concours,Paramédical,2023-04-02,2023-02-24,Infirmier(e) et Technicien de Santé 1er grade,Guelmim-Oued Noun,,40,2026-12-26,2026-12-26
+concours_2023-03-19_infirmier-e-et-technicien-de-sante-1er-grade_administration-centrale,Concours,Paramédical,2023-03-19,2023-02-20,Infirmier(e) et Technicien de Santé 1er grade,Administration centrale,,18,2026-12-26,2026-12-26
+concours_2023-03-19_infirmier-e-et-technicien-de-sante-1er-grade_laayoune-sakia-el-hamra,Concours,Paramédical,2023-03-19,2023-02-20,Infirmier(e) et Technicien de Santé 1er grade,Laâyoune-Sakia El Hamra,,25,2026-12-26,2026-12-26
+concours_2023-03-12_infirmier-e-et-technicien-de-sante-1er-grade_beni-mellal-khenifra,Concours,Paramédical,2023-03-12,2023-02-21,Infirmier(e) et Technicien de Santé 1er grade,Béni Mellal-Khénifra,,100,2026-12-26,2026-12-26
+concours_2023-03-12_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2023-03-12,2023-02-18,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,,25,2026-12-26,2026-12-26
+concours_2023-01-22_adjoint-technique-3eme-grade_dakhla-oued-ed-dahab,Concours,Administratif et technique,2023-01-22,2022-12-14,Adjoint Technique 3e grade,Dakhla-Oued Ed-Dahab,Chauffeur,4,2026-12-26,2026-12-26
+concours_2023-01-22_adjoint-technique-3eme-grade_dakhla-oued-ed-dahab_2,Concours,Administratif et technique,2023-01-22,2022-12-14,Adjoint Technique 3e grade,Dakhla-Oued Ed-Dahab,Aide soignant,15,2026-12-26,2026-12-26
+concours_2023-01-22_architecte-1er-grade_dakhla-oued-ed-dahab,Concours,Administratif et technique,2023-01-22,2022-12-14,Architecte 1er grade,Dakhla-Oued Ed-Dahab,,1,2026-12-26,2026-12-26
+concours_2023-01-22_technicien-3eme-grade_dakhla-oued-ed-dahab,Concours,Administratif et technique,2023-01-22,2022-12-14,Technicien 3e grade,Dakhla-Oued Ed-Dahab,,10,2026-12-26,2026-12-26
+concours_2023-01-22_technicien-4eme-grade_dakhla-oued-ed-dahab,Concours,Administratif et technique,2023-01-22,2022-12-14,Technicien 4e grade,Dakhla-Oued Ed-Dahab,,4,2026-12-26,2026-12-26
+concours_2022-11-27_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2022-11-27,2022-10-21,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,Tafilelt,250,2026-12-26,2026-12-26
+concours_2022-10-02_infirmier-e-et-technicien-de-sante-1er-grade_beni-mellal-khenifra,Concours,Paramédical,2022-10-02,2022-09-08,Infirmier(e) et Technicien de Santé 1er grade,Béni Mellal-Khénifra,,303,2026-12-26,2026-12-26
+concours_2022-10-02_infirmier-e-et-technicien-de-sante-1er-grade_casablanca-settat,Concours,Paramédical,2022-10-02,2022-09-08,Infirmier(e) et Technicien de Santé 1er grade,Casablanca-Settat,,218,2026-12-26,2026-12-26
+concours_2022-10-02_infirmier-e-et-technicien-de-sante-1er-grade_rabat-sale-kenitra,Concours,Paramédical,2022-10-02,2022-09-08,Infirmier(e) et Technicien de Santé 1er grade,Rabat-Salé-Kénitra,,195,2026-12-26,2026-12-26
+concours_2022-10-02_infirmier-e-et-technicien-de-sante-1er-grade_dakhla-oued-ed-dahab,Concours,Paramédical,2022-10-02,2022-09-07,Infirmier(e) et Technicien de Santé 1er grade,Dakhla-Oued Ed-Dahab,,39,2026-12-26,2026-12-26
+concours_2022-10-02_infirmier-e-et-technicien-de-sante-1er-grade_fes-meknes,Concours,Paramédical,2022-10-02,2022-09-07,Infirmier(e) et Technicien de Santé 1er grade,Fès-Meknès,,265,2026-12-26,2026-12-26
+concours_2022-10-02_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2022-10-02,2022-09-06,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,,268,2026-12-26,2026-12-26
+concours_2022-10-02_infirmier-e-et-technicien-de-sante-1er-grade_souss-massa,Concours,Paramédical,2022-10-02,2022-09-06,Infirmier(e) et Technicien de Santé 1er grade,Souss-Massa,,252,2026-12-26,2026-12-26
+concours_2022-10-02_infirmier-e-et-technicien-de-sante-1er-grade_guelmim-oued-noun,Concours,Paramédical,2022-10-02,2022-09-05,Infirmier(e) et Technicien de Santé 1er grade,Guelmim-Oued Noun,,99,2026-12-26,2026-12-26
+concours_2022-10-02_infirmier-e-et-technicien-de-sante-1er-grade_l-oriental,Concours,Paramédical,2022-10-02,2022-09-05,Infirmier(e) et Technicien de Santé 1er grade,L'Oriental,,225,2026-12-26,2026-12-26
+concours_2022-10-02_infirmier-e-et-technicien-de-sante-1er-grade_laayoune-sakia-el-hamra,Concours,Paramédical,2022-10-02,2022-09-05,Infirmier(e) et Technicien de Santé 1er grade,Laâyoune-Sakia El Hamra,,73,2026-12-26,2026-12-26
+concours_2022-10-02_infirmier-e-et-technicien-de-sante-1er-grade_tanger-tetouan-al-hoceima,Concours,Paramédical,2022-10-02,2022-09-05,Infirmier(e) et Technicien de Santé 1er grade,Tanger-Tétouan-Al Hoceïma,,333,2026-12-26,2026-12-26
+concours_2022-10-02_infirmier-e-et-technicien-de-sante-1er-grade_marrakech-safi,Concours,Paramédical,2022-10-02,2022-09-02,Infirmier(e) et Technicien de Santé 1er grade,Marrakech-Safi,,451,2026-12-26,2026-12-26
+eap_2027-01-10_dentiste-exceptionnel_medical,Examens d'aptitude,Médical,2027-01-10,2026-12-18,Chirurgien-dentiste grade exceptionnel,,,60,2026-12-26,2026-12-26
+eap_2027-01-10_dentiste-hors_medical,Examens d'aptitude,Médical,2027-01-10,2026-12-18,Chirurgien-dentiste hors grade,,,80,2026-12-26,2026-12-26
+eap_2027-01-10_medecin-exceptionnel_medical,Examens d'aptitude,Médical,2027-01-10,2026-12-18,Médecin grade exceptionnel,,,645,2026-12-26,2026-12-26
+eap_2027-01-10_medecin-hors_medical,Examens d'aptitude,Médical,2027-01-10,2026-12-18,Médecin hors grade,,,580,2026-12-26,2026-12-26
+eap_2027-01-10_pharmacien-exceptionnel_medical,Examens d'aptitude,Médical,2027-01-10,2026-12-18,Pharmacien grade exceptionnel,,,40,2026-12-26,2026-12-26
+eap_2027-01-10_pharmacien-hors_medical,Examens d'aptitude,Médical,2027-01-10,2026-12-18,Pharmacien hors grade,,,55,2026-12-26,2026-12-26
+eap_2026-12-27_adjoint-administratif-1er-grade_administratif-et-technique,Examens d'aptitude,Administratif et technique,2026-12-27,2026-12-04,Adjoint administratif 1er grade,,,6,2026-12-26,2026-12-26
+eap_2026-12-27_adjoint-administratif-grade-principal_administratif-et-technique,Examens d'aptitude,Administratif et technique,2026-12-27,2026-12-04,Adjoint administratif grade principal,,,1,2026-12-26,2026-12-26
+eap_2026-12-27_adjoint-technique-1er-grade_administratif-et-technique,Examens d'aptitude,Administratif et technique,2026-12-27,2026-12-04,Adjoint technique 1er grade,,,76,2026-12-26,2026-12-26
+eap_2026-12-27_adjoint-technique-principal_administratif-et-technique,Examens d'aptitude,Administratif et technique,2026-12-27,2026-12-04,Adjoint technique principal,,,4,2026-12-26,2026-12-26
+eap_2026-12-27_administrateur-2eme-grade_administratif-et-technique,Examens d'aptitude,Administratif et technique,2026-12-27,2026-12-04,Administrateur 2e grade,,,4,2026-12-26,2026-12-26
+eap_2026-12-27_infirmier-auxiliaire-de-1er-grade_paramedical,Examens d'aptitude,Paramédical,2026-12-27,2026-12-04,Infirmier auxiliaire de 1er grade,,,5,2026-12-26,2026-12-26
+eap_2026-12-27_infirmier-auxiliaire-de-grade-principal_paramedical,Examens d'aptitude,Paramédical,2026-12-27,2026-12-04,Infirmier auxiliaire de grade principal,,,21,2026-12-26,2026-12-26
+eap_2026-12-27_infirmier-auxiliaire-grade-exceptionnel_paramedical,Examens d'aptitude,Paramédical,2026-12-27,2026-12-04,Infirmier auxiliaire grade exceptionnel,,,47,2026-12-26,2026-12-26
+eap_2026-12-27_redacteur-1er-grade_administratif-et-technique,Examens d'aptitude,Administratif et technique,2026-12-27,2026-12-04,Rédacteur 1er grade,,,2,2026-12-26,2026-12-26
+eap_2026-12-27_redacteur-2eme-grade_administratif-et-technique,Examens d'aptitude,Administratif et technique,2026-12-27,2026-12-04,Rédacteur 2e grade,,,1,2026-12-26,2026-12-26
+eap_2026-12-27_technicien-1er-grade_administratif-et-technique,Examens d'aptitude,Administratif et technique,2026-12-27,2026-12-04,Technicien 1er grade,,,38,2026-12-26,2026-12-26
+eap_2026-12-27_technicien-2eme-grade_administratif-et-technique,Examens d'aptitude,Administratif et technique,2026-12-27,2026-12-04,Technicien 2e grade,,,51,2026-12-26,2026-12-26
+eap_2026-12-27_technicien-3eme-grade_administratif-et-technique,Examens d'aptitude,Administratif et technique,2026-12-27,2026-12-04,Technicien 3e grade,,,24,2026-12-26,2026-12-26
+eap_2026-12-27_architecte-grade-principal_administratif-et-technique,Examens d'aptitude,Administratif et technique,2026-12-27,2026-12-02,Architecte grade principal,,,25,2026-12-26,2026-12-26
+eap_2026-12-27_ingenieur-d-etat-grade-principal_administratif-et-technique,Examens d'aptitude,Administratif et technique,2026-12-27,2026-12-02,Ingénieur d'etat grade principal,,,30,2026-12-26,2026-12-26
+eap_2026-12-20_dentiste-principal_medical,Examens d'aptitude,Médical,2026-12-20,2026-11-26,Chirurgien-dentiste grade principal,,,20,2026-12-26,2026-12-26
+eap_2026-12-20_infirmier-e-et-technicien-e-de-sante-grade-principal_paramedical,Examens d'aptitude,Paramédical,2026-12-20,2026-11-26,Infirmier(e) et technicien(e) de santé grade principal,,,1301,2026-12-26,2026-12-26
+eap_2026-12-20_medecin-principal_medical,Examens d'aptitude,Médical,2026-12-20,2026-11-26,Médecin grade principal,,,550,2026-12-26,2026-12-26
+eap_2026-12-20_pharmacien-principal_medical,Examens d'aptitude,Médical,2026-12-20,2026-11-26,Pharmacien grade principal,,,30,2026-12-26,2026-12-26
+eap_2025-12-28_infirmier-auxiliaire-de-1er-grade_paramedical,Examens d'aptitude,Paramédical,2025-12-28,2025-12-09,Infirmier auxiliaire de 1er grade,,,5,2026-12-26,2026-12-26
+eap_2025-12-28_infirmier-auxiliaire-de-grade-principal_paramedical,Examens d'aptitude,Paramédical,2025-12-28,2025-12-09,Infirmier auxiliaire de grade principal,,,35,2026-12-26,2026-12-26
+eap_2025-12-28_infirmier-auxiliaire-grade-exceptionnel_paramedical,Examens d'aptitude,Paramédical,2025-12-28,2025-12-09,Infirmier auxiliaire grade exceptionnel,,,24,2026-12-26,2026-12-26
+eap_2025-12-28_ingenieur-d-etat-grade-principal_administratif-et-technique,Examens d'aptitude,Administratif et technique,2025-12-28,2025-12-09,Ingénieur d'etat grade principal,,,40,2026-12-26,2026-12-26
+eap_2025-12-21_dentiste-principal_medical,Examens d'aptitude,Médical,2025-12-21,2025-12-02,Chirurgien-dentiste grade principal,,,60,2026-12-26,2026-12-26
+eap_2025-12-21_medecin-principal_medical,Examens d'aptitude,Médical,2025-12-21,2025-12-02,Médecin grade principal,,,750,2026-12-26,2026-12-26
+eap_2025-12-21_pharmacien-principal_medical,Examens d'aptitude,Médical,2025-12-21,2025-12-02,Pharmacien grade principal,,,45,2026-12-26,2026-12-26
+eap_2025-12-21_technicien-1er-grade_administratif-et-technique,Examens d'aptitude,Administratif et technique,2025-12-21,2025-12-02,Technicien 1er grade,,,37,2026-12-26,2026-12-26
+eap_2025-12-21_technicien-2eme-grade_administratif-et-technique,Examens d'aptitude,Administratif et technique,2025-12-21,2025-12-02,Technicien 2e grade,,,51,2026-12-26,2026-12-26
+eap_2025-12-21_technicien-3eme-grade_administratif-et-technique,Examens d'aptitude,Administratif et technique,2025-12-21,2025-12-02,Technicien 3e grade,,,24,2026-12-26,2026-12-26
+eap_2025-12-14_infirmier-e-et-technicien-e-de-sante-grade-principal_paramedical,Examens d'aptitude,Paramédical,2025-12-14,2025-11-21,Infirmier(e) et technicien(e) de santé grade principal,,,16,2026-12-26,2026-12-26
+eap_2025-12-14_infirmier-e-et-technicien-e-de-sante-grade-principal_paramedical_2,Examens d'aptitude,Paramédical,2025-12-14,2025-11-21,Infirmier(e) et technicien(e) de santé grade principal,,,164,2026-12-26,2026-12-26
+eap_2025-12-14_infirmier-e-et-technicien-e-de-sante-grade-principal_paramedical_3,Examens d'aptitude,Paramédical,2025-12-14,2025-11-21,Infirmier(e) et technicien(e) de santé grade principal,,,1318,2026-12-26,2026-12-26
+eap_2025-11-02_adjoint-administratif-1er-grade_administratif-et-technique,Examens d'aptitude,Administratif et technique,2025-11-02,2025-10-14,Adjoint administratif 1er grade,,,7,2026-12-26,2026-12-26
+eap_2025-11-02_adjoint-administratif-1er-grade_administratif-et-technique_2,Examens d'aptitude,Administratif et technique,2025-11-02,2025-10-14,Adjoint administratif 1er grade,,,1,2026-12-26,2026-12-26
+eap_2025-11-02_adjoint-administratif-grade-principal_administratif-et-technique,Examens d'aptitude,Administratif et technique,2025-11-02,2025-10-14,Adjoint administratif grade principal,,,1,2026-12-26,2026-12-26
+eap_2025-11-02_adjoint-technique-1er-grade_administratif-et-technique,Examens d'aptitude,Administratif et technique,2025-11-02,2025-10-14,Adjoint technique 1er grade,,,95,2026-12-26,2026-12-26
+eap_2025-11-02_adjoint-technique-1er-grade_administratif-et-technique_2,Examens d'aptitude,Administratif et technique,2025-11-02,2025-10-14,Adjoint technique 1er grade,,,2,2026-12-26,2026-12-26
+eap_2025-11-02_adjoint-technique-principal_administratif-et-technique,Examens d'aptitude,Administratif et technique,2025-11-02,2025-10-14,Adjoint technique principal,,,4,2026-12-26,2026-12-26
+eap_2025-11-02_administrateur-2eme-grade_administratif-et-technique,Examens d'aptitude,Administratif et technique,2025-11-02,2025-10-14,Administrateur 2e grade,,,2,2026-12-26,2026-12-26
+eap_2025-11-02_redacteur-1er-grade_administratif-et-technique,Examens d'aptitude,Administratif et technique,2025-11-02,2025-10-14,Rédacteur 1er grade,,,1,2026-12-26,2026-12-26
+eap_2025-11-02_redacteur-2eme-grade_administratif-et-technique,Examens d'aptitude,Administratif et technique,2025-11-02,2025-10-14,Rédacteur 2e grade,,,1,2026-12-26,2026-12-26
+eap_2025-10-12_dentiste-exceptionnel_medical,Examens d'aptitude,Médical,2025-10-12,2025-09-22,Chirurgien-dentiste grade exceptionnel,,,40,2026-12-26,2026-12-26
+eap_2025-10-12_dentiste-hors_medical,Examens d'aptitude,Médical,2025-10-12,2025-09-22,Chirurgien-dentiste hors grade,,,55,2026-12-26,2026-12-26
+eap_2025-10-12_medecin-exceptionnel_medical,Examens d'aptitude,Médical,2025-10-12,2025-09-22,Médecin grade exceptionnel,,,462,2026-12-26,2026-12-26
+eap_2025-10-12_medecin-hors_medical,Examens d'aptitude,Médical,2025-10-12,2025-09-22,Médecin hors grade,,,748,2026-12-26,2026-12-26
+eap_2025-10-12_pharmacien-exceptionnel_medical,Examens d'aptitude,Médical,2025-10-12,2025-09-22,Pharmacien grade exceptionnel,,,17,2026-12-26,2026-12-26
+eap_2025-10-12_pharmacien-hors_medical,Examens d'aptitude,Médical,2025-10-12,2025-09-22,Pharmacien hors grade,,,42,2026-12-26,2026-12-26
+eap_2024-12-29_dentiste-principal_medical,Examens d'aptitude,Médical,2024-12-29,2024-12-05,Chirurgien-dentiste grade principal,,,20,2026-12-26,2026-12-26
+eap_2024-12-29_medecin-principal_medical,Examens d'aptitude,Médical,2024-12-29,2024-12-05,Médecin grade principal,,,600,2026-12-26,2026-12-26
+eap_2024-12-29_pharmacien-principal_medical,Examens d'aptitude,Médical,2024-12-29,2024-12-05,Pharmacien grade principal,,,16,2026-12-26,2026-12-26
+eap_2024-12-22_infirmier-e-et-technicien-e-de-sante-grade-principal_paramedical,Examens d'aptitude,Paramédical,2024-12-22,2024-11-26,Infirmier(e) et technicien(e) de santé grade principal,,,1704,2026-12-26,2026-12-26
+eap_2024-12-15_adjoint-administratif-1er-grade_administratif-et-technique,Examens d'aptitude,Administratif et technique,2024-12-15,2024-11-19,Adjoint administratif 1er grade,,,12,2026-12-26,2026-12-26
+eap_2024-12-15_adjoint-technique-1er-grade_administratif-et-technique,Examens d'aptitude,Administratif et technique,2024-12-15,2024-11-19,Adjoint technique 1er grade,,,154,2026-12-26,2026-12-26
+eap_2024-12-15_adjoint-technique-principal_administratif-et-technique,Examens d'aptitude,Administratif et technique,2024-12-15,2024-11-19,Adjoint technique principal,,,5,2026-12-26,2026-12-26
+eap_2024-12-01_infirmier-auxiliaire-de-1er-grade_paramedical,Examens d'aptitude,Paramédical,2024-12-01,2024-11-04,Infirmier auxiliaire de 1er grade,,,8,2026-12-26,2026-12-26
+eap_2024-12-01_infirmier-auxiliaire-de-grade-principal_paramedical,Examens d'aptitude,Paramédical,2024-12-01,2024-11-04,Infirmier auxiliaire de grade principal,,,52,2026-12-26,2026-12-26
+eap_2024-12-01_infirmier-auxiliaire-grade-exceptionnel_paramedical,Examens d'aptitude,Paramédical,2024-12-01,2024-11-04,Infirmier auxiliaire grade exceptionnel,,,25,2026-12-26,2026-12-26
+eap_2024-10-27_dentiste-exceptionnel_medical,Examens d'aptitude,Médical,2024-10-27,2024-10-02,Chirurgien-dentiste grade exceptionnel,,,17,2026-12-26,2026-12-26
+eap_2024-10-27_dentiste-hors_medical,Examens d'aptitude,Médical,2024-10-27,2024-10-02,Chirurgien-dentiste hors grade,,,11,2026-12-26,2026-12-26
+eap_2024-10-27_medecin-exceptionnel_medical,Examens d'aptitude,Médical,2024-10-27,2024-10-02,Médecin grade exceptionnel,,,261,2026-12-26,2026-12-26
+eap_2024-10-27_medecin-hors_medical,Examens d'aptitude,Médical,2024-10-27,2024-10-02,Médecin hors grade,,,30,2026-12-26,2026-12-26
+eap_2024-10-27_pharmacien-exceptionnel_medical,Examens d'aptitude,Médical,2024-10-27,2024-10-02,Pharmacien grade exceptionnel,,,11,2026-12-26,2026-12-26
+eap_2024-10-27_pharmacien-hors_medical,Examens d'aptitude,Médical,2024-10-27,2024-10-02,Pharmacien hors grade,,,26,2026-12-26,2026-12-26
+eap_2023-12-31_infirmier-e-et-technicien-e-de-sante-grade-principal_paramedical,Examens d'aptitude,Paramédical,2023-12-31,2023-12-06,Infirmier(e) et technicien(e) de santé grade principal,,,1625,2026-12-26,2026-12-26
+eap_2023-11-12_infirmier-auxiliaire-de-1er-grade_paramedical,Examens d'aptitude,Paramédical,2023-11-12,2023-10-18,Infirmier auxiliaire de 1er grade,,,15,2026-12-26,2026-12-26
+eap_2023-11-12_infirmier-auxiliaire-de-grade-principal_paramedical,Examens d'aptitude,Paramédical,2023-11-12,2023-10-18,Infirmier auxiliaire de grade principal,,,94,2026-12-26,2026-12-26
+eap_2023-11-12_infirmier-auxiliaire-grade-exceptionnel_paramedical,Examens d'aptitude,Paramédical,2023-11-12,2023-10-18,Infirmier auxiliaire grade exceptionnel,,,45,2026-12-26,2026-12-26
+eap_2023-11-12_infirmier-auxiliare-de-2eme-grade_paramedical,Examens d'aptitude,Paramédical,2023-11-12,2023-10-18,Infirmier auxiliare de deuxieme grade,,,1,2026-12-26,2026-12-26
+eap_2023-10-22_dentiste-exceptionnel_medical,Examens d'aptitude,Médical,2023-10-22,2023-09-20,Chirurgien-dentiste grade exceptionnel,,,25,2026-12-26,2026-12-26
+eap_2023-10-22_dentiste-principal_medical,Examens d'aptitude,Médical,2023-10-22,2023-09-20,Chirurgien-dentiste grade principal,,,22,2026-12-26,2026-12-26
+eap_2023-10-22_medecin-exceptionnel_medical,Examens d'aptitude,Médical,2023-10-22,2023-09-20,Médecin grade exceptionnel,,,220,2026-12-26,2026-12-26
+eap_2023-10-22_medecin-principal_medical,Examens d'aptitude,Médical,2023-10-22,2023-09-20,Médecin grade principal,,,642,2026-12-26,2026-12-26
+eap_2023-10-22_pharmacien-exceptionnel_medical,Examens d'aptitude,Médical,2023-10-22,2023-09-20,Pharmacien grade exceptionnel,,,20,2026-12-26,2026-12-26
+eap_2023-10-22_pharmacien-principal_medical,Examens d'aptitude,Médical,2023-10-22,2023-09-20,Pharmacien grade principal,,,26,2026-12-26,2026-12-26
+eap_2023-01-22_dentiste-hors_medical,Examens d'aptitude,Médical,2023-01-22,2022-12-30,Chirurgien-dentiste hors grade,,,97,2026-12-26,2026-12-26
+eap_2023-01-22_medecin-hors_medical,Examens d'aptitude,Médical,2023-01-22,2022-12-30,Médecin hors grade,,,816,2026-12-26,2026-12-26
+eap_2023-01-22_pharmacien-hors_medical,Examens d'aptitude,Médical,2023-01-22,2022-12-30,Pharmacien hors grade,,,153,2026-12-26,2026-12-26
+eap_2022-12-04_dentiste-exceptionnel_medical,Examens d'aptitude,Médical,2022-12-04,2022-11-14,Chirurgien-dentiste grade exceptionnel,,,44,2026-12-26,2026-12-26
+eap_2022-12-04_dentiste-principal_medical,Examens d'aptitude,Médical,2022-12-04,2022-11-14,Chirurgien-dentiste grade principal,,,31,2026-12-26,2026-12-26
+eap_2022-12-04_medecin-exceptionnel_medical,Examens d'aptitude,Médical,2022-12-04,2022-11-14,Médecin grade exceptionnel,,,642,2026-12-26,2026-12-26
+eap_2022-12-04_medecin-principal_medical,Examens d'aptitude,Médical,2022-12-04,2022-11-14,Médecin grade principal,,,341,2026-12-26,2026-12-26
+eap_2022-12-04_pharmacien-exceptionnel_medical,Examens d'aptitude,Médical,2022-12-04,2022-11-14,Pharmacien grade exceptionnel,,,27,2026-12-26,2026-12-26
+eap_2022-12-04_pharmacien-principal_medical,Examens d'aptitude,Médical,2022-12-04,2022-11-14,Pharmacien grade principal,,,18,2026-12-26,2026-12-26
+eap_2022-11-20_infirmier-auxiliaire-de-1er-grade_paramedical,Examens d'aptitude,Paramédical,2022-11-20,2022-10-27,Infirmier auxiliaire de 1er grade,,,18,2026-12-26,2026-12-26
+eap_2022-11-20_infirmier-auxiliaire-de-grade-principal_paramedical,Examens d'aptitude,Paramédical,2022-11-20,2022-10-27,Infirmier auxiliaire de grade principal,,,118,2026-12-26,2026-12-26
+eap_2022-11-20_infirmier-auxiliaire-grade-exceptionnel_paramedical,Examens d'aptitude,Paramédical,2022-11-20,2022-10-27,Infirmier auxiliaire grade exceptionnel,,,47,2026-12-26,2026-12-26
+eap_2022-11-20_infirmier-auxiliare-de-2eme-grade_paramedical,Examens d'aptitude,Paramédical,2022-11-20,2022-10-27,Infirmier auxiliare de deuxieme grade,,,1,2026-12-26,2026-12-26
+eap_2022-11-13_infirmier-e-et-technicien-e-de-sante-grade-principal_paramedical,Examens d'aptitude,Paramédical,2022-11-13,2022-10-19,Infirmier(e) et technicien(e) de santé grade principal,,,421,2026-12-26,2026-12-26
+eap_2021-12-26_dentiste-exceptionnel_medical,Examens d'aptitude,Médical,2021-12-26,2021-12-02,Chirurgien-dentiste grade exceptionnel,,,6,2026-12-26,2026-12-26
+eap_2021-12-26_dentiste-principal_medical,Examens d'aptitude,Médical,2021-12-26,2021-12-02,Chirurgien-dentiste grade principal,,,15,2026-12-26,2026-12-26
+eap_2021-12-26_dentiste-hors_medical,Examens d'aptitude,Médical,2021-12-26,2021-12-02,Chirurgien-dentiste hors grade,,,35,2026-12-26,2026-12-26
+eap_2021-12-26_medecin-exceptionnel_medical,Examens d'aptitude,Médical,2021-12-26,2021-12-02,Médecin grade exceptionnel,,,120,2026-12-26,2026-12-26
+eap_2021-12-26_medecin-principal_medical,Examens d'aptitude,Médical,2021-12-26,2021-12-02,Médecin grade principal,,,425,2026-12-26,2026-12-26
+eap_2021-12-26_medecin-hors_medical,Examens d'aptitude,Médical,2021-12-26,2021-12-02,Médecin hors grade,,,410,2026-12-26,2026-12-26
+eap_2021-12-26_pharmacien-exceptionnel_medical,Examens d'aptitude,Médical,2021-12-26,2021-12-02,Pharmacien grade exceptionnel,,,7,2026-12-26,2026-12-26
+eap_2021-12-26_pharmacien-principal_medical,Examens d'aptitude,Médical,2021-12-26,2021-12-02,Pharmacien grade principal,,,12,2026-12-26,2026-12-26
+eap_2021-12-26_pharmacien-hors_medical,Examens d'aptitude,Médical,2021-12-26,2021-12-02,Pharmacien hors grade,,,24,2026-12-26,2026-12-26
+eap_2021-12-12_infirmier-e-et-technicien-e-de-sante-1er-grade_paramedical,Examens d'aptitude,Paramédical,2021-12-12,2021-11-19,Infirmier(e) et technicien(e) de santé 1er grade,,,1,2026-12-26,2026-12-26
+eap_2021-12-12_infirmier-e-et-technicien-e-de-sante-grade-principal_paramedical,Examens d'aptitude,Paramédical,2021-12-12,2021-11-19,Infirmier(e) et technicien(e) de santé grade principal,,,501,2026-12-26,2026-12-26
+eap_2021-11-28_infirmier-auxiliaire-de-1er-grade_paramedical,Examens d'aptitude,Paramédical,2021-11-28,2021-11-04,Infirmier auxiliaire de 1er grade,,,20,2026-12-26,2026-12-26
+eap_2021-11-28_infirmier-auxiliaire-de-grade-principal_paramedical,Examens d'aptitude,Paramédical,2021-11-28,2021-11-04,Infirmier auxiliaire de grade principal,,,115,2026-12-26,2026-12-26
+eap_2021-11-28_infirmier-auxiliaire-grade-exceptionnel_paramedical,Examens d'aptitude,Paramédical,2021-11-28,2021-11-04,Infirmier auxiliaire grade exceptionnel,,,41,2026-12-26,2026-12-26
+eap_2021-11-28_infirmier-auxiliare-de-2eme-grade_paramedical,Examens d'aptitude,Paramédical,2021-11-28,2021-11-04,Infirmier auxiliare de deuxieme grade,,,1,2026-12-26,2026-12-26
+eap_2020-12-27_dentiste-exceptionnel_medical,Examens d'aptitude,Médical,2020-12-27,2020-12-07,Chirurgien-dentiste grade exceptionnel,,,53,2026-12-26,2026-12-26
+eap_2020-12-27_dentiste-principal_medical,Examens d'aptitude,Médical,2020-12-27,2020-12-07,Chirurgien-dentiste grade principal,,,38,2026-12-26,2026-12-26
+eap_2020-12-27_dentiste-hors_medical,Examens d'aptitude,Médical,2020-12-27,2020-12-07,Chirurgien-dentiste hors grade,,,23,2026-12-26,2026-12-26
+eap_2020-12-27_infirmier-e-et-technicien-e-de-sante-1er-grade_paramedical,Examens d'aptitude,Paramédical,2020-12-27,2020-12-07,Infirmier(e) et technicien(e) de santé 1er grade,,,2,2026-12-26,2026-12-26
+eap_2020-12-27_infirmier-e-et-technicien-e-de-sante-grade-principal_paramedical,Examens d'aptitude,Paramédical,2020-12-27,2020-12-07,Infirmier(e) et technicien(e) de santé grade principal,,,500,2026-12-26,2026-12-26
+eap_2020-12-27_medecin-exceptionnel_medical,Examens d'aptitude,Médical,2020-12-27,2020-12-07,Médecin grade exceptionnel,,,1200,2026-12-26,2026-12-26
+eap_2020-12-27_medecin-principal_medical,Examens d'aptitude,Médical,2020-12-27,2020-12-07,Médecin grade principal,,,540,2026-12-26,2026-12-26
+eap_2020-12-27_medecin-hors_medical,Examens d'aptitude,Médical,2020-12-27,2020-12-07,Médecin hors grade,,,380,2026-12-26,2026-12-26
+eap_2020-12-27_pharmacien-exceptionnel_medical,Examens d'aptitude,Médical,2020-12-27,2020-12-07,Pharmacien grade exceptionnel,,,49,2026-12-26,2026-12-26
+eap_2020-12-27_pharmacien-principal_medical,Examens d'aptitude,Médical,2020-12-27,2020-12-07,Pharmacien grade principal,,,17,2026-12-26,2026-12-26
+eap_2020-12-27_pharmacien-hors_medical,Examens d'aptitude,Médical,2020-12-27,2020-12-07,Pharmacien hors grade,,,13,2026-12-26,2026-12-26
+eap_2020-12-06_infirmier-auxiliaire-de-1er-grade_paramedical,Examens d'aptitude,Paramédical,2020-12-06,2020-11-13,Infirmier auxiliaire de 1er grade,,,24,2026-12-26,2026-12-26
+eap_2020-12-06_infirmier-auxiliaire-de-grade-principal_paramedical,Examens d'aptitude,Paramédical,2020-12-06,2020-11-13,Infirmier auxiliaire de grade principal,,,115,2026-12-26,2026-12-26
+eap_2020-12-06_infirmier-auxiliaire-grade-exceptionnel_paramedical,Examens d'aptitude,Paramédical,2020-12-06,2020-11-13,Infirmier auxiliaire grade exceptionnel,,,37,2026-12-26,2026-12-26
+eap_2020-12-06_infirmier-auxiliare-de-2eme-grade_paramedical,Examens d'aptitude,Paramédical,2020-12-06,2020-11-13,Infirmier auxiliare de deuxieme grade,,,1,2026-12-26,2026-12-26
+eap_2019-12-29_infirmier-e-et-technicien-e-de-sante-1er-grade_paramedical,Examens d'aptitude,Paramédical,2019-12-29,2019-12-09,Infirmier(e) et technicien(e) de santé 1er grade,,,5,2026-12-26,2026-12-26
+eap_2019-12-29_infirmier-e-et-technicien-e-de-sante-grade-principal_paramedical,Examens d'aptitude,Paramédical,2019-12-29,2019-12-09,Infirmier(e) et technicien(e) de santé grade principal,,,397,2026-12-26,2026-12-26
+eap_2019-12-08_infirmier-auxiliaire-de-1er-grade_paramedical,Examens d'aptitude,Paramédical,2019-12-08,2019-11-15,Infirmier auxiliaire de 1er grade,,,31,2026-12-26,2026-12-26
+eap_2019-12-08_infirmier-auxiliaire-de-grade-principal_paramedical,Examens d'aptitude,Paramédical,2019-12-08,2019-11-15,Infirmier auxiliaire de grade principal,,,113,2026-12-26,2026-12-26
+eap_2019-12-08_infirmier-auxiliaire-grade-exceptionnel_paramedical,Examens d'aptitude,Paramédical,2019-12-08,2019-11-15,Infirmier auxiliaire grade exceptionnel,,,41,2026-12-26,2026-12-26
+eap_2019-12-08_infirmier-auxiliare-de-2eme-grade_paramedical,Examens d'aptitude,Paramédical,2019-12-08,2019-11-15,Infirmier auxiliare de deuxieme grade,,,2,2026-12-26,2026-12-26
+mutation_2026-07-16_zone-d-acces-difficile_administratif-et-technique,Mutations,Administratif et technique,2026-07-16,2026-07-06,Zone d'accès difficile,,mouvement ZAD du corps administratif et technique-2026,,2026-12-26,2026-12-26
+mutation_2026-07-16_zone-d-acces-difficile_medical,Mutations,Médical,2026-07-16,2026-07-06,Zone d'accès difficile,,Mouvement ZAD des médecins spécialistes-2027,,2026-12-26,2026-12-26
+mutation_2026-07-16_zone-d-acces-difficile_medical_2,Mutations,Médical,2026-07-16,2026-07-06,Zone d'accès difficile,,mouvement ZAD du médical-2026,,2026-12-26,2026-12-26
+mutation_2026-07-16_zone-d-acces-difficile_paramedical,Mutations,Paramédical,2026-07-16,2026-07-06,Zone d'accès difficile,,mouvement ZAD des infirmiers et techniciens de santé-2026,,2026-12-26,2026-12-26
+mutation_2026-07-07_mouvement-regulier_administratif-et-technique,Mutations,Administratif et technique,2026-07-07,2026-07-06,Mouvement régulier,,mouvement régulier du corps administratif et technique-2026,,2026-12-26,2026-12-26
+mutation_2026-07-07_mouvement-regulier_medical,Mutations,Médical,2026-07-07,2026-07-06,Mouvement régulier,,mouvement régulier du corps médical-2026,,2026-12-26,2026-12-26
+mutation_2026-07-07_mouvement-regulier_medical_2,Mutations,Médical,2026-07-07,2026-07-06,Mouvement régulier,,mouvement regulier MS-2027,,2026-12-26,2026-12-26
+mutation_2026-07-07_mouvement-regulier_paramedical,Mutations,Paramédical,2026-07-07,2026-07-06,Mouvement régulier,,mouvement régulier du corps infirmier et technicien de santé-2026,,2026-12-26,2026-12-26
+mutation_2026-05-22_reunion-de-conjoint_administratif-et-technique,Mutations,Administratif et technique,2026-05-22,2026-05-19,Réunion de conjoint,,mutation réunion de conjoint pour le corps administratif et technique,,2026-12-26,2026-12-26
+mutation_2026-05-22_reunion-de-conjoint_medical,Mutations,Médical,2026-05-22,2026-05-19,Réunion de conjoint,,Mutation de réunion de conjoint pour le corps médical,,2026-12-26,2026-12-26
+mutation_2026-05-22_reunion-de-conjoint_medical_2,Mutations,Médical,2026-05-22,2026-05-19,Réunion de conjoint,,mutation réunion de conjoint pour les MS,,2026-12-26,2026-12-26
+mutation_2026-05-22_reunion-de-conjoint_paramedical,Mutations,Paramédical,2026-05-22,2026-05-19,Réunion de conjoint,,mutation de réunion de conjoint pour le corps infirmier et technicien de santé,,2026-12-26,2026-12-26
+mutation_2026-01-13_appel-a-candidature_paramedical,Mutations,Paramédical,2026-01-13,2026-01-09,Appel à candidature,,Mouvement de mutation-2025,,2026-12-26,2026-12-26
+mutation_2025-07-25_mouvement-regulier_administratif-et-technique,Mutations,Administratif et technique,2025-07-25,2025-06-18,Mouvement régulier,,Mouvement de mutation régulier,,2026-12-26,2026-12-26
+mutation_2025-07-21_mouvement-regulier_paramedical,Mutations,Paramédical,2025-07-21,2025-06-18,Mouvement régulier,,Mouvement de mutation regulier,,2026-12-26,2026-12-26
+mutation_2025-07-11_zone-d-acces-difficile_administratif-et-technique,Mutations,Administratif et technique,2025-07-11,2025-06-18,Zone d'accès difficile,,Mouvement de mutation ZAD,,2026-12-26,2026-12-26
+mutation_2025-07-08_zone-d-acces-difficile_paramedical,Mutations,Paramédical,2025-07-08,2025-06-18,Zone d'accès difficile,,Mouvement de mutataion ZAD,,2026-12-26,2026-12-26
+mutation_2025-04-29_reunion-de-conjoint_administratif-et-technique,Mutations,Administratif et technique,2025-04-29,2025-02-07,Réunion de conjoint,,Mouvement de mutation RC au profit du corps administratif et technique année 2025,,2026-12-26,2026-12-26
+mutation_2025-04-21_reunion-de-conjoint_paramedical,Mutations,Paramédical,2025-04-21,2025-02-07,Réunion de conjoint,,Mouvement de mutation RC au profit des infirmiers et techniciens de santé année 2025,,2026-12-26,2026-12-26
+mutation_2025-03-07_raisons-de-sante_administratif-et-technique,Mutations,Administratif et technique,2025-03-07,2025-03-07,Raisons de santé,,Mutation pour raison de santé-Année 2024-,,2026-12-26,2026-12-26
+mutation_2025-03-07_raisons-de-sante_medical,Mutations,Médical,2025-03-07,2025-03-07,Raisons de santé,,Mutation pour Raison de santé-Année 2024,,2026-12-26,2026-12-26
+mutation_2025-03-07_raisons-de-sante_paramedical,Mutations,Paramédical,2025-03-07,2025-03-07,Raisons de santé,,Mutation pour raison de santé-Anné 2024-,,2026-12-26,2026-12-26
+mutation_2023-11-21_raisons-de-sante_administratif-et-technique,Mutations,Administratif et technique,2023-11-21,2023-11-21,Raisons de santé,,Mutation pour Raison de santé-Année 2023,,2026-12-26,2026-12-26
+mutation_2023-11-21_raisons-de-sante_medical,Mutations,Médical,2023-11-21,2023-11-21,Raisons de santé,,Mutation pour Raison de santé-Année 2023,,2026-12-26,2026-12-26
+mutation_2023-11-21_raisons-de-sante_paramedical,Mutations,Paramédical,2023-11-21,2023-11-21,Raisons de santé,,Mutation pour Raison de santé-Année 2023,,2026-12-26,2026-12-26
+mutation_2019-05-20_appel-a-candidature_medical,Mutations,Médical,2019-05-20,2019-05-17,Appel à candidature,,Appel à Candidature pour Mutation des Médecins généralistes,,2026-12-26,2026-12-26
+mutation_2019-05-20_appel-a-candidature_paramedical,Mutations,Paramédical,2019-05-20,2019-05-17,Appel à candidature,,Appel à Candidature pour Mutation des Infirmiers,,2026-12-26,2026-12-26
+mutation_2019-04-02_appel-a-candidature_administratif-et-technique,Mutations,Administratif et technique,2019-04-02,2019-04-02,Appel à candidature,,"Appel à Candidature pour Mutation des ingénieures, des Architectes et des Professeurs assistants",,2026-12-26,2026-12-26
+mutation_2018-12-05_appel-a-candidature_administratif-et-technique,Mutations,Administratif et technique,2018-12-05,2018-12-05,Appel à candidature,,Appel à candidature pour mutation,,2026-12-26,2026-12-26
+mutation_2018-12-05_appel-a-candidature_medical,Mutations,Médical,2018-12-05,2018-12-05,Appel à candidature,,Appel à candidature pour mutation,,2026-12-26,2026-12-26
+responsabilite_2026-02-03_directeur-d-institut-ou-d-ecole,Postes de responsabilité,,2026-02-03,2026-02-03,Directeur d'institut ou d'école,Région non précisée,Appel à candidature pour le poste de directeur de l'Institut Pasteur,,2026-12-26,2026-12-26
+responsabilite_2026-02-03_directeur-d-institut-ou-d-ecole_2,Postes de responsabilité,,2026-02-03,2026-02-03,Directeur d'institut ou d'école,Région non précisée,Appel à candidature pour le poste de directeur de l'ENSP,,2026-12-26,2026-12-26
+responsabilite_2026-02-03_directeur-d-ispits,Postes de responsabilité,,2026-02-03,2026-02-03,Directeur d'ISPITS,Fès-Meknès,Appel à candidature pour le poste de directeur de l'ISPITS de Fes,,2026-12-26,2026-12-26
+responsabilite_2026-02-03_directeur-d-ispits_2,Postes de responsabilité,,2026-02-03,2026-02-03,Directeur d'ISPITS,Guelmim-Oued Noun,Appel à candidature pour le poste de directeur de l'ISPITS de Guelmim,,2026-12-26,2026-12-26
+responsabilite_2026-02-03_directeur-d-ispits_3,Postes de responsabilité,,2026-02-03,2026-02-03,Directeur d'ISPITS,Marrakech-Safi,Appel à candidature pour le poste de directeur de l'ISPITS de Marrakech,,2026-12-26,2026-12-26
+responsabilite_2026-02-03_directeur-d-ispits_4,Postes de responsabilité,,2026-02-03,2026-02-03,Directeur d'ISPITS,Rabat-Salé-Kénitra,Appel à candidature pour le poste de directeur de le l'ISPITS de Rabat,,2026-12-26,2026-12-26
+responsabilite_2026-02-03_directeur-d-ispits_5,Postes de responsabilité,,2026-02-03,2026-02-03,Directeur d'ISPITS,Souss-Massa,Appel à candidature pour le poste de directeur de le l'ISPITS d'Agadir,,2026-12-26,2026-12-26
+responsabilite_2026-02-03_directeur-d-ispits_6,Postes de responsabilité,,2026-02-03,2026-02-03,Directeur d'ISPITS,Tanger-Tétouan-Al Hoceïma,Appel à candidature pour le poste de directeur de l'ISPITS de Tanger,,2026-12-26,2026-12-26
+responsabilite_2026-02-02_autre-poste-en-ispits,Postes de responsabilité,,2026-02-02,2026-02-02,Autre poste en ISPITS,Région non précisée,Appel à candidature pour le poste de responsabilité des ISPITS,,2026-12-26,2026-12-26
+responsabilite_2025-12-23_directeur-de-chu,Postes de responsabilité,,2025-12-23,2025-12-23,Directeur de CHU,Fès-Meknès,Appel à candidature pour le poste de directeur du CHU Hassan II de FES,,2026-12-26,2026-12-26
+responsabilite_2025-11-20_directeur-de-chu,Postes de responsabilité,,2025-11-20,2025-11-20,Directeur de CHU,Souss-Massa,Appel à candidature au poste de directeur du CHU de Souss-Massa,,2026-12-26,2026-12-26
+responsabilite_2025-09-09_directeur,Postes de responsabilité,,2025-09-09,2025-09-09,Directeur,Région non précisée,Appel à candidature pour le poste de directeur des CHR-CHP,,2026-12-26,2026-12-26
+responsabilite_2025-09-09_directeur_2,Postes de responsabilité,,2025-09-09,2025-09-09,Directeur,Région non précisée,Appel à candidature pour le poste de directeur des hopitaux,,2026-12-26,2026-12-26
+responsabilite_2025-05-30_directeur-d-institut-ou-d-ecole,Postes de responsabilité,,2025-05-30,2025-05-30,Directeur d'institut ou d'école,Région non précisée,Appel à candidature pour le poste de directeur de l'ENSP,,2026-12-26,2026-12-26
+responsabilite_2025-05-30_directeur-d-ispits,Postes de responsabilité,,2025-05-30,2025-05-30,Directeur d'ISPITS,Béni Mellal-Khénifra,Appel à candidature pour le poste de directeur de l'ISPITS de béni Mellal,,2026-12-26,2026-12-26
+responsabilite_2025-05-30_directeur-d-ispits_2,Postes de responsabilité,,2025-05-30,2025-05-30,Directeur d'ISPITS,Casablanca-Settat,Appel à candidature pour le poste de directeur de l'ISPITS de Casablanca,,2026-12-26,2026-12-26
+responsabilite_2025-05-30_directeur-d-ispits_3,Postes de responsabilité,,2025-05-30,2025-05-30,Directeur d'ISPITS,Dakhla-Oued Ed-Dahab,Appel à candidature pour le poste de directeur de l'ISPITS de Dakhla,,2026-12-26,2026-12-26
+responsabilite_2025-05-30_directeur-d-ispits_4,Postes de responsabilité,,2025-05-30,2025-05-30,Directeur d'ISPITS,Drâa-Tafilalet,Appel à candidature pour le poste de directeur de l'ISPITS d'Errachidia,,2026-12-26,2026-12-26
+responsabilite_2025-05-30_directeur-d-ispits_5,Postes de responsabilité,,2025-05-30,2025-05-30,Directeur d'ISPITS,Guelmim-Oued Noun,Appel à candidature pour le poste de directeur de l'ISPITS de Guelmim,,2026-12-26,2026-12-26
+responsabilite_2025-05-30_directeur-d-ispits_6,Postes de responsabilité,,2025-05-30,2025-05-30,Directeur d'ISPITS,L'Oriental,Appel à candidature pour le poste de directeur de l'ISPITS d'Oujda,,2026-12-26,2026-12-26
+responsabilite_2025-05-30_directeur-d-ispits_7,Postes de responsabilité,,2025-05-30,2025-05-30,Directeur d'ISPITS,Marrakech-Safi,Appel à candidature pour le poste de directeur de l'ISPITS de Marrakech,,2026-12-26,2026-12-26
+responsabilite_2025-05-30_directeur-d-ispits_8,Postes de responsabilité,,2025-05-30,2025-05-30,Directeur d'ISPITS,Rabat-Salé-Kénitra,Appel à candidature pour le poste de directeur de l'ISPITS de RABAT,,2026-12-26,2026-12-26
+responsabilite_2025-05-30_directeur-d-ispits_9,Postes de responsabilité,,2025-05-30,2025-05-30,Directeur d'ISPITS,Souss-Massa,Appel à candidature pour le poste de directeur de l'ISPITS d'Agadir,,2026-12-26,2026-12-26
+responsabilite_2025-01-21_directeur,Postes de responsabilité,,2025-01-21,2025-01-21,Directeur,Région non précisée,Appel à candidature pour les postes de directeurs des Hôpitaux,,2026-12-26,2026-12-26
+responsabilite_2025-01-21_directeur_2,Postes de responsabilité,,2025-01-21,2025-01-21,Directeur,Région non précisée,Appel à candidature pour les postes de directeurs des CHR-CHP,,2026-12-26,2026-12-26
+responsabilite_2024-09-11_directeur,Postes de responsabilité,,2024-09-11,2024-09-11,Directeur,Région non précisée,Appel à candidature pour les postes de directeurs des CHR-CHP,,2026-12-26,2026-12-26
+responsabilite_2024-09-11_directeur_2,Postes de responsabilité,,2024-09-11,2024-09-11,Directeur,Région non précisée,Appel à candidature pour le poste de directeurs des hopitaux,,2026-12-26,2026-12-26
+responsabilite_2024-05-02_chefs-de-division-et-de-service,Postes de responsabilité,,2024-05-02,2024-05-02,Chefs de division et de service,Services centraux,Appel à candidature pour les postes de chef de division et chef de service du Ministère de la santé et de la protection sociale(Services centraux).,,2026-12-26,2026-12-26
+responsabilite_2024-05-02_directeur-regional,Postes de responsabilité,,2024-05-02,2024-05-02,Directeur régional,Dakhla-Oued Ed-Dahab,Appel à candidature pour le poste de directeur régional de la région de Dakhla-Oued Eddahab,,2026-12-26,2026-12-26
+responsabilite_2024-04-15_chef-de-division,Postes de responsabilité,,2024-04-15,2024-04-15,Chef de division,Région non précisée,Appel à candidatures pour le poste du chef de la division des marchés et gestion des stocks au sein de la direction de l'approvisionnement en médicaments et en produits de santé,,2026-12-26,2026-12-26
+responsabilite_2024-03-06_directeur-de-chu,Postes de responsabilité,,2024-03-06,2024-03-06,Directeur de CHU,Marrakech-Safi,Appel à candidature pour le poste de directeur du CHU de la région de Marrakech,,2026-12-26,2026-12-26
+responsabilite_2023-11-01_directeur-d-ispits,Postes de responsabilité,,2023-11-01,2023-11-01,Directeur d'ISPITS,Béni Mellal-Khénifra,Appel à candidature pour le poste de directeur de l'ISPITS de Beni Mellal,,2026-12-26,2026-12-26
+responsabilite_2023-11-01_directeur-d-ispits_2,Postes de responsabilité,,2023-11-01,2023-11-01,Directeur d'ISPITS,Drâa-Tafilalet,Appel à candidature pour le poste de directeur de l'ISPITS d'Errachidia,,2026-12-26,2026-12-26
+responsabilite_2023-11-01_directeur-d-ispits_3,Postes de responsabilité,,2023-11-01,2023-11-01,Directeur d'ISPITS,Fès-Meknès,Appel à candidature pour le poste de directeur de l'ISPITS de Fès,,2026-12-26,2026-12-26
+responsabilite_2023-11-01_directeur-d-ispits_4,Postes de responsabilité,,2023-11-01,2023-11-01,Directeur d'ISPITS,L'Oriental,Appel à candidature pour le poste de directeur de l'ISPITS d'Oujda,,2026-12-26,2026-12-26
+responsabilite_2023-11-01_directeur-d-ispits_5,Postes de responsabilité,,2023-11-01,2023-11-01,Directeur d'ISPITS,Laâyoune-Sakia El Hamra,Appel à candidature pour le poste de directeur de l'ISPITS de Laâyoune,,2026-12-26,2026-12-26
+responsabilite_2023-11-01_directeur-d-ispits_6,Postes de responsabilité,,2023-11-01,2023-11-01,Directeur d'ISPITS,Tanger-Tétouan-Al Hoceïma,Appel à candidature pour le poste de directeur de l'ISPITS de Tétouan,,2026-12-26,2026-12-26
+responsabilite_2023-11-01_directeur-de-chu,Postes de responsabilité,,2023-11-01,2023-11-01,Directeur de CHU,L'Oriental,Appel à candidature pour le poste de directeur du CHU de la région d'Oujda,,2026-12-26,2026-12-26
+responsabilite_2023-07-12_autre-poste,Postes de responsabilité,,2023-07-12,2023-07-12,Autre poste,Région non précisée,Appel à candidature pour le poste de l'inspecteur général du ministère de la santé et de la protection sociale,,2026-12-26,2026-12-26
+responsabilite_2023-07-12_directeur,Postes de responsabilité,,2023-07-12,2023-07-12,Directeur,Région non précisée,Appel à candidature pour le poste de directeur de l'approvisionnement en médicaments et en produits de santé,,2026-12-26,2026-12-26
+responsabilite_2023-07-05_delegue,Postes de responsabilité,,2023-07-05,2023-07-05,Délégué,Région non précisée,Appel à candidature pour les postes des délégués du Ministère de la santé et de la protection sociale,,2026-12-26,2026-12-26
+responsabilite_2023-06-02_directeur,Postes de responsabilité,,2023-06-02,2023-06-02,Directeur,Région non précisée,Appel à candidature pour le poste de directeur des médicaments et de la pharmacie,,2026-12-26,2026-12-26
+responsabilite_2023-04-18_autre-poste-en-ispits,Postes de responsabilité,,2023-04-18,2023-04-18,Autre poste en ISPITS,Région non précisée,Appel à candidatures pour les postes de responsabilité des ISPITS,,2026-12-26,2026-12-26
+responsabilite_2023-04-11_autre-poste,Postes de responsabilité,,2023-04-11,2023-04-11,Autre poste,Région non précisée,Appel à candidature pour le poste de l'inspecteur général du ministère de la santé et de la protection sociale,,2026-12-26,2026-12-26
+responsabilite_2023-03-30_directeur-de-chu,Postes de responsabilité,,2023-03-30,2023-03-30,Directeur de CHU,Rabat-Salé-Kénitra,Appel à candidature pour le poste de directeur du CHU Ibn sina Rabat,,2026-12-26,2026-12-26
+responsabilite_2023-03-22_directeur,Postes de responsabilité,,2023-03-22,2023-03-22,Directeur,Région non précisée,Appel à candidature pour le poste du directeur de l'approvisionnement en médicaments et en produits de santé,,2026-12-26,2026-12-26
+responsabilite_2023-03-16_directeur-de-chu,Postes de responsabilité,,2023-03-16,2023-03-16,Directeur de CHU,Casablanca-Settat,Appel à candidatures pour le poste de directeur du CHU Ibn Rochd de Casablanca,,2026-12-26,2026-12-26
+responsabilite_2023-03-15_chefs-de-division-et-de-service,Postes de responsabilité,,2023-03-15,2023-03-15,Chefs de division et de service,Services centraux,Appel à candidature pour les postes de chef de division et chef de service du Ministère de la santé et de la protection sociale(Services centraux).).,,2026-12-26,2026-12-26
+responsabilite_2023-02-16_directeur-de-chu,Postes de responsabilité,,2023-02-16,2023-02-16,Directeur de CHU,Tanger-Tétouan-Al Hoceïma,Appel à candidature pour le poste de directeur du CHU de la région de Tanger-Tétouan-Al hoceima,,2026-12-26,2026-12-26
+responsabilite_2023-02-15_directeur,Postes de responsabilité,,2023-02-15,2023-02-15,Directeur,Région non précisée,Appel à candidature pour les postes de directeurs des CHR et CHP,,2026-12-26,2026-12-26
+responsabilite_2023-02-15_directeur_2,Postes de responsabilité,,2023-02-15,2023-02-15,Directeur,Région non précisée,Appel à candidature pour les postes de directeurs des hopitaux,,2026-12-26,2026-12-26
+responsabilite_2023-02-01_directeur-d-institut-ou-d-ecole,Postes de responsabilité,,2023-02-01,2023-02-01,Directeur d'institut ou d'école,Région non précisée,Appel à candidatures pour le poste de directeur de l'ENSP,,2026-12-26,2026-12-26
+responsabilite_2023-02-01_directeur-d-ispits,Postes de responsabilité,,2023-02-01,2023-02-01,Directeur d'ISPITS,Béni Mellal-Khénifra,Appel à candidatures pour le poste de directeur de l'ISPITS de Béni mellal,,2026-12-26,2026-12-26
+responsabilite_2023-02-01_directeur-d-ispits_2,Postes de responsabilité,,2023-02-01,2023-02-01,Directeur d'ISPITS,Drâa-Tafilalet,Appel à candidatures pour le poste de directeur de l'ISPITS de Errachidia,,2026-12-26,2026-12-26
+responsabilite_2023-02-01_directeur-d-ispits_3,Postes de responsabilité,,2023-02-01,2023-02-01,Directeur d'ISPITS,Fès-Meknès,Appel à candidature pour le poste de directeur de l'ISPITS de Fès,,2026-12-26,2026-12-26
+responsabilite_2023-02-01_directeur-d-ispits_4,Postes de responsabilité,,2023-02-01,2023-02-01,Directeur d'ISPITS,L'Oriental,Appel à candidatures pour le poste de directeur de l'ISPITS d'Oujda,,2026-12-26,2026-12-26
+responsabilite_2023-02-01_directeur-d-ispits_5,Postes de responsabilité,,2023-02-01,2023-02-01,Directeur d'ISPITS,Laâyoune-Sakia El Hamra,Appel à candidatures pour le poste de directeur de l'ISPITS de Laâyoune,,2026-12-26,2026-12-26
+responsabilite_2023-02-01_directeur-d-ispits_6,Postes de responsabilité,,2023-02-01,2023-02-01,Directeur d'ISPITS,Tanger-Tétouan-Al Hoceïma,Appel à candidature pour le poste de directeur de l'ISPITS de Tétouan,,2026-12-26,2026-12-26
+responsabilite_2023-01-26_autre-poste-en-ispits,Postes de responsabilité,,2023-01-26,2023-01-26,Autre poste en ISPITS,Région non précisée,Appel à candidature pour les postes de responsabilté vacant au niveau des ISPITS,,2026-12-26,2026-12-26
+responsabilite_2023-01-10_autre-poste,Postes de responsabilité,,2023-01-10,2023-01-10,Autre poste,Région non précisée,قرار لفتح باب الترشيح لشغل المناصب الشاغرة لرؤساء الاقسام و المصالح بمديرية الموارد البشرية و مديرية الحماية الاجتماعية للعمال,,2026-12-26,2026-12-26
+responsabilite_2022-12-23_autre-poste,Postes de responsabilité,,2022-12-23,2022-12-23,Autre poste,Région non précisée,قرار فتح باب الترشح لشغل منصب المدير المالي بمؤسسة الحسن الثاني للنهوض بالاعمال الاجتماعية لفائدة العاملين بالقطاع العومي للصحة,,2026-12-26,2026-12-26
+responsabilite_2022-11-22_autre-poste-en-ispits,Postes de responsabilité,,2022-11-22,2022-11-22,Autre poste en ISPITS,Région non précisée,Appel à candidature pour les postes de responsabilités à l’ISPITS,,2026-12-26,2026-12-26
+responsabilite_2022-11-22_chef-de-service,Postes de responsabilité,,2022-11-22,2022-11-22,Chef de service,Région non précisée,Appel à candidature pour les postes de chef de service ou assimilés au Ministère de la santé et de la protection sociale(Services déconcentrés).,,2026-12-26,2026-12-26
+responsabilite_2022-11-22_delegue,Postes de responsabilité,,2022-11-22,2022-11-22,Délégué,Région non précisée,Appel à candidature pour les postes de Délégués du Ministère de la santé et la protection sociale.,,2026-12-26,2026-12-26
+responsabilite_2022-10-06_autre-poste,Postes de responsabilité,,2022-10-06,2022-10-06,Autre poste,Région non précisée,Appel à candidature pour le poste du secrétaire général de la Fondation Hassan II pour la promotion des œuvres sociales au profit du personnel du secteur public de la santé.,,2026-12-26,2026-12-26
+responsabilite_2022-10-06_delegue,Postes de responsabilité,,2022-10-06,2022-10-06,Délégué,Casablanca-Settat,Appel à candidature pour les postes de Délégués du Ministère de la santé et de la protection sociale de la région Casablanca-Settat,,2026-12-26,2026-12-26
+responsabilite_2022-10-04_directeur-regional,Postes de responsabilité,,2022-10-04,2022-10-04,Directeur régional,Laâyoune-Sakia El Hamra,Appel à candidature pour le poste du directeur régional de la région de Laâyoune Sakia El hamra,,2026-12-26,2026-12-26
+responsabilite_2022-09-08_directeur,Postes de responsabilité,,2022-09-08,2022-09-08,Directeur,Région non précisée,Appel à candidatures pour les postes de directeurs des CHR et CHP,,2026-12-26,2026-12-26
+responsabilite_2022-09-08_directeur_2,Postes de responsabilité,,2022-09-08,2022-09-08,Directeur,Région non précisée,Appel à candidature pour les postes de directeurs des hopitaux,,2026-12-26,2026-12-26
+responsabilite_2022-08-25_directeur-regional,Postes de responsabilité,,2022-08-25,2022-08-25,Directeur régional,Dakhla-Oued Ed-Dahab,Appel à candidature pour le poste du directeur régional de la région de Dakhla Oued Eddahab,,2026-12-26,2026-12-26
+responsabilite_2022-08-02_autre-poste,Postes de responsabilité,,2022-08-02,2022-08-02,Autre poste,Région non précisée,قرار لوزير الصحة و الحماية الاجتماعية لفتح باب الترشح لشغل منصب مدير جهوي بجهة العيون الساقية الحمراء و مدير جهوي بجهة كلميم واد نون.,,2026-12-26,2026-12-26
+responsabilite_2022-07-20_chef-de-division,Postes de responsabilité,,2022-07-20,2022-07-20,Chef de division,Région non précisée,Appel à candidature pour le poste de chef de division à la Division de la Communication,,2026-12-26,2026-12-26
+responsabilite_2022-05-20_autre-poste,Postes de responsabilité,,2022-05-20,2022-05-20,Autre poste,Région non précisée,Appel à candidature pour le poste du président de la Fondation Hassan II pour la promotion des œuvres sociales au profit du personnel du secteur public de la santé.,,2026-12-26,2026-12-26
+responsabilite_2022-03-01_chefs-de-division-et-de-service,Postes de responsabilité,,2022-03-01,2022-03-01,Chefs de division et de service,Région non précisée,Appel à candidatures pour quatre postes chef de division et 14 chefs de service,,2026-12-26,2026-12-26
+responsabilite_2021-12-15_autre-poste,Postes de responsabilité,,2021-12-15,2021-12-15,Autre poste,Région non précisée,Appel à candidature pour le poste de secrétaire général du ministère de la santé et de la protection sociale,,2026-12-26,2026-12-26
+responsabilite_2021-11-16_directeur,Postes de responsabilité,,2021-11-16,2021-11-16,Directeur,Casablanca-Settat,Appel à candidature pour les postes des directeurs des Centres Hospitaliers Régionaux et du Centre Hospitalier Provincial de Settat,,2026-12-26,2026-12-26
+responsabilite_2021-09-13_chef-de-division,Postes de responsabilité,,2021-09-13,2021-09-13,Chef de division,Région non précisée,Appel à candidature pour les postes de chef de division à la DMP,,2026-12-26,2026-12-26
+responsabilite_2021-02-18_autre-poste,Postes de responsabilité,,2021-02-18,2021-02-18,Autre poste,Services centraux,Appel à candidature pour le central,,2026-12-26,2026-12-26
+responsabilite_2020-10-16_autre-poste-en-ispits,Postes de responsabilité,,2020-10-16,2020-09-16,Autre poste en ISPITS,Région non précisée,Appel à candidature pour les postes de responsabilités à l’ISPITS,,2026-12-26,2026-12-26
+responsabilite_2020-09-16_delegue,Postes de responsabilité,,2020-09-16,2020-09-16,Délégué,Région non précisée,Appel à candidature pour les postes de Délégués du Ministère de la santé.,,2026-12-26,2026-12-26
