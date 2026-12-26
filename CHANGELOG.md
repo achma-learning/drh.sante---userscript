@@ -23,6 +23,25 @@ _Changes since the last version._
 
 ---
 
+## [v3.6.0] — 2026-12-26
+_Checked on saved pages, not yet on the live site._
+
+### Added
+- Under each "Postes par an" chart, where the numbers come from: official notices checked, or the site alone. The data table and the CSV say it row by row.
+- Past contests and exams that the site no longer shows are filled in from `snapshot/annonces.csv`. (T028)
+- `snapshot/embed.js` writes the snapshot into the script. A paramedical or administrative facts file only needs to be exported and embedded; the code does not change.
+
+### Changed
+- "Postes par an", the average, the typical year, the trend, the totals and the regions all count the same rows: the site, corrected by the checked notices. Doctors' exam of 20 December 2026: 660 posts, not 550. Dentists and pharmacists on the same day: 55 and 51, not 30 and 20.
+- Contests found only in a notice now count in every total, once. With the snapshot alone, medical contests come to 102 posts in 2024, 933 in 2025 and 593 in 2026. When the 12 region pages are read, 2024 is higher, because those pages list more old contests.
+- The contest of 26 January 2025 in Rabat, listed twice by the site, counts once.
+- If the site changes a number after the snapshot date, the site's newer number is used.
+
+### Fixed
+- "Non annoncé sur le site" was wrong for 10 of the 12 contests it marked: the site's region pages do show them. The mark is now "Avis seul, absent des pages lues" and depends on the pages really read.
+
+---
+
 ## [v3.5.0] — 2026-12-26
 _Checked on saved pages, not yet on the live site._
 

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DRH Santé – Assistant et statistiques
 // @namespace    drh-concours-stats
-// @version      3.5.0
+// @version      3.6.0
 // @description  Assistant pour les professionnels de santé sur le site de la DRH : ce qui est ouvert en ce moment pour votre métier, statistiques par rubrique, accès rapides et guide.
 // @homepageURL  https://github.com/achma-learning/drh.sante---userscript
 // @updateURL    https://raw.githubusercontent.com/achma-learning/drh.sante---userscript/main/drh-concours-stats.user.js
@@ -60,87 +60,11 @@ const Core = (() => {
     ['2027-01-10', 'pharmacien-hors', 55, '2027-01-05', [20, 10, 5, 5, 5, 10]],
     ['2027-01-10', 'dentiste-hors', 80, '2027-01-05', [25, 15, 10, 5, 10, 15]],
   ];
-  const noticeOf = (r) => (r.kind === 'eap' && EAP_NOTICES.find((x) => x[0] === r.session && x[1] === r.gradeKey && x[2] === r.posts)) || null;
+  /** Postes tels que le site les affiche, même quand `merge` a retenu ceux de l'avis. */
+  const sitePosts = (r) => (r.sitePosts === undefined ? r.posts : r.sitePosts);
+  const noticeOf = (r) => (r.kind === 'eap' && EAP_NOTICES.find((x) => x[0] === r.session && x[1] === r.gradeKey && x[2] === sitePosts(r))) || null;
   /** « ministère 350, GST Rabat 70… » : chacun concourt pour les postes de son employeur. '' si inconnu. */
   const sharesOf = (r) => (noticeOf(r)?.[4] || []).map((n, i) => `${EAP_SHARES[i]} ${n}`).join(', ');
-  /**
-   * Faits médicaux relus dans les avis et résultats scannés, recopiés de snapshot/faits-medicaux.csv (un test compare les deux).
-   * Épreuve, date limite, (région,) puis par grade [postes de l'avis, admis, convoqués]. Absent ou null = inconnu ; 0 = le document dit « personne ».
-   * En dernier, les grades que l'avis ouvre mais que le site n'annonce pas.
-   */
-  const EXAM_FACTS = [
-    ['2020-12-27', '2020-12-23', { 'medecin-principal': [540, 482], 'medecin-exceptionnel': [1200, 976], 'medecin-hors': [380, 312], 'pharmacien-principal': [17, 13], 'pharmacien-exceptionnel': [49, 40], 'pharmacien-hors': [13, 8], 'dentiste-principal': [38, 33], 'dentiste-exceptionnel': [53, 47], 'dentiste-hors': [23, 19] }],
-    ['2021-12-26', '2021-12-20', { 'medecin-principal': [425, 362, 371], 'medecin-exceptionnel': [120, 26, 30], 'medecin-hors': [410, 320, 321], 'pharmacien-principal': [12, 7, 7], 'pharmacien-exceptionnel': [7, 1, 1], 'pharmacien-hors': [24, 16, 16], 'dentiste-principal': [15, 9, 9], 'dentiste-exceptionnel': [6, 2, 2], 'dentiste-hors': [35, 22, 22] }],
-    ['2022-12-04', '2022-11-29', { 'medecin-principal': [341, 309, 312], 'medecin-exceptionnel': [642, 498, 501], 'pharmacien-principal': [18, 14, 14], 'pharmacien-exceptionnel': [27, 19, 19], 'dentiste-principal': [31, 26, 26], 'dentiste-exceptionnel': [44, 31, 31] }],
-    ['2023-01-22', '2023-01-17', { 'medecin-hors': [816, 673, 679], 'pharmacien-hors': [153, 135, 134], 'dentiste-hors': [97, 81, 82] }],
-    ['2023-10-22', '2023-10-13', { 'medecin-principal': [642, 551, 544], 'medecin-exceptionnel': [220, 191, 192], 'pharmacien-principal': [26, 16, 17], 'pharmacien-exceptionnel': [20, 14, 14], 'dentiste-principal': [22, 18, 19], 'dentiste-exceptionnel': [25, 17, 17] }],
-    ['2024-10-27', '2024-10-18', { 'medecin-exceptionnel': [261, 180, 190], 'medecin-hors': [30, 15, 18], 'pharmacien-exceptionnel': [11, 5, 5], 'pharmacien-hors': [26, 3, 7], 'dentiste-exceptionnel': [17, 9, 9], 'dentiste-hors': [11, 3, 5] }],
-    ['2024-12-29', '2024-12-23', { 'medecin-principal': [600, 402, 505], 'pharmacien-principal': [16, 9, 9], 'dentiste-principal': [20, 11, 12] }],
-    ['2025-10-12', '2025-10-06', { 'medecin-exceptionnel': [462, 352, 367], 'medecin-hors': [748, 631, 642], 'pharmacien-exceptionnel': [17, 10, 10], 'pharmacien-hors': [42, 35, 37], 'dentiste-exceptionnel': [40, 19, 19], 'dentiste-hors': [55, 42, 42] }],
-    ['2025-12-21', '2025-12-16', { 'medecin-principal': [750, 594, 610], 'pharmacien-principal': [45, 26, 25], 'dentiste-principal': [60, 44, 45] }],
-    ['2026-12-20', '2026-12-15', { 'medecin-principal': [660, null, 465], 'pharmacien-principal': [55, null, 35], 'dentiste-principal': [51, null, 24] }],
-    ['2027-01-10', '2027-01-05', { 'medecin-exceptionnel': [645], 'medecin-hors': [580], 'pharmacien-exceptionnel': [40], 'pharmacien-hors': [55], 'dentiste-exceptionnel': [60], 'dentiste-hors': [80] }],
-  ];
-  const CONTEST_FACTS = [
-    ['2023-05-07', '2023-04-28', 'Administration centrale', { pharmacien1: [30, 30, 76] }],
-    ['2024-04-21', '2024-04-15', 'Dakhla-Oued Ed-Dahab', { medecin1: [6, 2, 5] }],
-    ['2024-10-20', '2024-10-11', 'Dakhla-Oued Ed-Dahab', { medecin1: [4, 1, 5], pharmacien1: [1, 1, 3], dentiste1: [1, 1, 17] }],
-    ['2024-11-03', '2024-11-01', 'Fès-Meknès', { medecin1: [30], pharmacien1: [2, 2, 16], dentiste1: [2, 2, 49] }, 'medecin1'],
-    ['2024-11-24', '2024-11-15', 'Tanger-Tétouan-Al Hoceïma', { medecin1: [45, 20, 45], pharmacien1: [6, 6, 33], dentiste1: [5, 5, 79] }],
-    ['2025-01-05', '2024-12-30', 'Souss-Massa', { medecin1: [37, 6, 16] }],
-    ['2025-01-26', '2024-09-20', 'Rabat-Salé-Kénitra', { medecin1: [30, 30, 89] }],
-    ['2025-02-02', '2025-01-21', "L'Oriental", { medecin1: [38, 34, 55], pharmacien1: [3, 1, 9], dentiste1: [3, 3, 20] }],
-    ['2025-02-02', '2025-01-24', 'Drâa-Tafilalet', { medecin1: [26, 5, 16] }],
-    ['2025-02-09', '2025-01-31', 'Laâyoune-Sakia El Hamra', { medecin1: [8, 1, 9] }],
-    ['2025-02-16', '2025-02-07', 'Casablanca-Settat', { medecin1: [55, 55, 142] }],
-    ['2025-02-16', '2025-02-12', 'Dakhla-Oued Ed-Dahab', { medecin1: [4, 4, 12], pharmacien1: [1, 0, 4] }],
-    ['2025-02-23', '2025-02-20', 'Marrakech-Safi', { medecin1: [8, 8, 64] }],
-    ['2025-04-13', '2025-03-28', 'Guelmim-Oued Noun', { medecin1: [10, 1, 10], pharmacien1: [4, 2, 5], dentiste1: [4, 4, 25] }],
-    ['2025-04-13', '2025-04-11', 'Marrakech-Safi', { medecin1: [20, 20, 34] }],
-    ['2025-04-13', '2025-04-07', 'Souss-Massa', { medecin1: [31, 8, 26] }],
-    ['2025-04-13', '2025-04-04', 'Tanger-Tétouan-Al Hoceïma', { medecin1: [36, 36, 86] }],
-    ['2025-04-20', '2025-04-14', 'Dakhla-Oued Ed-Dahab', { medecin1: [4, 2, 7], pharmacien1: [2, 2, 4], dentiste1: [4, 4, 23] }],
-    ['2025-04-20', '2025-04-16', 'Fès-Meknès', { medecin1: [26, 26, 63], pharmacien1: [1, 1, 12], dentiste1: [1, 1, 28] }],
-    ['2025-05-11', '2025-05-05', 'Drâa-Tafilalet', { medecin1: [24, 3, 12] }],
-    ['2025-05-11', '2025-05-06', "L'Oriental", { medecin1: [23, 23, 38], pharmacien1: [2, 1, 4] }],
-    ['2025-06-15', '2025-06-10', 'Béni Mellal-Khénifra', { medecin1: [30, 13, 33], pharmacien1: [4, 4, 21], dentiste1: [6, 6, 60] }],
-    ['2025-06-15', '2025-06-10', 'Drâa-Tafilalet', { medecin1: [21, 0, 2] }],
-    ['2025-07-27', '2025-07-22', 'Drâa-Tafilalet', { medecin1: [45, 1, 8], pharmacien1: [10, 5, 10], dentiste1: [7, 7, 36] }, 'dentiste1 pharmacien1'],
-    ['2025-10-05', '2025-10-03', 'Béni Mellal-Khénifra', { medecin1: [28, 6, 12] }],
-    ['2025-10-05', '2025-09-16', 'Laâyoune-Sakia El Hamra', { medecin1: [10, 1, 9], pharmacien1: [3, 2, 12] }],
-    ['2025-10-12', '2025-10-09', 'Fès-Meknès', { medecin1: [25, 11, 24], pharmacien1: [2, 2, 11], dentiste1: [2, 2, 36] }],
-    ['2025-10-12', '2025-10-08', 'Marrakech-Safi', { medecin1: [30, 27, 47], pharmacien1: [5, 5, 27], dentiste1: [3, 3, 63] }, 'pharmacien1'],
-    ['2025-10-12', '2025-09-29', 'Souss-Massa', { medecin1: [40, 5, 13], pharmacien1: [10, 10, 18], dentiste1: [10, 10, 72] }, 'dentiste1 pharmacien1'],
-    ['2025-10-12', '2025-10-06', 'Drâa-Tafilalet', { medecin1: [45, 4, 6] }],
-    ['2025-10-19', '2025-10-06', 'Administration centrale', { dentiste1: [10, 10, 120] }],
-    ['2025-10-19', '2025-09-30', "L'Oriental", { medecin1: [30, 3, 8], pharmacien1: [3, 3, 8], dentiste1: [3, 3, 44] }, 'medecin1 pharmacien1'],
-    ['2025-10-26', '2025-10-17', 'Rabat-Salé-Kénitra', { medecin1: [43, 43, 92] }],
-    ['2025-11-16', '2025-11-05', 'Béni Mellal-Khénifra', { medecin1: [30, 6, 20] }],
-    ['2025-11-16', '2025-11-10', 'Casablanca-Settat', { medecin1: [65, 65, 105] }],
-    ['2025-12-14', '2025-12-05', 'Guelmim-Oued Noun', { medecin1: [2, 2, 10], pharmacien1: [4, 4, 17], dentiste1: [2, 2, 29] }],
-    ['2026-01-18', '2026-01-07', 'Drâa-Tafilalet', { medecin1: [43, 2, 12], pharmacien1: [5, 3, 11], dentiste1: [1, 1, 28] }, 'dentiste1 pharmacien1'],
-    ['2026-01-18', '2026-01-16', 'Fès-Meknès', { medecin1: [20, 13, 24] }],
-    ['2026-01-18', '2026-01-09', "L'Oriental", { medecin1: [91, 23, 32] }],
-    ['2026-02-22', '2026-02-16', 'Rabat-Salé-Kénitra', { medecin1: [38, 38, 86] }],
-    ['2026-03-01', '2026-02-23', 'Drâa-Tafilalet', { medecin1: [41, 3, 18], pharmacien1: [2, 2, 11], dentiste1: [3, 3, 35] }, 'dentiste1 pharmacien1'],
-    ['2026-03-08', '2026-03-05', 'Dakhla-Oued Ed-Dahab', { medecin1: [6, null, 0] }],
-    ['2026-03-15', '2026-03-09', "L'Oriental", { medecin1: [76, 22, 43] }],
-    ['2026-04-05', '2026-03-17', 'Laâyoune-Sakia El Hamra', { medecin1: [5, 4, 9], pharmacien1: [2, 2, 10], dentiste1: [3, 3, 51] }],
-    ['2026-04-12', '2026-04-10', 'Marrakech-Safi', { medecin1: [39, 24, 51] }],
-    ['2026-05-24', '2026-05-21', "L'Oriental", { medecin1: [60, 24, 38] }],
-    ['2026-06-21', '2026-06-19', 'Béni Mellal-Khénifra', { medecin1: [24, 24, 37], pharmacien1: [4, 4, 28], dentiste1: [2, 2, 58] }],
-    ['2026-06-21', '2026-06-17', 'Marrakech-Safi', { medecin1: [5, 2, 21] }],
-    ['2026-07-12', '2026-07-08', 'Fès-Meknès', { medecin1: [24, 24, 65], pharmacien1: [4, 4, 17], dentiste1: [2, 2, 46] }],
-    ['2026-07-19', '2026-07-15', 'Souss-Massa', { medecin1: [22, 8, 26], pharmacien1: [4, 4, 17], dentiste1: [4, 4, 58] }],
-    ['2026-07-26', '2026-07-21', 'Drâa-Tafilalet', { medecin1: [30, 5, 22] }],
-    ['2026-07-26', '2026-07-23', 'Marrakech-Safi', { medecin1: [10, 10, 47] }],
-    ['2026-12-13', '2026-12-10', 'Drâa-Tafilalet', { medecin1: [10, 4, 16] }],
-    ['2026-12-20', '2026-12-16', 'Dakhla-Oued Ed-Dahab', { medecin1: [4, 1, 7], pharmacien1: [1, 1, 12] }],
-    ['2026-12-27', '2026-12-24', 'Béni Mellal-Khénifra', { medecin1: [8, null, 18] }],
-    ['2027-01-03', '2026-12-30', 'Drâa-Tafilalet', { pharmacien1: [10], dentiste1: [6] }],
-    ['2027-01-03', '2026-12-18', 'Administration centrale', { medecin1: [74, null, 115], pharmacien1: [4, null, 18] }],
-    ['2027-01-10', '2027-01-04', 'Guelmim-Oued Noun', { medecin1: [8], pharmacien1: [4], dentiste1: [6] }],
-  ];
   /** Dernier examen du même grade dont le résultat est connu, avant l'épreuve de `r`. */
   const lastResult = (r) => (r.kind === 'eap' && EXAMS.find((x) => x.gradeKey === r.gradeKey && x.session < r.session && x.admitted !== null)) || null;
   /** Admis et postes additionnés, seulement sur les examens dont le résultat est connu. */
@@ -165,7 +89,7 @@ const Core = (() => {
    * et `noticeOf` et CLOSING exigent alors que les postes correspondent.
    */
   function pastClosing(r) {
-    if (!r.session || r.session > CLOSING_READ) return null;
+    if (!r.session || r.session > SNAPSHOT.read) return null;
     if (r.kind === 'eap') return EXAMS.find((x) => x.session === r.session && x.gradeKey === r.gradeKey)?.closing || null;
     return (r.kind === 'concours' && CONTESTS.find((x) => x.session === r.session && x.region === r.region && x.gradeKey === r.gradeKey)?.closing) || null;
   }
@@ -176,7 +100,7 @@ const Core = (() => {
     if (own) return { date: own[3], href: null };
     const past = pastClosing(r);
     if (past) return { date: past, href: null };
-    const c = r.kind === 'concours' && CLOSING.find((x) => x[0] === r.session && x[1] === r.gradeKey && x[2] === r.posts);
+    const c = r.kind === 'concours' && CLOSING.find((x) => x[0] === r.session && x[1] === r.gradeKey && x[2] === sitePosts(r));
     return c ? { date: c[3], href: c[4] ? `https://www.emploi-public.ma/fr/concours/details/${c[4]}` : null, read: CLOSING_READ } : null;
   }
   // Mutations et appels : sans date de clôture affichée, un avis récent reste « à vérifier ».
@@ -281,13 +205,85 @@ const Core = (() => {
     ['-hors', 'hors grade', /\bhors.grade\b/],
     ['-principal', 'grade principal', /\bprincipal/],
   ];
-  /** Une ligne par épreuve et par grade, la plus récente d'abord. Inconnu = null, jamais 0. */
-  const factRows = (kind, session, closing, region, grades, hidden = '') => Object.entries(grades).map(([gradeKey, [posts, admitted = null, invited = null]]) => {
-    const [job, level] = [PROFS, LEVELS].map((list) => list.find((x) => (list === PROFS ? gradeKey.startsWith(x[0]) : gradeKey.endsWith(x[0])))[1]);
-    return { kind, corps: 'Médical', title: '', session, closing, region, gradeKey, job, gradeLabel: `${job} ${level}`, posts, admitted, invited, announced: !hidden.split(' ').includes(gradeKey) };
-  });
-  const EXAMS = EXAM_FACTS.flatMap(([session, closing, grades]) => factRows('eap', session, closing, null, grades)).reverse();
-  const CONTESTS = CONTEST_FACTS.flatMap((x) => factRows('concours', ...x)).reverse();
+  /* >>> instantané : écrit par snapshot/embed.js, ne pas modifier à la main */
+  const SNAPSHOT = {
+    read: '2026-12-26',
+    whole: ['eap|Médical', 'eap|Paramédical'],
+    // Relu dans les avis, listes et résultats : épreuve, date limite, postes, convoqués, admis, région, « x » si le site ne l'annonçait pas.
+    checked: [
+      ['concours', 'Médical', 'Pharmacien', '1er grade', '2027-01-10 2027-01-04 4 - - 9 -, 2027-01-03 2026-12-30 10 - - 7 -, 2027-01-03 2026-12-18 4 18 - C -, 2026-12-20 2026-12-16 1 12 1 11 -, 2026-07-19 2026-07-15 4 17 4 8 -, 2026-07-12 2026-07-08 4 17 4 2 -, 2026-06-21 2026-06-19 4 28 4 4 -, 2026-04-05 2026-03-17 2 10 2 10 -, 2026-03-01 2026-02-23 2 11 2 7 x, 2026-01-18 2026-01-07 5 11 3 7 x, 2025-12-14 2025-12-05 4 17 4 9 -, 2025-10-19 2025-09-30 3 8 3 1 x, 2025-10-12 2025-10-09 2 11 2 2 -, 2025-10-12 2025-10-08 5 27 5 6 x, 2025-10-12 2025-09-29 10 18 10 8 x, 2025-10-05 2025-09-16 3 12 2 10 -, 2025-07-27 2025-07-22 10 10 5 7 x, 2025-06-15 2025-06-10 4 21 4 4 -, 2025-05-11 2025-05-06 2 4 1 1 -, 2025-04-20 2025-04-16 1 12 1 2 -, 2025-04-20 2025-04-14 2 4 2 11 -, 2025-04-13 2025-03-28 4 5 2 9 -, 2025-02-16 2025-02-12 1 4 0 11 -, 2025-02-02 2025-01-21 3 9 1 1 -, 2024-11-24 2024-11-15 6 33 6 0 -, 2024-11-03 2024-11-01 2 16 2 2 -, 2024-10-20 2024-10-11 1 3 1 11 -, 2023-05-07 2023-04-28 30 76 30 C -'],
+      ['concours', 'Médical', 'Médecin', '1er grade', '2027-01-10 2027-01-04 8 - - 9 -, 2027-01-03 2026-12-18 74 115 - C -, 2026-12-27 2026-12-24 8 18 - 4 -, 2026-12-20 2026-12-16 4 7 1 11 -, 2026-12-13 2026-12-10 10 16 4 7 -, 2026-07-26 2026-07-23 10 47 10 6 -, 2026-07-26 2026-07-21 30 22 5 7 -, 2026-07-19 2026-07-15 22 26 8 8 -, 2026-07-12 2026-07-08 24 65 24 2 -, 2026-06-21 2026-06-19 24 37 24 4 -, 2026-06-21 2026-06-17 5 21 2 6 -, 2026-05-24 2026-05-21 60 38 24 1 -, 2026-04-12 2026-04-10 39 51 24 6 -, 2026-04-05 2026-03-17 5 9 4 10 -, 2026-03-15 2026-03-09 76 43 22 1 -, 2026-03-08 2026-03-05 6 0 - 11 -, 2026-03-01 2026-02-23 41 18 3 7 -, 2026-02-22 2026-02-16 38 86 38 3 -, 2026-01-18 2026-01-16 20 24 13 2 -, 2026-01-18 2026-01-09 91 32 23 1 -, 2026-01-18 2026-01-07 43 12 2 7 -, 2025-12-14 2025-12-05 2 10 2 9 -, 2025-11-16 2025-11-10 65 105 65 5 -, 2025-11-16 2025-11-05 30 20 6 4 -, 2025-10-26 2025-10-17 43 92 43 3 -, 2025-10-19 2025-09-30 30 8 3 1 x, 2025-10-12 2025-10-09 25 24 11 2 -, 2025-10-12 2025-10-08 30 47 27 6 -, 2025-10-12 2025-10-06 45 6 4 7 -, 2025-10-12 2025-09-29 40 13 5 8 -, 2025-10-05 2025-10-03 28 12 6 4 -, 2025-10-05 2025-09-16 10 9 1 10 -, 2025-07-27 2025-07-22 45 8 1 7 -, 2025-06-15 2025-06-10 30 33 13 4 -, 2025-06-15 2025-06-10 21 2 0 7 -, 2025-05-11 2025-05-06 23 38 23 1 -, 2025-05-11 2025-05-05 24 12 3 7 -, 2025-04-20 2025-04-16 26 63 26 2 -, 2025-04-20 2025-04-14 4 7 2 11 -, 2025-04-13 2025-04-11 20 34 20 6 -, 2025-04-13 2025-04-07 31 26 8 8 -, 2025-04-13 2025-04-04 36 86 36 0 -, 2025-04-13 2025-03-28 10 10 1 9 -, 2025-02-23 2025-02-20 8 64 8 6 -, 2025-02-16 2025-02-12 4 12 4 11 -, 2025-02-16 2025-02-07 55 142 55 5 -, 2025-02-09 2025-01-31 8 9 1 10 -, 2025-02-02 2025-01-24 26 16 5 7 -, 2025-02-02 2025-01-21 38 55 34 1 -, 2025-01-26 2024-09-20 30 89 30 3 -, 2025-01-05 2024-12-30 37 16 6 8 -, 2024-11-24 2024-11-15 45 45 20 0 -, 2024-11-03 2024-11-01 30 - - 2 x, 2024-10-20 2024-10-11 4 5 1 11 -, 2024-04-21 2024-04-15 6 5 2 11 -'],
+      ['concours', 'Médical', 'Chirurgien-dentiste', '1er grade', '2027-01-10 2027-01-04 6 - - 9 -, 2027-01-03 2026-12-30 6 - - 7 -, 2026-07-19 2026-07-15 4 58 4 8 -, 2026-07-12 2026-07-08 2 46 2 2 -, 2026-06-21 2026-06-19 2 58 2 4 -, 2026-04-05 2026-03-17 3 51 3 10 -, 2026-03-01 2026-02-23 3 35 3 7 x, 2026-01-18 2026-01-07 1 28 1 7 x, 2025-12-14 2025-12-05 2 29 2 9 -, 2025-10-19 2025-10-06 10 120 10 C -, 2025-10-19 2025-09-30 3 44 3 1 -, 2025-10-12 2025-10-09 2 36 2 2 -, 2025-10-12 2025-10-08 3 63 3 6 -, 2025-10-12 2025-09-29 10 72 10 8 x, 2025-07-27 2025-07-22 7 36 7 7 x, 2025-06-15 2025-06-10 6 60 6 4 -, 2025-04-20 2025-04-16 1 28 1 2 -, 2025-04-20 2025-04-14 4 23 4 11 -, 2025-04-13 2025-03-28 4 25 4 9 -, 2025-02-02 2025-01-21 3 20 3 1 -, 2024-11-24 2024-11-15 5 79 5 0 -, 2024-11-03 2024-11-01 2 49 2 2 -, 2024-10-20 2024-10-11 1 17 1 11 -'],
+      ['eap', 'Médical', 'Chirurgien-dentiste', 'grade exceptionnel', '2027-01-10 2027-01-05 60 - - - -, 2025-10-12 2025-10-06 40 19 19 - -, 2024-10-27 2024-10-18 17 9 9 - -, 2023-10-22 2023-10-13 25 17 17 - -, 2022-12-04 2022-11-29 44 31 31 - -, 2021-12-26 2021-12-20 6 2 2 - -, 2020-12-27 2020-12-23 53 - 47 - -'],
+      ['eap', 'Médical', 'Chirurgien-dentiste', 'grade principal', '2026-12-20 2026-12-15 51 24 - - -, 2025-12-21 2025-12-16 60 45 44 - -, 2024-12-29 2024-12-23 20 12 11 - -, 2023-10-22 2023-10-13 22 19 18 - -, 2022-12-04 2022-11-29 31 26 26 - -, 2021-12-26 2021-12-20 15 9 9 - -, 2020-12-27 2020-12-23 38 - 33 - -'],
+      ['eap', 'Médical', 'Chirurgien-dentiste', 'hors grade', '2027-01-10 2027-01-05 80 - - - -, 2025-10-12 2025-10-06 55 42 42 - -, 2024-10-27 2024-10-18 11 5 3 - -, 2023-01-22 2023-01-17 97 82 81 - -, 2021-12-26 2021-12-20 35 22 22 - -, 2020-12-27 2020-12-23 23 - 19 - -'],
+      ['eap', 'Médical', 'Médecin', 'grade exceptionnel', '2027-01-10 2027-01-05 645 - - - -, 2025-10-12 2025-10-06 462 367 352 - -, 2024-10-27 2024-10-18 261 190 180 - -, 2023-10-22 2023-10-13 220 192 191 - -, 2022-12-04 2022-11-29 642 501 498 - -, 2021-12-26 2021-12-20 120 30 26 - -, 2020-12-27 2020-12-23 1200 - 976 - -'],
+      ['eap', 'Médical', 'Médecin', 'grade principal', '2026-12-20 2026-12-15 660 465 - - -, 2025-12-21 2025-12-16 750 610 594 - -, 2024-12-29 2024-12-23 600 505 402 - -, 2023-10-22 2023-10-13 642 544 551 - -, 2022-12-04 2022-11-29 341 312 309 - -, 2021-12-26 2021-12-20 425 371 362 - -, 2020-12-27 2020-12-23 540 - 482 - -'],
+      ['eap', 'Médical', 'Médecin', 'hors grade', '2027-01-10 2027-01-05 580 - - - -, 2025-10-12 2025-10-06 748 642 631 - -, 2024-10-27 2024-10-18 30 18 15 - -, 2023-01-22 2023-01-17 816 679 673 - -, 2021-12-26 2021-12-20 410 321 320 - -, 2020-12-27 2020-12-23 380 - 312 - -'],
+      ['eap', 'Médical', 'Pharmacien', 'grade exceptionnel', '2027-01-10 2027-01-05 40 - - - -, 2025-10-12 2025-10-06 17 10 10 - -, 2024-10-27 2024-10-18 11 5 5 - -, 2023-10-22 2023-10-13 20 14 14 - -, 2022-12-04 2022-11-29 27 19 19 - -, 2021-12-26 2021-12-20 7 1 1 - -, 2020-12-27 2020-12-23 49 - 40 - -'],
+      ['eap', 'Médical', 'Pharmacien', 'grade principal', '2026-12-20 2026-12-15 55 35 - - -, 2025-12-21 2025-12-16 45 25 26 - -, 2024-12-29 2024-12-23 16 9 9 - -, 2023-10-22 2023-10-13 26 17 16 - -, 2022-12-04 2022-11-29 18 14 14 - -, 2021-12-26 2021-12-20 12 7 7 - -, 2020-12-27 2020-12-23 17 - 13 - -'],
+      ['eap', 'Médical', 'Pharmacien', 'hors grade', '2027-01-10 2027-01-05 55 - - - -, 2025-10-12 2025-10-06 42 37 35 - -, 2024-10-27 2024-10-18 26 7 3 - -, 2023-01-22 2023-01-17 153 134 135 - -, 2021-12-26 2021-12-20 24 16 16 - -, 2020-12-27 2020-12-23 13 - 8 - -'],
+    ],
+    // Affiché par le site ce jour-là : épreuve, publication, postes, région.
+    shown: [
+      ['concours', 'Administratif et technique', 'Technicien 4e grade', '2027-03-28 2026-12-22 70 C, 2027-02-14 2026-11-24 120 C, 2026-07-19 2026-06-29 20 C, 2026-07-05 2026-06-01 100 C, 2026-06-21 2026-05-20 200 C, 2026-03-15 2026-02-13 30 3, 2026-02-15 2026-01-22 35 2, 2026-02-01 2025-12-29 36 1, 2026-01-25 2025-12-23 1 7, 2026-01-18 2025-12-27 30 5, 2025-11-30 2025-10-01 30 7, 2025-11-16 2025-10-29 5 1, 2025-10-26 2025-10-06 5 4, 2025-10-26 2025-09-29 5 2, 2025-10-26 2025-09-26 15 1, 2025-09-07 2025-07-29 10 6, 2025-09-07 2025-07-24 6 9, 2025-09-07 2025-07-24 10 3, 2025-09-07 2025-07-23 5 1, 2025-09-07 2025-07-23 15 7, 2025-09-07 2025-07-23 10 8, 2025-09-07 2025-07-23 10 4, 2025-07-20 2025-06-23 45 N, 2025-02-16 2025-01-24 8 3, 2025-02-16 2025-01-23 8 8, 2025-02-16 2025-01-23 5 6, 2025-02-16 2025-01-22 5 4, 2025-02-16 2025-01-21 5 2, 2025-02-16 2025-01-20 22 0, 2025-02-16 2025-01-17 5 9, 2025-02-16 2025-01-17 5 7, 2025-02-16 2025-01-17 20 1, 2023-01-22 2022-12-14 4 11'],
+      ['concours', 'Administratif et technique', 'Technicien 3e grade', '2027-03-07 2026-11-26 120 C, 2026-07-19 2026-06-29 60 C, 2026-01-25 2025-12-23 6 7, 2025-11-30 2025-10-01 20 7, 2025-10-26 2025-10-06 5 4, 2025-10-26 2025-09-30 15 2, 2025-10-26 2025-09-26 15 1, 2025-09-14 2025-06-26 100 N, 2024-02-25 2024-02-01 8 11, 2023-01-22 2022-12-14 10 11'],
+      ['concours', 'Administratif et technique', 'Adjoint Technique 2e grade', '2027-02-14 2026-11-24 160 C, 2026-06-21 2026-05-26 400 N, 2026-05-10 2026-04-08 15 7, 2026-03-29 2026-03-06 10 1, 2026-03-15 2026-02-19 7 1, 2026-03-08 2026-02-12 45 3, 2026-02-15 2026-01-22 42 2, 2026-01-18 2025-12-30 20 1, 2026-01-18 2025-12-02 20 7, 2025-11-16 2025-10-17 15 4, 2025-10-26 2025-10-06 7 4, 2025-09-21 2025-08-25 50 N, 2025-09-07 2025-07-29 25 6, 2025-09-07 2025-07-24 50 5, 2025-09-07 2025-07-24 30 3, 2025-09-07 2025-07-24 20 9, 2025-09-07 2025-07-24 20 2, 2025-09-07 2025-07-24 18 11, 2025-09-07 2025-07-23 50 7, 2025-09-07 2025-07-23 40 8, 2025-09-07 2025-07-23 20 4, 2025-09-07 2025-07-23 12 10, 2025-09-07 2025-07-23 10 1, 2025-07-27 2025-06-23 35 N, 2025-02-16 2025-01-24 40 3, 2025-02-16 2025-01-23 60 5, 2025-02-16 2025-01-23 40 8, 2025-02-16 2025-01-23 30 6, 2025-02-16 2025-01-22 30 4, 2025-02-16 2025-01-21 15 2, 2025-02-16 2025-01-20 6 11, 2025-02-16 2025-01-20 30 0, 2025-02-16 2025-01-17 25 1, 2025-02-16 2025-01-17 20 9, 2024-02-25 2024-02-01 2 11'],
+      ['concours', 'Administratif et technique', 'Administrateur 3e grade', '2027-01-31 2026-11-24 70 C, 2025-12-07 2025-06-26 10 N'],
+      ['concours', 'Administratif et technique', 'Administrateur 2e grade', '2027-01-17 2026-11-24 100 C, 2026-07-05 2026-06-01 60 C, 2025-10-26 2025-10-06 4 4, 2025-10-26 2025-09-26 25 7, 2025-09-28 2025-06-26 100 N'],
+      ['concours', 'Médical', 'Chirurgien-dentiste 1er grade', '2027-01-10 2026-12-14 6 9, 2027-01-03 2026-12-11 6 7, 2026-07-19 2026-06-30 4 8, 2026-07-12 2026-06-19 2 2, 2026-06-21 2026-06-04 2 4, 2026-04-05 2026-03-02 3 10, 2025-12-14 2025-11-07 2 9, 2025-10-19 2025-09-16 10 C, 2025-10-19 2025-09-04 3 1, 2025-10-12 2025-09-19 2 2, 2025-10-12 2025-09-17 3 6, 2025-06-15 2025-05-20 6 4, 2025-04-20 2025-03-28 1 2, 2025-04-20 2025-03-19 4 11, 2025-04-13 2025-03-04 4 9, 2025-02-02 2025-01-06 3 1, 2024-11-24 2024-10-17 5 0, 2024-11-03 2024-10-17 2 2, 2024-10-20 2024-09-18 1 11'],
+      ['concours', 'Médical', 'Médecin 1er grade', '2027-01-10 2026-12-14 8 9, 2027-01-03 2026-11-26 74 C, 2026-12-27 2026-12-09 8 4, 2026-12-20 2026-11-27 4 11, 2026-12-13 2026-11-24 10 7, 2026-07-26 2026-07-09 10 6, 2026-07-26 2026-07-02 30 7, 2026-07-19 2026-06-30 22 8, 2026-07-12 2026-06-19 24 2, 2026-06-21 2026-06-04 24 4, 2026-06-21 2026-06-01 5 6, 2026-05-24 2026-05-06 60 1, 2026-04-12 2026-03-26 39 6, 2026-04-05 2026-03-02 5 10, 2026-03-15 2026-02-19 76 1, 2026-03-08 2026-02-17 6 11, 2026-03-01 2026-02-04 41 7, 2026-02-22 2026-02-02 38 3, 2026-01-18 2026-01-01 20 2, 2026-01-18 2025-12-24 91 1, 2026-01-18 2025-12-10 43 7, 2025-12-14 2025-11-07 2 9, 2025-11-16 2025-10-24 65 5, 2025-11-16 2025-10-17 30 4, 2025-10-26 2025-09-29 43 3, 2025-10-12 2025-09-19 25 2, 2025-10-12 2025-09-17 45 7, 2025-10-12 2025-09-17 30 6, 2025-10-12 2025-09-09 40 8, 2025-10-05 2025-09-19 28 4, 2025-10-05 2025-08-29 10 10, 2025-07-27 2025-07-04 45 7, 2025-06-15 2025-05-22 21 7, 2025-06-15 2025-05-20 30 4, 2025-05-11 2025-04-21 23 1, 2025-05-11 2025-04-15 24 7, 2025-04-20 2025-03-28 26 2, 2025-04-20 2025-03-19 4 11, 2025-04-13 2025-03-27 20 6, 2025-04-13 2025-03-20 31 8, 2025-04-13 2025-03-19 36 0, 2025-04-13 2025-03-04 10 9, 2025-02-23 2025-02-03 8 6, 2025-02-16 2025-01-24 4 11, 2025-02-16 2025-01-23 55 5, 2025-02-09 2025-01-13 8 10, 2025-02-02 2025-01-06 38 1, 2025-02-02 2024-12-26 26 7, 2025-01-26 2024-08-23 30 N, 2025-01-26 2024-08-23 - 3, 2025-01-05 2024-12-13 37 8, 2024-11-24 2024-10-17 45 0, 2024-10-20 2024-09-18 4 11, 2024-04-21 2024-03-19 6 11'],
+      ['concours', 'Médical', 'Pharmacien 1er grade', '2027-01-10 2026-12-14 4 9, 2027-01-03 2026-12-11 10 7, 2027-01-03 2026-11-26 4 C, 2026-12-20 2026-11-27 1 11, 2026-07-19 2026-06-30 4 8, 2026-07-12 2026-06-19 4 2, 2026-06-21 2026-06-04 4 4, 2026-04-05 2026-03-02 2 10, 2025-12-14 2025-11-07 4 9, 2025-10-12 2025-09-19 2 2, 2025-10-05 2025-08-29 3 10, 2025-06-15 2025-05-20 4 4, 2025-05-11 2025-04-21 2 1, 2025-04-20 2025-03-28 1 2, 2025-04-20 2025-03-19 2 11, 2025-04-13 2025-03-04 4 9, 2025-02-16 2025-01-24 1 11, 2025-02-02 2025-01-06 3 1, 2024-11-24 2024-10-17 6 0, 2024-11-03 2024-10-17 2 2, 2024-10-20 2024-09-18 1 11, 2023-05-07 2023-04-13 30 C'],
+      ['concours', 'Administratif et technique', "Ingenieur d'etat 1er grade", '2027-01-10 2026-11-24 20 C, 2025-10-19 2025-09-29 2 1, 2025-07-27 2025-06-23 10 N, 2024-02-25 2024-02-01 2 11'],
+      ['concours', 'Paramédical', 'Infirmier(e) et Technicien de Santé 1er grade', '2027-01-03 2026-12-01 439 C, 2026-11-22 2026-11-04 594 1, 2026-11-22 2026-11-04 550 4, 2026-11-22 2026-11-04 500 6, 2026-11-22 2026-11-04 50 11, 2026-11-22 2026-11-04 300 9, 2026-11-22 2026-11-04 100 7, 2026-07-12 2026-06-16 390 2, 2026-07-12 2026-06-16 300 5, 2026-06-28 2026-05-26 400 8, 2026-06-28 2026-05-26 400 10, 2026-06-28 2026-05-26 230 3, 2026-06-28 2026-05-25 147 11, 2026-06-28 2026-05-22 600 7, 2026-01-18 2025-12-08 800 C, 2025-11-30 2025-11-05 190 1, 2025-11-23 2025-11-05 100 2, 2025-11-23 2025-10-31 34 4, 2025-10-05 2025-09-03 504 4, 2025-10-05 2025-09-02 410 7, 2025-10-05 2025-09-01 108 11, 2025-10-05 2025-08-29 190 3, 2025-10-05 2025-08-28 160 10, 2025-10-05 2025-08-25 282 2, 2025-10-05 2025-08-12 424 6, 2025-10-05 2025-08-11 320 8, 2025-10-05 2025-08-11 267 5, 2025-10-05 2025-08-11 166 9, 2025-10-05 2025-08-07 311 1, 2025-09-14 2025-08-09 382 0, 2025-07-27 2025-07-03 60 7, 2025-07-06 2025-06-11 87 4, 2025-04-20 2025-03-25 30 7, 2025-04-06 2025-03-06 200 8, 2024-10-20 2024-09-18 68 11, 2024-10-20 2024-07-26 254 8, 2024-09-22 2024-08-17 160 3, 2024-09-22 2024-08-02 180 5, 2024-09-22 2024-07-29 348 4, 2024-09-22 2024-07-29 157 9, 2024-09-22 2024-07-26 266 2, 2024-09-22 2024-07-26 194 1, 2024-09-22 2024-07-24 92 10, 2024-09-22 2024-07-24 332 0, 2024-09-22 2024-07-23 380 6, 2024-09-15 2024-07-23 330 7, 2024-08-25 2024-07-16 20 7, 2024-07-14 2024-06-14 108 1, 2024-04-21 2024-03-19 17 11, 2024-02-18 2024-01-27 150 7, 2023-11-26 2023-11-03 248 2, 2023-11-26 2023-11-03 120 3, 2023-11-26 2023-11-01 281 8, 2023-11-26 2023-10-31 298 1, 2023-11-26 2023-10-27 110 5, 2023-11-26 2023-10-26 398 6, 2023-11-26 2023-10-26 283 0, 2023-11-12 2023-10-13 25 7, 2023-10-08 2023-09-18 61 11, 2023-10-08 2023-09-14 78 10, 2023-10-01 2023-09-14 300 4, 2023-10-01 2023-09-12 130 9, 2023-09-03 2023-08-09 367 7, 2023-07-29 2023-07-11 54 1, 2023-06-11 2023-05-24 32 4, 2023-05-14 2023-04-06 40 4, 2023-05-07 2023-04-17 20 9, 2023-05-07 2023-04-12 115 3, 2023-04-20 2023-04-04 67 7, 2023-04-16 2023-03-23 6 11, 2023-04-02 2023-02-24 40 9, 2023-03-19 2023-02-20 25 10, 2023-03-19 2023-02-20 18 C, 2023-03-12 2023-02-21 100 4, 2023-03-12 2023-02-18 25 7, 2022-11-27 2022-10-21 250 7, 2022-10-02 2022-09-08 303 4, 2022-10-02 2022-09-08 218 5, 2022-10-02 2022-09-08 195 3, 2022-10-02 2022-09-07 39 11, 2022-10-02 2022-09-07 265 2, 2022-10-02 2022-09-06 268 7, 2022-10-02 2022-09-06 252 8, 2022-10-02 2022-09-05 99 9, 2022-10-02 2022-09-05 73 10, 2022-10-02 2022-09-05 333 0, 2022-10-02 2022-09-05 225 1, 2022-10-02 2022-09-02 451 6'],
+      ['concours', 'Administratif et technique', 'Professeurs Assistants', '2025-11-14 2025-09-09 200 N'],
+      ['concours', 'Administratif et technique', 'Architecte 1er grade', '2025-10-12 2025-09-11 2 7, 2024-02-25 2024-02-01 1 11, 2023-04-16 2023-03-23 1 11, 2023-01-22 2022-12-14 1 11'],
+      ['concours', 'Administratif et technique', 'Adjoint Technique 3e grade', '2023-01-22 2022-12-14 4 11, 2023-01-22 2022-12-14 15 11'],
+      ['eap', 'Médical', 'Chirurgien-dentiste grade exceptionnel', '2027-01-10 2026-12-18 60 -, 2025-10-12 2025-09-22 40 -, 2024-10-27 2024-10-02 17 -, 2023-10-22 2023-09-20 25 -, 2022-12-04 2022-11-14 44 -, 2021-12-26 2021-12-02 6 -, 2020-12-27 2020-12-07 53 -'],
+      ['eap', 'Médical', 'Chirurgien-dentiste hors grade', '2027-01-10 2026-12-18 80 -, 2025-10-12 2025-09-22 55 -, 2024-10-27 2024-10-02 11 -, 2023-01-22 2022-12-30 97 -, 2021-12-26 2021-12-02 35 -, 2020-12-27 2020-12-07 23 -'],
+      ['eap', 'Médical', 'Médecin grade exceptionnel', '2027-01-10 2026-12-18 645 -, 2025-10-12 2025-09-22 462 -, 2024-10-27 2024-10-02 261 -, 2023-10-22 2023-09-20 220 -, 2022-12-04 2022-11-14 642 -, 2021-12-26 2021-12-02 120 -, 2020-12-27 2020-12-07 1200 -'],
+      ['eap', 'Médical', 'Médecin hors grade', '2027-01-10 2026-12-18 580 -, 2025-10-12 2025-09-22 748 -, 2024-10-27 2024-10-02 30 -, 2023-01-22 2022-12-30 816 -, 2021-12-26 2021-12-02 410 -, 2020-12-27 2020-12-07 380 -'],
+      ['eap', 'Médical', 'Pharmacien grade exceptionnel', '2027-01-10 2026-12-18 40 -, 2025-10-12 2025-09-22 17 -, 2024-10-27 2024-10-02 11 -, 2023-10-22 2023-09-20 20 -, 2022-12-04 2022-11-14 27 -, 2021-12-26 2021-12-02 7 -, 2020-12-27 2020-12-07 49 -'],
+      ['eap', 'Médical', 'Pharmacien hors grade', '2027-01-10 2026-12-18 55 -, 2025-10-12 2025-09-22 42 -, 2024-10-27 2024-10-02 26 -, 2023-01-22 2022-12-30 153 -, 2021-12-26 2021-12-02 24 -, 2020-12-27 2020-12-07 13 -'],
+      ['eap', 'Administratif et technique', 'Adjoint administratif 1er grade', '2026-12-27 2026-12-04 6 -, 2025-11-02 2025-10-14 7 -, 2025-11-02 2025-10-14 1 -, 2024-12-15 2024-11-19 12 -'],
+      ['eap', 'Administratif et technique', 'Adjoint administratif grade principal', '2026-12-27 2026-12-04 1 -, 2025-11-02 2025-10-14 1 -'],
+      ['eap', 'Administratif et technique', 'Adjoint technique 1er grade', '2026-12-27 2026-12-04 76 -, 2025-11-02 2025-10-14 95 -, 2025-11-02 2025-10-14 2 -, 2024-12-15 2024-11-19 154 -'],
+      ['eap', 'Administratif et technique', 'Adjoint technique principal', '2026-12-27 2026-12-04 4 -, 2025-11-02 2025-10-14 4 -, 2024-12-15 2024-11-19 5 -'],
+      ['eap', 'Administratif et technique', 'Administrateur 2e grade', '2026-12-27 2026-12-04 4 -, 2025-11-02 2025-10-14 2 -'],
+      ['eap', 'Paramédical', 'Infirmier auxiliaire de 1er grade', '2026-12-27 2026-12-04 5 -, 2025-12-28 2025-12-09 5 -, 2024-12-01 2024-11-04 8 -, 2023-11-12 2023-10-18 15 -, 2022-11-20 2022-10-27 18 -, 2021-11-28 2021-11-04 20 -, 2020-12-06 2020-11-13 24 -, 2019-12-08 2019-11-15 31 -'],
+      ['eap', 'Paramédical', 'Infirmier auxiliaire de grade principal', '2026-12-27 2026-12-04 21 -, 2025-12-28 2025-12-09 35 -, 2024-12-01 2024-11-04 52 -, 2023-11-12 2023-10-18 94 -, 2022-11-20 2022-10-27 118 -, 2021-11-28 2021-11-04 115 -, 2020-12-06 2020-11-13 115 -, 2019-12-08 2019-11-15 113 -'],
+      ['eap', 'Paramédical', 'Infirmier auxiliaire grade exceptionnel', '2026-12-27 2026-12-04 47 -, 2025-12-28 2025-12-09 24 -, 2024-12-01 2024-11-04 25 -, 2023-11-12 2023-10-18 45 -, 2022-11-20 2022-10-27 47 -, 2021-11-28 2021-11-04 41 -, 2020-12-06 2020-11-13 37 -, 2019-12-08 2019-11-15 41 -'],
+      ['eap', 'Administratif et technique', 'Rédacteur 1er grade', '2026-12-27 2026-12-04 2 -, 2025-11-02 2025-10-14 1 -'],
+      ['eap', 'Administratif et technique', 'Rédacteur 2e grade', '2026-12-27 2026-12-04 1 -, 2025-11-02 2025-10-14 1 -'],
+      ['eap', 'Administratif et technique', 'Technicien 1er grade', '2026-12-27 2026-12-04 38 -, 2025-12-21 2025-12-02 37 -'],
+      ['eap', 'Administratif et technique', 'Technicien 2e grade', '2026-12-27 2026-12-04 51 -, 2025-12-21 2025-12-02 51 -'],
+      ['eap', 'Administratif et technique', 'Technicien 3e grade', '2026-12-27 2026-12-04 24 -, 2025-12-21 2025-12-02 24 -'],
+      ['eap', 'Administratif et technique', 'Architecte grade principal', '2026-12-27 2026-12-02 25 -'],
+      ['eap', 'Administratif et technique', "Ingénieur d'etat grade principal", '2026-12-27 2026-12-02 30 -, 2025-12-28 2025-12-09 40 -'],
+      ['eap', 'Médical', 'Chirurgien-dentiste grade principal', '2026-12-20 2026-11-26 20 -, 2025-12-21 2025-12-02 60 -, 2024-12-29 2024-12-05 20 -, 2023-10-22 2023-09-20 22 -, 2022-12-04 2022-11-14 31 -, 2021-12-26 2021-12-02 15 -, 2020-12-27 2020-12-07 38 -'],
+      ['eap', 'Paramédical', 'Infirmier(e) et technicien(e) de santé grade principal', '2026-12-20 2026-11-26 1301 -, 2025-12-14 2025-11-21 164 -, 2025-12-14 2025-11-21 16 -, 2025-12-14 2025-11-21 1318 -, 2024-12-22 2024-11-26 1704 -, 2023-12-31 2023-12-06 1625 -, 2022-11-13 2022-10-19 421 -, 2021-12-12 2021-11-19 501 -, 2020-12-27 2020-12-07 500 -, 2019-12-29 2019-12-09 397 -'],
+      ['eap', 'Médical', 'Médecin grade principal', '2026-12-20 2026-11-26 550 -, 2025-12-21 2025-12-02 750 -, 2024-12-29 2024-12-05 600 -, 2023-10-22 2023-09-20 642 -, 2022-12-04 2022-11-14 341 -, 2021-12-26 2021-12-02 425 -, 2020-12-27 2020-12-07 540 -'],
+      ['eap', 'Médical', 'Pharmacien grade principal', '2026-12-20 2026-11-26 30 -, 2025-12-21 2025-12-02 45 -, 2024-12-29 2024-12-05 16 -, 2023-10-22 2023-09-20 26 -, 2022-12-04 2022-11-14 18 -, 2021-12-26 2021-12-02 12 -, 2020-12-27 2020-12-07 17 -'],
+      ['eap', 'Paramédical', 'Infirmier auxiliare de deuxieme grade', '2023-11-12 2023-10-18 1 -, 2022-11-20 2022-10-27 1 -, 2021-11-28 2021-11-04 1 -, 2020-12-06 2020-11-13 1 -, 2019-12-08 2019-11-15 2 -'],
+      ['eap', 'Paramédical', 'Infirmier(e) et technicien(e) de santé 1er grade', '2021-12-12 2021-11-19 1 -, 2020-12-27 2020-12-07 2 -, 2019-12-29 2019-12-09 5 -'],
+    ],
+  };
+  /* <<< instantané */
+  /** Lignes d'une table de l'instantané. « - » = inconnu, donc null, jamais 0. */
+  const records = (table, fields) => table.flatMap((x) => x[x.length - 1].split(', ').map((line) => {
+    const cells = line.split(' ').map((v) => (v === '-' ? null : v));
+    const r = Object.fromEntries(fields.map((f, i) => [f, /^(posts|invited|admitted)$/.test(f) && cells[i] !== null ? +cells[i] : cells[i]]));
+    const [kind, corps] = x;
+    const region = kind === 'eap' ? corps : { C: CENTRAL, N: NO_REGION }[r.place] || REGIONS[r.place][0];
+    const { key, label } = classify(x.slice(2, -1).join(' '));
+    return { ...r, kind, corps, region, origin: kind !== 'concours' || r.place === 'N' ? null : r.place === 'C' ? 'central' : 'regional', title: '', gradeKey: key, gradeLabel: label, job: x[2] };
+  }));
+  /** Chiffres relus dans les avis, la plus récente épreuve d'abord. */
+  const FACTS = records(SNAPSHOT.checked, ['session', 'closing', 'posts', 'invited', 'admitted', 'place', 'hidden']).map(({ hidden, ...r }) => ({ ...r, announced: !hidden }))
+    .sort((a, b) => b.session.localeCompare(a.session));
+  const [EXAMS, CONTESTS] = ['eap', 'concours'].map((k) => FACTS.filter((x) => x.kind === k));
+  /** Ce que le site affichait le jour de l'instantané. */
+  const SHOWN = records(SNAPSHOT.shown, ['session', 'publication', 'posts', 'place']);
   /** Regroupe les variantes d'écriture d'un même grade. */
   function classify(rawGrade, rawSpec) {
     // « (N.S) » distingue deux écritures du même grade : on l'ignore. Les libellés tout en capitales sont adoucis.
@@ -814,6 +810,92 @@ const Core = (() => {
    * Examens d'aptitude : l'exercice est l'année de publication. Une épreuve de janvier appartient à l'exercice précédent
    * (avis du 30/12/2022, épreuve du 22/01/2023) ; compter par date d'épreuve créerait une année vide puis une année double.
    */
+  /**
+   * Réunit les trois sources sans compter deux fois la même épreuve. Une épreuve = date, grade et région (ou corps pour un examen).
+   *  1. le site, lu maintenant ;
+   *  2. l'instantané (SHOWN) : les épreuves passées que le site ne montre plus ;
+   *  3. les avis relus (FACTS) : leurs postes l'emportent, et ils ajoutent les épreuves que le site n'annonce pas.
+   * `keep(ligne)` dit quelles lignes peuvent être ajoutées (page d'une seule région ou d'un seul corps) ; null : corriger sans rien ajouter.
+   * Chaque ligne reçoit `source` ('notice' ou 'site'), `fact` (l'avis relu), `sitePosts` (ce que le site affiche, si différent) et `added` ('snapshot' ou 'notice').
+   */
+  function merge(live, keep = () => true, { shown = SHOWN, facts = FACTS, read = SNAPSHOT.read } = {}) {
+    if (!live.length) return [];
+    const kinds = new Set(live.map((r) => r.kind));
+    const vague = (r) => r.kind === 'concours' && (r.region === NO_REGION || r.region === CENTRAL); // une page nationale ne dit pas la région
+    // « Infirmier(e) » ou « Infirmier », « d'état » ou « État » : le même grade.
+    const exam = (r) => `${r.kind}|${r.session}|${r.gradeKey.replace(/\b[de] /g, '')}`;
+    const day = (r) => `${r.kind}|${r.session}|${r.corps}`;
+    const plain = (r) => !PROFS.some((x) => r.gradeKey.startsWith(x[0]));
+    const same = (a, b) => a.region === b.region || (vague(a) && vague(b));
+    const index = (list, key = exam) => { const m = new Map(); for (const r of list) m.set(key(r), [...(m.get(key(r)) || []), r]); return m; };
+    // À venir le jour du relevé : l'épreuve a pu être reportée ou annulée. Seul le site dit si elle a toujours lieu.
+    const old = (r) => keep && kinds.has(r.kind) && r.session <= read && keep(r);
+    const out = live.map((r) => ({ ...r, source: 'site' }));
+
+    let byExam = index(out);
+    const taken = new Set();
+    const olds = shown.filter((a) => kinds.has(a.kind));
+    const byDay = index(out, day);
+    // Du plus sûr au moins sûr : même région et mêmes postes ; même région ; région non précisée d'un côté mais mêmes postes ;
+    // enfin même jour, même région et mêmes postes sous un grade écrit autrement (jamais pour médecin, pharmacien ou dentiste, toujours reconnus).
+    for (const [fits, near] of [[(r, a) => same(r, a) && r.posts === a.posts], [same], [(r, a) => (vague(r) || vague(a)) && r.posts === a.posts],
+      [(r, a) => same(r, a) && r.posts !== null && r.posts === a.posts && plain(r) && plain(a), byDay]]) {
+      for (const a of olds) {
+        if (taken.has(a)) continue;
+        const r = (near ? near.get(day(a)) : byExam.get(exam(a)))?.find((x) => !taken.has(x) && fits(x, a));
+        if (!r) continue;
+        taken.add(a).add(r);
+        r.before = a.posts;
+        if (!r.publication) r.publication = a.publication;
+      }
+    }
+    for (const a of olds) if (!taken.has(a) && old(a)) out.push({ ...a, page: '', href: null, processed: true, source: 'site', added: 'snapshot', before: a.posts });
+
+    byExam = index(out);
+    const factsOf = index(facts);
+    const drop = new Set();
+    for (const f of facts) {
+      if (!kinds.has(f.kind)) continue;
+      const near = (byExam.get(exam(f)) || []).filter((r) => !drop.has(r));
+      let own = near.filter((r) => same(r, f));
+      // La même annonce, publiée aussi sans sa région (Rabat, 26/01/2025). Sûr si cet avis est le seul du jour pour ce grade.
+      const alone = !vague(f) && factsOf.get(exam(f)).length === 1;
+      const twins = alone ? near.filter((r) => vague(r) && !own.includes(r) && (r.posts === null || r.posts === f.posts)) : [];
+      if (!own.length) own = twins.splice(0, 1);
+      twins.forEach((r) => drop.add(r));
+      if (!own.length) {
+        if (old(f)) out.push({ kind: f.kind, corps: f.corps, session: f.session, publication: null, region: f.region, origin: f.origin, title: '', gradeKey: f.gradeKey, gradeLabel: f.gradeLabel,
+          posts: f.posts, page: '', href: null, processed: true, source: 'notice', added: 'notice', fact: f });
+        continue;
+      }
+      own.forEach((r) => { r.fact = f; r.processed = r.processed || f.admitted !== null; });
+      if (vague(own[0]) && !vague(f)) Object.assign(own[0], { region: f.region, origin: f.origin });
+      const site = own.every((r) => r.posts === null) ? null : sum(own.map((r) => r.posts || 0));
+      const before = own.every((r) => r.before === undefined || r.before === null) ? null : sum(own.map((r) => r.before || 0));
+      if (site !== null && before !== null && site !== before && site !== f.posts) continue; // le site a changé depuis la relecture : son nombre est plus récent que l'avis
+      if (site !== f.posts) { // les lignes d'une épreuve partagée n'en font plus qu'une, au nombre de l'avis
+        own[0].sitePosts = site;
+        own[0].posts = f.posts;
+        own.slice(1).forEach((r) => drop.add(r));
+      }
+      own.forEach((r) => { r.source = 'notice'; });
+    }
+    return out.filter((r) => !drop.has(r));
+  }
+  /** Tableaux coupés dont l'instantané contient tout le début : l'historique n'y manque plus. */
+  function openCuts(cuts, live) {
+    return new Set([...cuts].filter((unit) => {
+      const own = live.filter((r) => `${r.region}|${r.corps}` === unit);
+      const first = own.map((r) => r.session).filter(Boolean).sort()[0];
+      return !(own.length && SNAPSHOT.whole.includes(`${own[0].kind}|${own[0].corps}`) && first <= SNAPSHOT.read); // sinon, un trou est possible entre les deux
+    }));
+  }
+  /** D'où viennent les postes d'une liste de lignes. `fixed` : le site et l'avis diffèrent, l'avis est retenu. */
+  function sources(rows) {
+    const of = (f) => { const l = rows.filter(f); return { count: l.length, posts: sum(l.map((r) => r.posts || 0)) }; };
+    return { notice: of((r) => r.source === 'notice'), site: of((r) => r.source !== 'notice'), snapshot: of((r) => r.added === 'snapshot'), unlisted: of((r) => r.added === 'notice'),
+      fixed: rows.filter((r) => r.sitePosts !== undefined && r.sitePosts !== null) };
+  }
   const yearOf = (r) => +((r.kind === 'eap' && r.publication) || r.session || r.publication).slice(0, 4);
   const sum = (a) => a.reduce((x, y) => x + y, 0);
   function median(a) {
@@ -841,13 +923,14 @@ const Core = (() => {
   function fullYears(rows, today, cuts = new Set(), closed = false) {
     const last = +today.slice(0, 4) - (closed ? 0 : 1);
     const all = rows.map(yearOf);
-    const past = all.filter((y) => y <= last);
+    // Une ligne ajoutée ne prouve pas que son année est entière, sauf si l'instantané contient tout l'historique de ce corps.
+    const past = rows.filter((r) => !r.added || SNAPSHOT.whole.includes(`${r.kind}|${r.corps}`)).map(yearOf).filter((y) => y <= last);
     if (!past.length) return [];
     let from = Math.min(...past);
     for (const unit of cuts) {
       const starts = new Map(); // tableau → première année visible
       for (const r of rows) {
-        if (`${r.region}|${r.corps}` !== unit) continue;
+        if (r.added || `${r.region}|${r.corps}` !== unit) continue;
         const k = `${r.page}#${r.table}`;
         starts.set(k, Math.min(starts.get(k) ?? 9999, yearOf(r)));
       }
@@ -982,13 +1065,14 @@ const Core = (() => {
       if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`; // empêche Excel d'exécuter une formule
       return /[";\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
     };
-    const head = ['Session', 'Publication', 'Grade', 'Région', 'Postes', 'Statut', 'Avis', 'Titre', 'Organisateur', 'Date limite'];
+    const head = ['Session', 'Publication', 'Grade', 'Région', 'Postes', 'Statut', 'Avis', 'Titre', 'Organisateur', 'Date limite', 'Source', 'Postes sur le site'];
     const body = rows.map((r) => [r.session, r.publication, r.gradeLabel, r.region, r.posts,
-      STATUS[statusOf(r, today)].label, r.href, r.title, { central: CENTRAL, regional: 'Direction régionale' }[r.origin], closingOf(r)?.date]);
+      STATUS[statusOf(r, today)].label, r.href, r.title, { central: CENTRAL, regional: 'Direction régionale' }[r.origin], closingOf(r)?.date,
+      r.source && `${r.source === 'notice' ? 'Avis vérifié' : 'Site seul'}${r.added === 'snapshot' ? ` (relevé du ${SNAPSHOT.read})` : r.added ? ' (non annoncé sur les pages lues)' : ''}`, r.sitePosts]);
     return '\ufeff' + [head, ...body].map((l) => l.map(esc).join(';')).join('\r\n');
   }
 
-  return { GAP_MAX, CLOSING, CLOSING_READ, closingOf, EAP_NOTICES, sharesOf, EXAMS, CONTESTS, lastResult, admission, tally, RECENT, PROFILES, NO_CORPS, CENTRAL, LINKS, REGION_NAMES: REGIONS.map((x) => x[0]), ROLE_CORPS, nextScreen, related, fullPage, historyCorps, shortTables, fullYears, yearIsClosed, detailOf, hubLinks, originOf, pageKey, fileName, setOrigins, forRole, LADDERS, ladderOf, stepOf, forGrade, inRegions, trend, yearStats, reliability, profileOf, corpsOf, decode, STATUS, NO_REGION, MONTHS, clean, norm, textOf, parseDate, parsePosts,
+  return { GAP_MAX, CLOSING, CLOSING_READ, closingOf, EAP_NOTICES, sharesOf, EXAMS, CONTESTS, lastResult, admission, tally, SNAPSHOT, SHOWN, FACTS, merge, openCuts, sources, RECENT, PROFILES, NO_CORPS, CENTRAL, LINKS, REGION_NAMES: REGIONS.map((x) => x[0]), ROLE_CORPS, nextScreen, related, fullPage, historyCorps, shortTables, fullYears, yearIsClosed, detailOf, hubLinks, originOf, pageKey, fileName, setOrigins, forRole, LADDERS, ladderOf, stepOf, forGrade, inRegions, trend, yearStats, reliability, profileOf, corpsOf, decode, STATUS, NO_REGION, MONTHS, clean, norm, textOf, parseDate, parsePosts,
     findRegion, pageRegion, classify, parseDoc, isPaged, dedupe, statusOf, daysBetween, todayMorocco,
     yearOf, report, toCsv, safeUrl };
 })();
@@ -1146,7 +1230,7 @@ function startApp() {
   if (document.getElementById('drh-stats-host') || !document.body || document.contentType !== 'text/html') return;
 
   const HERE = location.href.split(/[?#]/)[0];
-  const VERSION = '3.5.0';
+  const VERSION = '3.6.0';
   const P = Core.profileOf(HERE); // null hors des rubriques : l'assistant fonctionne quand même, sans rapport
   const T = P && TEXTS[P.id];
   const CACHE = `drh-concours-stats:v3:${P?.id}`;
@@ -1514,16 +1598,31 @@ function startApp() {
     readLater(); // le métier a pu changer pendant la lecture
   }
   /** Tableaux coupés dont l'historique manque encore : leur première année n'est pas sûre. */
-  const cuts = () => new Set(state.short.filter((x) => !state.read.includes(id(x.url))).map((x) => x.unit));
+  const cuts = () => Core.openCuts(new Set(state.short.filter((x) => !state.read.includes(id(x.url))).map((x) => x.unit)), state.rows);
+  /**
+   * Lignes du rapport : le site, complété et corrigé par l'instantané et les avis relus (`Core.merge`). Tous les chiffres de la page partent d'ici.
+   * Une page de région, du niveau central ou d'un seul corps n'est complétée que pour elle-même.
+   */
+  let merged = { from: null };
+  function merge() {
+    if (merged.from === state.rows && merged.scope === state.scope) return merged.rows;
+    const page = state.scope === 'page' && P;
+    const corps = page && Core.historyCorps(HERE);
+    const region = page && isConcours && Core.pageRegion(HERE);
+    const origin = page && isConcours && Core.originOf(HERE, hub);
+    const keep = (r) => (!corps || r.corps === corps) && (region ? r.region === region : !origin || r.origin === origin);
+    merged = { from: state.rows, scope: state.scope, rows: Core.merge(state.rows, keep) };
+    return merged.rows;
+  }
 
   /** Une page de région ou du niveau central a été ouverte exprès : le choix des régions ne la vide pas. */
   const inPlace = (r) => (isConcours && state.scope === 'page' && !!(Core.pageRegion(HERE) || Core.originOf(HERE, hub))) || Core.inRegions(r, state.regions, state.central);
   const inScope = (r) => (!state.region || r.region === state.region) && (!state.view || r.origin === state.view) && inPlace(r);
   /** « Pour votre grade » n'a de sens que là où les lignes portent un grade d'accès, et s'il reste une étape au-dessus. */
-  const mineRows = () => (state.mine?.n && /^(eap|avancement)$/.test(P?.id) ? state.rows.filter((r) => Core.stepOf(r) && Core.forRole(r, state.role) && Core.forGrade(r, state.mine)) : []);
+  const mineRows = () => (state.mine?.n && /^(eap|avancement)$/.test(P?.id) ? merge().filter((r) => Core.stepOf(r) && Core.forRole(r, state.role) && Core.forGrade(r, state.mine)) : []);
   /** Filtre de grade affiché : le choix fait à la main, sinon celui du grade actuel, sinon tout. */
   const gradePick = () => state.grade || (mineRows().length ? 'mine' : 'all');
-  const visible = () => { const g = gradePick(); return state.rows.filter((r) => inScope(r) && Core.forRole(r, state.role)
+  const visible = () => { const g = gradePick(); return merge().filter((r) => inScope(r) && Core.forRole(r, state.role)
     && (g === 'all' || (g === 'mine' ? Core.forGrade(r, state.mine) : r.gradeKey === g))); };
 
   /* ---------- blocs ---------- */
@@ -1539,6 +1638,21 @@ function startApp() {
   const color = (key) => (/^medecin/.test(key) ? 'var(--s1)' : /^pharmacien/.test(key) ? 'var(--s2)' : /^dentiste/.test(key) ? 'var(--s3)'
     : P.posts ? 'var(--s0)' : 'var(--s1)');
 
+  /** Sous un graphique : d'où viennent ses postes. */
+  function sourceLine(rows) {
+    if (!P.posts) return null;
+    const { notice, site } = Core.sources(rows);
+    return `Source : ${!notice.count ? 'site seul, sans contrôle des avis' : !site.count ? 'avis officiels vérifiés' : `avis officiels vérifiés pour ${plural(notice.posts, 'poste')}, site seul pour ${num(site.posts)}`}.`;
+  }
+  /** Ce que l'instantané et les avis changent par rapport à la page du site. */
+  function sourceNote(rows) {
+    if (!P.posts) return null;
+    const { snapshot, unlisted, fixed } = Core.sources(rows);
+    const parts = [fixed.length > 0 && `Quand l'avis et le site diffèrent, l'avis est retenu : ${fixed.slice(0, 3).map((r) => `${r.gradeLabel} du ${frDate(r.session)}, ${num(r.posts)} et non ${num(r.sitePosts)}`).join(' ; ')}${fixed.length > 3 ? ` ; et ${fixed.length - 3} autres` : ''}. `,
+      snapshot.count > 0 && `${plural(snapshot.count, T.one, T.many)} de plus (${plural(snapshot.posts, 'poste')}) ${snapshot.count > 1 ? 'viennent' : 'vient'} du relevé du ${frDate(Core.SNAPSHOT.read)}, car les pages lues ne ${snapshot.count > 1 ? 'les' : 'le'} montrent pas. `,
+      unlisted.count > 0 && `${plural(unlisted.count, T.one, T.many)} (${plural(unlisted.posts, 'poste')}) ${unlisted.count > 1 ? 'figurent' : 'figure'} seulement dans un avis. `].filter(Boolean);
+    return parts.length > 0 && h('p', { class: 'hint' }, parts);
+  }
   /** Un graphique par grade : médecins et pharmaciens n'ont pas la même échelle. */
   function yearChart(g, years, covered) {
     const W = 460, H = 150, top = 22, base = 122;
@@ -1576,7 +1690,7 @@ function startApp() {
         h('svg:text', { x: plot + 6, y: ay + 4, class: 'avgt' }, `moy. ${num(g.perYear)}`));
     }
     svg.append(caps);
-    return h('figure', null, h('figcaption', null, h('span', { class: 'dot', style: `background:${color(g.key)}` }), g.label), svg);
+    return h('figure', null, h('figcaption', null, h('span', { class: 'dot', style: `background:${color(g.key)}` }), g.label), svg, g.rows && sourceLine(g.rows) && h('div', { class: 'hint' }, sourceLine(g.rows)));
   }
 
   function regionBars(list) {
@@ -1694,6 +1808,8 @@ function startApp() {
   /** Une annonce, avec de quoi décider : où, combien de postes, dans combien de temps, quel lien. */
   /** « 352 admis pour 462 postes » */
   const admitted = (x) => `${plural(x.admitted, 'admis', 'admis')} pour ${plural(x.posts, 'poste')}`;
+  /** Nombre affiché par le site quand l'avis en donne un autre, sinon ''. */
+  const onSite = (r) => (r.sitePosts === undefined ? '' : r.sitePosts === null ? 'non indiqué' : num(r.sitePosts));
   function item(r, mixed = false) {
     const last = Core.lastResult(r);
     const X = TEXTS[r.kind];
@@ -1707,7 +1823,7 @@ function startApp() {
       Core.sharesOf(r) && h('div', { class: 'hint' }, `Postes par employeur : ${Core.sharesOf(r)}.`),
       last && h('div', { class: 'hint' }, `Dernier résultat connu (${frDate(last.session)}) : ${admitted(last)}.`),
       h('div', { class: 'meta' }, !listed && chip(r),
-        posts && h('span', null, r.posts === null ? 'postes : ?' : plural(r.posts, 'poste')),
+        posts && h('span', null, r.posts === null ? 'postes : ?' : plural(r.posts, 'poste'), onSite(r) && ` (site : ${onSite(r)})`),
         h('span', null, end && !listed ? `dépôt jusqu'au ${frDate(end.date)}, ${X.date} ${frDate(r.session)}` : `${X.date} ${frDate(r.session)}${r.session > today ? ` (dans ${Core.daysBetween(today, r.session)} j)` : ''}`),
         listed && open(r.listHref, 'Liste des candidats'),
         open(r.href, listed ? 'Avis' : "Ouvrir l'avis"),
@@ -1715,15 +1831,12 @@ function startApp() {
   }
   const closingNote = `Les dates limites viennent des avis et d'emploi-public.ma (relevé du ${frDate(Core.CLOSING_READ)}). Sans date affichée, le statut est une estimation. Seul l'avis fait foi.`;
   /** Concours médicaux : postes, convoqués par poste et admis, par année, région et métier. Le site ne donne que les postes. */
-  function contestResults() {
+  function contestResults(rows) {
     if (!isConcours) return null;
-    const g = gradePick();
-    const here = state.scope === 'page' && (Core.pageRegion(HERE) || (Core.originOf(HERE, hub) === 'central' && Core.CENTRAL)); // page d'une seule région
-    const list = Core.CONTESTS.map((x) => ({ ...x, origin: x.region === Core.CENTRAL ? 'central' : 'regional' }))
-      .filter((x) => inScope(x) && (!here || x.region === here) && Core.forRole(x, state.role) && (g === 'all' || x.gradeKey === g));
+    const list = factsIn(rows);
     if (!list.length) return null;
     const all = Core.tally(list);
-    const hidden = list.filter((x) => !x.announced).length;
+    const hidden = list.filter((x) => x.unlisted).length;
     const rate = (t) => (t.perPost === null ? '—' : `${num(Math.round(t.perPost * 10) / 10)}${t.partialInvited ? '*' : ''}`);
     const got = (t) => (t.admitted === null ? '—' : `${num(t.admitted)} / ${num(t.resultPosts)}${t.partialAdmitted ? '*' : ''}`);
     const by = (title, key, order) => {
@@ -1734,7 +1847,7 @@ function startApp() {
     };
     const several = (key) => new Set(list.map(key)).size > 1;
     const byPosts = (a, b) => b[1].posts - a[1].posts;
-    return [h('h3', null, 'Concours médicaux : convoqués et admis'),
+    return [h('h3', null, 'Concours vérifiés : convoqués et admis'),
       h('p', null, [`${plural(list.length, 'concours', 'concours')}, ${plural(all.posts, 'poste')}`, all.perPost !== null && `, ${rate(all)} convoqué${all.perPost >= 2 ? 's' : ''} par poste`,
         all.admitted !== null && `, ${plural(all.admitted, 'admis', 'admis')} pour ${plural(all.resultPosts, 'poste')} au résultat publié`, '.']),
       by('Année', (x) => x.session.slice(0, 4), (a, b) => b[0].localeCompare(a[0])),
@@ -1744,18 +1857,21 @@ function startApp() {
         h('div', { class: 'scroll' }, h('table', { class: 'exams' },
           h('thead', null, h('tr', null, ['Épreuve', 'Concours', 'Postes', 'Convoqués', 'Admis', 'Date limite'].map((t) => h('th', { scope: 'col' }, t)))),
           h('tbody', null, list.map((x) => h('tr', null, h('th', { scope: 'row' }, frDate(x.session)),
-            h('td', null, `${x.job}, ${x.region}`, !x.announced && h('div', { class: 'hint' }, 'Non annoncé sur le site')),
+            h('td', null, `${x.job}, ${x.region}`, x.unlisted && h('div', { class: 'hint' }, 'Avis seul, absent des pages lues')),
             h('td', null, num(x.posts)), h('td', null, num(x.invited)), h('td', null, num(x.admitted)), h('td', null, frDate(x.closing)))))))),
-      h('p', { class: 'hint' }, [`Médecins, pharmaciens et chirurgiens-dentistes, de mai 2023 à janvier 2027. Chiffres relus un par un dans les avis, les listes et les résultats (relevé du ${frDate(Core.CLOSING_READ)}). Être convoqué n'est pas la même chose que postuler : le nombre de candidatures n'est pas publié. « — » : non publié. `,
+      h('p', { class: 'hint' }, [`${jobsOf(list)} De ${monthOf(list[list.length - 1].session)} à ${monthOf(list[0].session)}. Chiffres relus un par un dans les avis, les listes et les résultats (relevé du ${frDate(Core.CLOSING_READ)}). Être convoqué n'est pas la même chose que postuler : le nombre de candidatures n'est pas publié. « — » : non publié. `,
         (all.partialInvited || all.partialAdmitted) && "* Calculé seulement sur les concours dont le chiffre est publié. ",
-        hidden > 0 && `${plural(hidden, 'concours', 'concours')} de cette liste ${hidden > 1 ? 'figurent' : 'figure'} dans un avis mais ${hidden > 1 ? "n'ont" : "n'a"} pas d'annonce sur le site : les autres totaux du rapport ne ${hidden > 1 ? 'les' : 'le'} comptent pas. `,
+        hidden > 0 && `${plural(hidden, 'concours', 'concours')} de cette liste ${hidden > 1 ? 'figurent' : 'figure'} dans un avis, mais pas dans les pages du site qui ont été lues. `,
         list.some((x) => x.session === '2025-01-26') && "L'épreuve du 26/01/2025 à Rabat était d'abord prévue le 06/10/2024, d'où sa date limite ancienne."])];
   }
+  /** Métiers dont les chiffres ont été relus, et depuis quand. */
+  const jobsOf = (list) => `Métiers vérifiés : ${listOf([...new Set(list.map((x) => x.job))])}.`;
+  const monthOf = (iso) => `${MONTH_NAMES[+iso.slice(5, 7) - 1]} ${iso.slice(0, 4)}`;
+  /** Avis relus des lignes affichées, la plus récente d'abord, avec les postes retenus dans le rapport. */
+  const factsIn = (rows) => [...new Set(rows.filter((r) => r.fact))].map((r) => ({ ...r.fact, posts: r.posts, unlisted: r.added === 'notice' })).sort((a, b) => b.session.localeCompare(a.session));
   /** Admis et postes par épreuve : le site ne donne que les postes, le reste vient des avis et des listes scannés. */
-  function examResults() {
-    if (P.id !== 'eap' || state.region) return null;
-    const g = gradePick();
-    const list = Core.EXAMS.filter((x) => Core.forRole(x, state.role) && (g === 'all' || (g === 'mine' ? Core.forGrade(x, state.mine) : x.gradeKey === g)));
+  function examResults(rows) {
+    const list = P.id === 'eap' ? factsIn(rows) : [];
     const sum = Core.admission(list);
     if (!sum) return null;
     const RECENT_ROWS = 6;
@@ -1766,10 +1882,10 @@ function startApp() {
         h('td', null, x.invited === null ? '—' : num(x.invited)), h('td', null, frDate(x.closing)))))));
     const old = list.slice(RECENT_ROWS);
     return [h('h3', null, 'Admis et postes, examen par examen'),
-      h('p', null, `${admitted(sum)}, soit ${sum.share} %, sur ${plural(sum.exams, 'résultat connu', 'résultats connus')} depuis décembre 2020.`),
+      h('p', null, `${admitted(sum)}, soit ${sum.share} %, sur ${plural(sum.exams, 'résultat connu', 'résultats connus')} depuis ${monthOf(list[list.length - 1].session)}.`),
       grid(list.slice(0, RECENT_ROWS)),
       old.length > 0 && h('details', null, h('summary', null, `Voir ${old.length > 1 ? `les ${old.length} lignes plus anciennes` : 'la ligne plus ancienne'}`), grid(old)),
-      h('p', { class: 'hint' }, `Médecins, pharmaciens et chirurgiens-dentistes seulement. Chiffres relus un par un dans les documents officiels (relevé du ${frDate(Core.CLOSING_READ)}). « ? » : résultat pas encore connu. « — » : liste non publiée. Il y a parfois un peu plus d'admis que de convoqués, car des listes manquent sur le site. Les postes de l'avis peuvent dépasser ceux du site, qui oublie parfois ceux des GST.`)];
+      h('p', { class: 'hint' }, `${jobsOf(list)} Chiffres relus un par un dans les documents officiels (relevé du ${frDate(Core.CLOSING_READ)}). « ? » : résultat pas encore connu. « — » : liste non publiée. Il y a parfois un peu plus d'admis que de convoqués, car des listes manquent sur le site. Les postes de l'avis peuvent dépasser ceux du site, qui oublie parfois ceux des GST.`)];
   }
   /** Le site de la DRH ne montre pas ce que publient les GST : le dire là où la région choisie est concernée. */
   const out = (href, text) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
@@ -1878,8 +1994,9 @@ function startApp() {
   }
 
   function tabNow() {
-    const mine = now.rows.filter(mineOnly);
-    const near = now.rows.filter((r) => isLive(r) && Core.forRole(r, state.role));
+    const read = Core.merge(now.rows, null); // postes de l'avis quand il a été relu
+    const mine = read.filter(mineOnly);
+    const near = read.filter((r) => isLive(r) && Core.forRole(r, state.role));
     const away = near.filter((r) => !Core.inRegions(r, state.regions, state.central)).length; // cachées par le choix des régions
     const other = near.filter((r) => Core.inRegions(r, state.regions, state.central) && !Core.forGrade(r, state.mine)).length; // cachées par le grade
     const order = (r) => (r.session >= today ? r.session : `9${r.session}`);
@@ -1960,7 +2077,7 @@ function startApp() {
   /* ---------- onglets ---------- */
   function tabReport(rows) {
     const cut = cuts();
-    const rep = Core.report(rows, today, state.rows.filter(inScope), !!P.posts, cut);
+    const rep = Core.report(rows, today, merge().filter(inScope), !!P.posts, cut);
     const same = new Set(rows.map((x) => x.corps)); // fraîcheur jugée sur les tableaux du même corps
     const span = rep.years.length ? (rep.years.length > 1 ? `${rep.years[0]}–${rep.years[rep.years.length - 1]}` : `${rep.years[0]} seulement`) : 'aucune année complète';
     const ys = rows.map(Core.yearOf).concat(rep.years);
@@ -1969,11 +2086,11 @@ function startApp() {
     const warn = warnings(rows);
     const rel = Core.reliability({ years: rep.years, today, partial: state.failed.some((f) => !f.at) || state.paged,
       cut: state.rows.some((x) => inScope(x) && same.has(x.corps) && cut.has(`${x.region}|${x.corps}`)),
-      last: state.rows.filter((x) => inScope(x) && same.has(x.corps)).map((x) => x.session || x.publication).filter((x) => x <= today).sort().pop(),
+      last: merge().filter((x) => inScope(x) && same.has(x.corps)).map((x) => x.session || x.publication).filter((x) => x <= today).sort().pop(),
       unreadable: P.posts ? rows.filter((x) => x.posts === null).length / rows.length : 0 });
     // Régions lues, avec des concours, mais aucun pour ce métier : une absence est aussi une information.
     const silent = isConcours && state.scope === 'all' && !state.region
-      ? Core.REGION_NAMES.filter((n) => Core.inRegions({ region: n }, state.regions) && state.rows.some((x) => x.region === n) && !rep.regions.some((x) => x[0] === n)) : [];
+      ? Core.REGION_NAMES.filter((n) => Core.inRegions({ region: n }, state.regions) && merge().some((x) => x.region === n) && !rep.regions.some((x) => x[0] === n)) : [];
     const typical = rep.grades.some((g) => g.years.length >= 3);
     const cols = P.posts
       ? [['Postes', (g) => num(g.total)], [cap(T.many), (g) => num(g.count)], ['Ouverts', (g) => num(g.livePosts)], ['Moy. / an', (g) => num(g.perYear)],
@@ -2006,8 +2123,8 @@ function startApp() {
         h('thead', null, h('tr', null, [T.group, ...cols.map((c) => c[0])].map((t) => h('th', { scope: 'col' }, t)))),
         h('tbody', null, rep.grades.map((g) => h('tr', null, h('th', { scope: 'row' }, g.label), cols.map((c) => h('td', null, c[1](g)))))))),
 
-      examResults(),
-      contestResults(),
+      examResults(rows),
+      contestResults(rows),
 
       h('h3', null, `${P.posts ? 'Postes' : cap(T.many)} par an`),
       h('div', { class: 'charts' }, shown.map((g) => yearChart(g, allYears, g.years || rep.years))),
@@ -2016,6 +2133,7 @@ function startApp() {
         P.posts && rep.grades.length > shown.length && `${shown.length} graphiques affichés sur ${rep.grades.length}. `,
         shown.some((g) => allYears.some((y) => g.byYear.get(y)?.count && !(g.years || rep.years).includes(y))) && '* Année incomplète, exclue de la moyenne. ',
         rep.closed && rep.years.includes(thisYear) && `${thisYear} est comptée : il reste moins de jours que le plus court délai entre publication et épreuve.`]),
+      sourceNote(rows),
 
       monthChart(rows),
       rep.origins.size > 1 && [h('h3', null, 'Postes par organisateur'), regionBars(['central', 'regional'].map((o) => [VIEWS[o], rep.origins.get(o)]))],
@@ -2039,7 +2157,7 @@ function startApp() {
         h('tbody', null, list.map((r) => h('tr', null, h('td', null, frDate(r.session), Core.closingOf(r) && h('div', { class: 'hint' }, `dépôt jusqu'au ${frDate(Core.closingOf(r).date)}`)),
           h('td', null, r.href ? h('a', { href: r.href, target: '_blank', rel: 'noopener' }, r.gradeLabel) : r.gradeLabel,
             r.title && h('div', { class: 'hint' }, r.title)),
-          h('td', null, r.region), P.posts && h('td', null, num(r.posts)), h('td', null, chip(r))))))),
+          h('td', null, r.region), P.posts && h('td', null, num(r.posts), onSite(r) && h('div', { class: 'hint' }, `site : ${onSite(r)}`)), h('td', null, chip(r), P.posts && h('div', { class: 'hint' }, r.source === 'notice' ? 'Avis vérifié' : 'Site seul'))))))),
     ];
   }
 
@@ -2284,8 +2402,8 @@ details{border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin-
     const keepFocus = shadow.activeElement?.dataset?.id;
     const section = onSection();
     const title = section ? T.heading : 'Assistant DRH';
-    const grades = [...new Map(state.rows.filter((r) => inPlace(r) && Core.forRole(r, state.role)).map((r) => [r.gradeKey, `${r.gradeLabel}${Core.stepOf(r) ? `, ${stepText(Core.stepOf(r))}` : ''}`]))].sort((a, b) => a[1].localeCompare(b[1], 'fr'));
-    const regions = [...new Set(state.rows.filter((r) => (!state.view || r.origin === state.view) && inPlace(r) && Core.forRole(r, state.role)).map((r) => r.region))].filter((x) => x !== Core.CENTRAL).sort((a, b) => a.localeCompare(b, 'fr'));
+    const grades = [...new Map(merge().filter((r) => inPlace(r) && Core.forRole(r, state.role)).map((r) => [r.gradeKey, `${r.gradeLabel}${Core.stepOf(r) ? `, ${stepText(Core.stepOf(r))}` : ''}`]))].sort((a, b) => a[1].localeCompare(b[1], 'fr'));
+    const regions = [...new Set(merge().filter((r) => (!state.view || r.origin === state.view) && inPlace(r) && Core.forRole(r, state.role)).map((r) => r.region))].filter((x) => x !== Core.CENTRAL).sort((a, b) => a.localeCompare(b, 'fr'));
     if (!/^(all|mine)$/.test(state.grade) && !grades.some((g) => g[0] === state.grade) || (state.grade === 'mine' && !mineRows().length)) state.grade = '';
     if (state.region && !regions.includes(state.region)) state.region = '';
     const pick = (id, label, val, opts, set) => h('select', { 'data-id': id, 'aria-label': label, onchange: (e) => { set(e.target.value); render(); } },

@@ -1,6 +1,7 @@
 // Test de bout en bout : le vrai script, dans Chromium, sur un site simulé.
 const test = require('node:test');
 const eq = require('node:assert').strict;
+const BARE = require('./bare.js');
 const path = require('node:path');
 const { chromium } = require('playwright');
 const P = require('./pages.js');
@@ -28,7 +29,7 @@ async function open(browser, file, { opts = {}, broken = [], late, role = '' } =
     const real = window.fetch;
     window.fetch = (u, o) => (on && u.includes('Guelmim') ? Promise.resolve({ ok: true, url: to, text: async () => '' }) : real(u, o));
   }, [broken.length > 0, `${BASE}Accueil.aspx`]);
-  await page.addScriptTag({ path: path.join(__dirname, '../drh-concours-stats.user.js') });
+  await page.addScriptTag({ content: BARE });
   if (late) await page.evaluate((html) => setTimeout(() => { document.querySelector('p').outerHTML = html; }, 1500), late);
   return { page, ctx, seen, errors };
 }
