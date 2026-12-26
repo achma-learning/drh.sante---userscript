@@ -4,7 +4,7 @@
 
 **Quick start:** 1. Install [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/) · 2. [Install the script](https://github.com/achma-learning/drh.sante---userscript/raw/main/drh-concours-stats.user.js) · 3. Open [drh.sante.gov.ma](https://drh.sante.gov.ma/Pages/Accueil.aspx) and click "Assistant DRH", bottom right.
 
-![The panel for a doctor: two exams to check now on the left, exam statistics on the right](./docs/preview.png)
+![The panel for a doctor: two exams to check now on the left, exam statistics on the right](./assets/preview.png)
 
 _The panel on sample pages saved on 26 December 2026. The interface is in French, like the site._
 
