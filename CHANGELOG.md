@@ -23,6 +23,21 @@ _Changes since the last version._
 
 ---
 
+## [v3.2.0] — 2026-12-26
+_Checked on saved pages, not yet on the live site._
+
+### Added
+- Real closing dates for the 16 coming ministry contests, copied from emploi-public.ma on 2026-12-26, with a link to the official page of those still open. They are used only when exam date, grade and number of posts all match.
+- Ready-made searches on emploi-public.ma for the chosen profession and region, in the "Liens" tab.
+- Note for the six regions whose health group (GST) recruits on its own: those contests are not on the DRH site.
+- "Date limite" column in the Excel export.
+
+### Fixed
+- A closed contest could show as "Probablement ouvert" — caused by assuming at most 16 days between closing and exam. Over 260 ministry contests the real gap goes from 2 to 38 days, and 43 exceed 16. The limit is now 38.
+- A contest whose closing date had passed disappeared instead of moving to "Dépôt clos, épreuve à venir".
+
+---
+
 ## [v3.1.0] — 2026-12-26
 _Checked on saved pages, not yet on the live site._
 

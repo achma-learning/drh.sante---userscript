@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DRH Santé – Assistant et statistiques
 // @namespace    drh-concours-stats
-// @version      3.1.0
+// @version      3.2.0
 // @description  Assistant pour les professionnels de santé sur le site de la DRH : ce qui est ouvert en ce moment pour votre métier, statistiques par rubrique, accès rapides et guide.
 // @homepageURL  https://github.com/achma-learning/drh.sante---userscript
 // @updateURL    https://raw.githubusercontent.com/achma-learning/drh.sante---userscript/main/drh-concours-stats.user.js
@@ -19,10 +19,40 @@
 const Core = (() => {
   'use strict';
 
-  // Le tableau du site n'affiche PAS la date limite de dépôt : on estime l'urgence.
-  // Écarts « date limite → épreuve » relevés sur des avis de déc. 2026 : 3, 4 et 16 jours.
-  // Sous ce seuil, le dépôt est donc peut-être déjà fermé.
-  const GAP_MAX = 16;
+  // Le tableau du site n'affiche PAS la date limite de dépôt. Sans date connue (CLOSING), on estime l'urgence.
+  // Écart « date limite → épreuve » sur les 260 concours du ministère publiés sur emploi-public.ma (relevé du 26/12/2026) :
+  // de 2 à 38 jours, 9 en médiane. Sous 38 jours, le dépôt est donc peut-être déjà fermé.
+  const GAP_MAX = 38;
+  /**
+   * Dates limites réelles des concours du ministère dont l'épreuve est à venir, copiées depuis emploi-public.ma.
+   * Épreuve, grade (clé de `classify`), postes, date limite, fiche. Les trois premières doivent correspondre exactement :
+   * si le ministère change le nombre de postes ou reporte l'épreuve, la ligne ne s'applique plus et l'estimation reprend.
+   */
+  const CLOSING_READ = '2026-12-26';
+  const CLOSING = [
+    ['2026-12-27', 'medecin1', 8, '2026-12-24'],
+    ['2027-01-03', 'medecin1', 74, '2026-12-18'],
+    ['2027-01-03', 'pharmacien1', 4, '2026-12-18'],
+    ['2027-01-03', 'infirmier e et technicien de sante 1er grade', 439, '2026-12-18'],
+    ['2027-01-03', 'pharmacien1', 10, '2026-12-30', '363392d6-d6e3-4c41-b234-b38d00313907'],
+    ['2027-01-03', 'dentiste1', 6, '2026-12-30', '7048958b-c7fa-4330-8e74-475216893b8b'],
+    ['2027-01-10', 'ingenieur d etat 1er grade', 20, '2026-12-28', '4fe77b06-0d8f-4386-a08a-63f0c7878849'],
+    ['2027-01-10', 'medecin1', 8, '2027-01-04', 'e8ce98e1-ebd7-4f70-8265-26a04f2a1f83'],
+    ['2027-01-10', 'dentiste1', 6, '2027-01-04', 'abbb4a24-0173-4e1c-802d-f41ae285c96d'],
+    ['2027-01-10', 'pharmacien1', 4, '2027-01-04', 'dacacefb-c6ad-4cd9-ace0-551cb1c9143a'],
+    ['2027-01-17', 'administrateur 2eme grade', 100, '2026-12-31', '452b86be-aaab-4f8d-aa06-cf054908b8ca'],
+    ['2027-01-31', 'administrateur 3eme grade', 70, '2027-01-13', 'b69d525c-df85-47d0-b9fc-ed1f3e891f34'],
+    ['2027-02-14', 'technicien 4eme grade', 120, '2027-01-28', '254a4ccc-b3d1-43d0-8b7d-a23d818766b2'],
+    ['2027-02-14', 'adjoint technique 2eme grade', 160, '2027-01-28', '06f2df84-0753-47a3-95b9-4aa040df8c72'],
+    ['2027-03-07', 'technicien 3eme grade', 120, '2027-02-19', '91221b77-0392-49e0-8e6c-b1ca9bb70b9e'],
+    ['2027-03-28', 'technicien 4eme grade', 70, '2027-03-12', 'b174cced-d777-4d29-9597-fd23a4714360'],
+  ];
+  /** Date limite d'une annonce : celle du site s'il en donne une, sinon celle d'emploi-public.ma. null si inconnue. */
+  function closingOf(r) {
+    if (r.deadline) return { date: r.deadline, href: null };
+    const c = r.kind === 'concours' && CLOSING.find((x) => x[0] === r.session && x[1] === r.gradeKey && x[2] === r.posts);
+    return c ? { date: c[3], href: c[4] ? `https://www.emploi-public.ma/fr/concours/details/${c[4]}` : null, read: CLOSING_READ } : null;
+  }
   // Mutations et appels : sans date de clôture affichée, un avis récent reste « à vérifier ».
   const RECENT = 30;
   const DAY = 86400000;
@@ -587,7 +617,8 @@ const Core = (() => {
   function statusOf(r, today) {
     const exam = PROFILES.find((x) => x.id === r.kind)?.posts;
     if (r.processed) return !exam ? 'done' : r.session > today ? 'listed' : 'closed';
-    if (r.deadline) return r.deadline >= today ? 'open' : 'closed';
+    const end = closingOf(r)?.date;
+    if (end) return end >= today ? 'open' : r.session > today ? 'listed' : 'closed';
     if (!r.session) return 'unknown';
     const left = daysBetween(today, r.session);
     if (r.kind === 'avancement') return left > 0 ? 'soon' : 'noresult';
@@ -770,13 +801,13 @@ const Core = (() => {
       if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`; // empêche Excel d'exécuter une formule
       return /[";\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
     };
-    const head = ['Session', 'Publication', 'Grade', 'Région', 'Postes', 'Statut', 'Avis', 'Titre', 'Organisateur'];
+    const head = ['Session', 'Publication', 'Grade', 'Région', 'Postes', 'Statut', 'Avis', 'Titre', 'Organisateur', 'Date limite'];
     const body = rows.map((r) => [r.session, r.publication, r.gradeLabel, r.region, r.posts,
-      STATUS[statusOf(r, today)].label, r.href, r.title, { central: CENTRAL, regional: 'Direction régionale' }[r.origin]]);
+      STATUS[statusOf(r, today)].label, r.href, r.title, { central: CENTRAL, regional: 'Direction régionale' }[r.origin], closingOf(r)?.date]);
     return '\ufeff' + [head, ...body].map((l) => l.map(esc).join(';')).join('\r\n');
   }
 
-  return { GAP_MAX, RECENT, PROFILES, NO_CORPS, CENTRAL, LINKS, REGION_NAMES: REGIONS.map((x) => x[0]), ROLE_CORPS, nextScreen, related, fullPage, historyCorps, shortTables, fullYears, yearIsClosed, detailOf, hubLinks, originOf, pageKey, fileName, setOrigins, forRole, inRegions, trend, yearStats, reliability, profileOf, corpsOf, decode, STATUS, NO_REGION, MONTHS, clean, norm, textOf, parseDate, parsePosts,
+  return { GAP_MAX, CLOSING, CLOSING_READ, closingOf, RECENT, PROFILES, NO_CORPS, CENTRAL, LINKS, REGION_NAMES: REGIONS.map((x) => x[0]), ROLE_CORPS, nextScreen, related, fullPage, historyCorps, shortTables, fullYears, yearIsClosed, detailOf, hubLinks, originOf, pageKey, fileName, setOrigins, forRole, inRegions, trend, yearStats, reliability, profileOf, corpsOf, decode, STATUS, NO_REGION, MONTHS, clean, norm, textOf, parseDate, parsePosts,
     findRegion, pageRegion, classify, parseDoc, isPaged, dedupe, statusOf, daysBetween, todayMorocco,
     yearOf, report, toCsv, safeUrl };
 })();
@@ -872,6 +903,41 @@ const SITES = [
   ['Ministère de la Santé', 'https://www.sante.gov.ma/', 'Site du ministère', []],
 ];
 
+/**
+ * Recherches prêtes sur emploi-public.ma, essayées sur le site le 26/12/2026. On filtre par corps et jamais par mot-clé :
+ * un mot-clé ne trouve rien dans les concours du ministère. `procedure=avis` : seulement les concours au stade de l'annonce.
+ */
+const EP = 'https://www.emploi-public.ma/fr/concours-liste?';
+const EP_CORPS = {
+  medecin: [['médecins, pharmaciens, dentistes', '9911']], pharmacien: [['médecins, pharmaciens, dentistes', '9911']], dentiste: [['médecins, pharmaciens, dentistes', '9911']],
+  infirmier: [['infirmiers et techniciens de santé', '99xx']], technicien: [['techniciens', '9904'], ['adjoints techniques', '9915']],
+  administratif: [['administrateurs', '9913'], ['ingénieurs et architectes', '9917']],
+};
+// Tanger, Fès, Rabat, Casablanca, Marrakech, Oujda, Souss-Massa, puis les GST de Laâyoune et de Souss-Massa.
+const EP_HOSPITALS = [593, 63, 61, 53, 68, 246, 616, 759, 763];
+const EP_REGIONS = { 'Béni Mellal-Khénifra': 1, 'Drâa-Tafilalet': 2, 'Dakhla-Oued Ed-Dahab': 3, 'Fès-Meknès': 4, 'Casablanca-Settat': 5, 'Guelmim-Oued Noun': 6,
+  'Laâyoune-Sakia El Hamra': 7, 'Marrakech-Safi': 8, "L'Oriental": 9, 'Rabat-Salé-Kénitra': 10, 'Souss-Massa': 11, 'Tanger-Tétouan-Al Hoceïma': 12 };
+/** [nom, adresse, précision]. Les hôpitaux restent sans filtre de corps : un avis commun à plusieurs grades n'en porte pas. */
+function epLinks(role, regions = []) {
+  const corps = EP_CORPS[role] || [['tous les métiers', '']];
+  const url = (o, ids = []) => { const q = new URLSearchParams(o); ids.forEach((x) => q.append('establishment[]', x)); q.append('procedure', 'avis'); return EP + q; };
+  const by = (c) => (c ? { corps: c } : {});
+  const one = regions.length === 1 && EP_REGIONS[regions[0]];
+  return [
+    ...corps.map(([n, c]) => [`Ministère : ${n}`, url({ stat: 'service_etat', ...by(c) }, [16]), 'avec la date limite de dépôt']),
+    ...(one ? corps.map(([n, c]) => [`Ministère, ${regions[0]} : ${n}`, url({ stat: 'service_etat', ...by(c), region: one }, [16]), 'postes de cette région']) : []),
+    ['Hôpitaux universitaires et GST', url({ stat: 'etab_publics' }, EP_HOSPITALS), 'concours absents du site de la DRH'],
+    ...(role ? corps.map(([n, c]) => [`Provinces et communes : ${n}`, url({ stat: 'collec', ...by(c) }), 'souvent un poste à la fois']) : []),
+  ];
+}
+/** Régions passées au groupement sanitaire territorial (GST), qui recrute lui-même, et la page où il publie quand on la connaît. */
+const GST = {
+  'Tanger-Tétouan-Al Hoceïma': 'https://gst-tta.ma/appels-a-candidatures/',
+  'Rabat-Salé-Kénitra': 'https://www.gst-rsk.ma/recrutement/',
+  'Fès-Meknès': `${EP}stat=etab_publics&establishment%5B%5D=63`,
+  'Casablanca-Settat': null, 'Souss-Massa': null, 'Laâyoune-Sakia El Hamra': null,
+};
+
 /** Métiers proposés : identifiant → nom, précision. */
 const ROLES = {
   medecin: ['Médecin', 'Généraliste ou spécialiste'],
@@ -888,7 +954,7 @@ function startApp() {
   if (document.getElementById('drh-stats-host') || !document.body || document.contentType !== 'text/html') return;
 
   const HERE = location.href.split(/[?#]/)[0];
-  const VERSION = '3.1.0';
+  const VERSION = '3.2.0';
   const P = Core.profileOf(HERE); // null hors des rubriques : l'assistant fonctionne quand même, sans rapport
   const T = P && TEXTS[P.id];
   const CACHE = `drh-concours-stats:v3:${P?.id}`;
@@ -1415,6 +1481,7 @@ function startApp() {
   function item(r, mixed = false) {
     const X = TEXTS[r.kind];
     const listed = Core.statusOf(r, today) === 'listed';
+    const end = Core.closingOf(r);
     const posts = Core.PROFILES.find((x) => x.id === r.kind).posts;
     const out = (href, text) => href && h('a', { href, target: '_blank', rel: 'noopener' }, text);
     return h('li', null,
@@ -1422,10 +1489,18 @@ function startApp() {
       (mixed || r.title) && h('div', { class: 'hint' }, [mixed && X.short, r.title].filter(Boolean).join(' · ')),
       h('div', { class: 'meta' }, !listed && chip(r),
         posts && h('span', null, r.posts === null ? 'postes : ?' : plural(r.posts, 'poste')),
-        h('span', null, r.deadline && !listed ? `dépôt jusqu'au ${frDate(r.deadline)}` : `${X.date} ${frDate(r.session)}${r.session > today ? ` (dans ${Core.daysBetween(today, r.session)} j)` : ''}`),
+        h('span', null, end && !listed ? `dépôt jusqu'au ${frDate(end.date)}, ${X.date} ${frDate(r.session)}` : `${X.date} ${frDate(r.session)}${r.session > today ? ` (dans ${Core.daysBetween(today, r.session)} j)` : ''}`),
         listed && out(r.listHref, 'Liste des candidats'),
-        out(r.href, listed ? 'Avis' : "Ouvrir l'avis")));
+        out(r.href, listed ? 'Avis' : "Ouvrir l'avis"),
+        !listed && out(end?.href, 'Fiche emploi-public.ma')));
   }
+  const closingNote = `Les dates limites viennent d'emploi-public.ma (relevé du ${frDate(Core.CLOSING_READ)}). Sans date affichée, le statut est une estimation. Seul l'avis fait foi.`;
+  /** Le site de la DRH ne montre pas les concours des GST : le dire là où la région choisie est concernée. */
+  const gstNote = () => {
+    const names = Object.keys(GST).filter((n) => Core.inRegions({ region: n }, state.regions));
+    return names.length > 0 && h('p', { class: 'hint' }, `Dans ${names.length > 1 ? 'ces régions' : 'cette région'}, le groupement sanitaire (GST) recrute aussi lui-même, et ses concours ne sont pas sur ce site : `,
+      names.map((n, i) => [i > 0 && ', ', GST[n] ? h('a', { href: GST[n], target: '_blank', rel: 'noopener noreferrer' }, n) : n]), '.');
+  };
 
   /* ---------- assistant : ce qui est d'actualité, toutes rubriques confondues ---------- */
   const NOW_KEY = 'drh-concours-stats:now:v3';
@@ -1534,11 +1609,12 @@ function startApp() {
       live.length > 0 && [h('h3', null, 'À vérifier maintenant'),
         h('ul', { class: 'live' }, live.slice(0, MAX).map((r) => item(r, true))),
         live.length > MAX && h('details', null, h('summary', null, `Voir les ${live.length - MAX} autres`), h('ul', { class: 'live' }, live.slice(MAX).map((r) => item(r, true)))),
-        h('p', { class: 'hint' }, "Le site n'affiche pas la date limite de dépôt : elle est dans l'avis, et seul l'avis fait foi.")],
+        h('p', { class: 'hint' }, closingNote)],
+      gstNote(),
       listed.length > 0 && h('details', null, h('summary', null, `Dépôt clos, épreuve à venir (${listed.length})`), h('ul', { class: 'live' }, listed.map((r) => item(r, true)))),
       h('h3', null, 'Accès rapide'),
       h('div', { class: 'quick' }, [DRH_LINKS[0], DRH_LINKS[1]].map(([n, x]) => h('a', { class: 'btn', href: pageUrl(x) }, n)),
-        sites().slice(0, 3).map(([n, u]) => h('a', { class: 'btn', href: u, target: '_blank', rel: 'noopener noreferrer' }, n)),
+        [epLinks(state.role, state.regions)[0], ...sites().filter((x) => x[0] !== 'Emploi public').slice(0, 2)].map(([n, u], i) => h('a', { class: 'btn', href: u, target: '_blank', rel: 'noopener noreferrer' }, i ? n : 'Emploi public, votre métier')),
         h('button', { onclick: () => goTab('links') }, 'Tous les liens')),
       h('h3', null, 'Les cinq rubriques'),
       h('div', { class: 'cards' }, Core.PROFILES.map((p) => {
@@ -1571,6 +1647,10 @@ function startApp() {
           h('ul', { class: 'links' }, p.now.slice(1).map((x) => row(pageUrl(x), Core.pageRegion(pageUrl(x)))))])),
       h('h3', null, 'Autres pages de la DRH'),
       h('ul', { class: 'links' }, DRH_LINKS.map(([n, x, note]) => row(pageUrl(x), n, note))),
+      h('h3', null, 'Chercher sur emploi-public.ma'),
+      h('ul', { class: 'links' }, epLinks(state.role, state.regions).map(([n, u, note]) => row(u, n, note, true))),
+      h('p', { class: 'hint' }, 'Sur ce site, choisissez le corps plutôt que d\'écrire un mot-clé : un mot-clé ne trouve rien dans les concours du ministère.'),
+      gstNote(),
       h('h3', null, 'Sites officiels utiles'),
       h('ul', { class: 'links' }, sites().map(([n, u, note]) => row(u, n, note, true))),
     ];
@@ -1614,8 +1694,9 @@ function startApp() {
       h('h3', null, T.live),
       rep.live.length
         ? [h('ul', { class: 'live' }, rep.live.map((r) => item(r))),
-        rep.live.some((r) => !r.deadline) && h('p', { class: 'hint' }, T.hint)]
+        isConcours ? h('p', { class: 'hint' }, closingNote) : rep.live.some((r) => !r.deadline) && h('p', { class: 'hint' }, T.hint)]
         : h('p', { class: 'hint' }, T.none),
+      isConcours && gstNote(),
       rep.listed.length > 0 && [h('h3', null, 'Dépôt clos, épreuve à venir'),
         h('ul', { class: 'live' }, rep.listed.map((r) => item(r)))],
 
@@ -1682,10 +1763,10 @@ function startApp() {
   function tabGuide() {
     const statuses = P ? T.statuses : ['open', 'likely', 'check', 'listed', 'soon'];
     const meaning = {
-      open: "Une date limite est affichée et n'est pas dépassée.",
-      likely: `Date prévue dans plus de ${Core.GAP_MAX} jours, sans date limite affichée.`,
+      open: "La date limite est connue et n'est pas dépassée.",
+      likely: `Date prévue dans plus de ${Core.GAP_MAX} jours, sans date limite connue.`,
       check: `Date prévue dans ${Core.GAP_MAX} jours au plus${P?.posts ? '' : `, ou avis de moins de ${Core.RECENT} jours`} : le dépôt est peut-être déjà fermé.`,
-      listed: "La liste des candidats est publiée avant l'épreuve : le dépôt est terminé.",
+      listed: "La date limite est passée ou la liste des candidats est publiée : le dépôt est terminé, l'épreuve n'a pas eu lieu.",
       closed: 'Épreuve passée ou date limite dépassée.',
       soon: "La commission ne s'est pas encore réunie.",
       done: 'Le site affiche une liste de participants ou un résultat.',
