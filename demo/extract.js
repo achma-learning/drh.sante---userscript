@@ -14,6 +14,8 @@ const PAGES = { Concours_Ex_C: 'Concours_Ex_C', 'ConcoursRegion/Dakhla-Oued-Ed-D
     const html = fs.readFileSync(path.join(__dirname, '../test/fixtures', `${file}.html`), 'utf8').replace(/<script[\s\S]*?<\/script>/gi, '');
     out[name] = await page.evaluate((h) => {
       const d = new DOMParser().parseFromString(h, 'text/html');
+      // « 720<br>30 TTA » doit rester « 720 30 TTA », pas « 72030 TTA ».
+      d.querySelectorAll('td br, td p, td div, th br').forEach((x) => x.before(' '));
       const c = (e) => (e?.textContent || '').replace(/[\u200b\s]+/g, ' ').trim();
       const res = [];
       for (const t of d.querySelectorAll('table')) {

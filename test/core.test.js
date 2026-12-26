@@ -155,3 +155,13 @@ test('année en cours : comptée seulement quand elle ne peut plus changer', () 
   eq.deepEqual(C.report(r, '2026-12-26').years, [2026]);
   eq.deepEqual(C.report(r, '2026-12-01').years, []);
 });
+
+test('la démo a les mêmes totaux que les pages réelles', () => {
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '../demo/data.js'), 'utf8');
+  const REAL = new Function(`${src}; return REAL;`)();
+  const total = (page) => REAL[page].flatMap((t) => t.rows).reduce((sum, r) => sum + C.parsePosts(r[4]), 0);
+  eq.equal(total('Concours_Ex_C'), 2475);
+  eq.equal(total('ConcoursRegion/Dakhla-Oued-Ed-Dahab'), 606);
+  eq.equal(total('EAP_D'), 5308); // « 720 30 TTA » collé en « 72030 » donnait 75 000 postes de trop
+  eq.equal(total('EAP_D_Medical'), 11762);
+});
