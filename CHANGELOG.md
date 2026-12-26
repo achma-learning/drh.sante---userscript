@@ -17,6 +17,30 @@ _Changes since the last version._
 
 ---
 
+## [v3.1.0] — 2026-12-26
+_Checked on saved pages, not yet on the live site._
+
+### Added
+- "Régions" setting: tick one or several, with or without the central administration. It filters the notices, the button's count, the report and the data, and says how many notices it hides. `(50616dc)`
+- Diagnostic text in the Guide tab: pages read, failures and settings, to send when something is missing. `(50616dc)`
+
+### Fixed
+- Report totals dropped when a page of the site failed — caused by dropping that page's rows. Its last good copy is now used, with its date. ✅ verified (50616dc): 80 of 80 tests pass. `(50616dc)`
+
+---
+
+## 2026-12-26 — archive and search page
+
+### Added
+- `docs/`: snapshot of the site on 2026-12-26, 583 announcements and 2,382 document links from 34 pages, so nothing is lost if the site removes them. `(07ce068)`
+- `index.html`: search page over the archive, in French, ready for GitHub Pages. `(07ce068)`
+- `tools/backup.js` copies the documents and records broken links. Lists of people are never copied into this public repository. `(07ce068)`
+
+### Changed
+- The README image moved from `docs/` to `assets/`, because `docs/` is now the archive. `(07ce068)`
+
+---
+
 ## 2026-12-26 — tests, demo and project docs
 
 ### Added
@@ -62,4 +86,4 @@ _First version stored in this repository; no tag yet. "Changed" and "Fixed" comp
 
 ---
 
-[Unreleased]: https://github.com/achma-learning/drh.sante---userscript/compare/4f3ad05...HEAD
+[Unreleased]: https://github.com/achma-learning/drh.sante---userscript/compare/50616dc...HEAD

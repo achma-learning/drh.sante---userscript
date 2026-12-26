@@ -12,7 +12,9 @@ _The panel on sample pages saved on 26 December 2026. The interface is in French
 
 The official site announces contests, promotion exams, transfers and management posts on about 70 separate pages, and its tables never show when applications close. This userscript reads those pages for you and sorts them for your profession: doctor, pharmacist, nurse or health technician, technician, dentist, administrative staff.
 
-It runs in your browser, on that site only. It has no account, no server and no dependency, and it sends nothing anywhere. Your profession stays in your browser.
+It runs in your browser, on that site only. It has no account, no server and no dependency, and it sends nothing anywhere. Your profession and regions stay in your browser.
+
+This repository also keeps an [archive](./docs/README.md) of what the site published, because old pages disappear and links break. `index.html` is a page to search it.
 
 It is an independent project, not an official ministry tool. **Only the official notice is authoritative.**
 
@@ -54,6 +56,8 @@ Dépôt clos, épreuve à venir : 1 annonce, 74 postes.
 
 So two exams need a quick look at their notice, and one contest no longer takes applications, because its candidate list is already out.
 
+"Régions", next to your profession, keeps only the regions you tick. National exams and transfers always stay.
+
 The other tabs:
 
 - **Rapport** — posts per year and per grade, a typical year, a trend when there is one, and how far to trust the numbers. Only on contest, exam, transfer, promotion and management pages.
@@ -65,9 +69,9 @@ The other tabs:
 
 ## What's new
 
-**v3.0.0** — the assistant: what is open now for your profession, across the whole site. [Full changelog →](./CHANGELOG.md)
+**v3.1.0** — choose your regions, keep the last good reading when the site fails, and copy a diagnostic. [Full changelog →](./CHANGELOG.md)
 
-It has been tested on saved copies of the site's pages, and not yet on the live site. If a page shows "Aucun tableau reconnu", use "Copier le diagnostic" and [open an issue](https://github.com/achma-learning/drh.sante---userscript/issues).
+It has been tested on saved copies of the site's pages, and not yet on the live site. If a page shows "Aucun tableau reconnu", or something is missing, use "Copier le diagnostic" (Guide tab) and [open an issue](https://github.com/achma-learning/drh.sante---userscript/issues).
 
 ## Why I built this
 
@@ -79,6 +83,7 @@ _No license chosen yet._
 
 ## See also
 
+- [`docs/README.md`](./docs/README.md) — what the archive holds and how to add a day
 - [`CONTEXT.md`](./CONTEXT.md) — for AI assistants joining the project
 - [`CHANGELOG.md`](./CHANGELOG.md) — what shipped when
 - [`TRAJECTORY.md`](./TRAJECTORY.md) — the final goal and the to-do list
