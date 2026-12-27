@@ -10,10 +10,11 @@ const END = '  /* <<< instantané */\n';
 const CHECKED = { 'faits-medicaux.csv': 'Médical', 'faits-paramedicaux.csv': 'Paramédical', 'faits-administratifs.csv': 'Administratif et technique' };
 const KINDS = { Concours: 'concours', "Examens d'aptitude": 'eap' };
 /**
- * Historiques que l'instantané contient en entier : leur première année peut entrer dans une moyenne. Pas les concours : ceux des pages de région
- * antérieurs à fin 2024 n'y sont pas tous. Pas les examens administratifs : liste coupée (voir « Not captured » dans STATS.md).
+ * Historiques que l'instantané contient en entier, avec leur première année complète : elle peut entrer dans une moyenne.
+ * Concours paramédicaux : ils commencent le 02/10/2022, donc 2022 n'a que trois mois. Pas les concours médicaux ni les examens administratifs :
+ * une de leurs listes est coupée (voir « Not captured » et les années marquées * dans STATS.md).
  */
-const WHOLE = ['eap|Médical', 'eap|Paramédical'];
+const WHOLE = { 'eap|Médical': 2020, 'eap|Paramédical': 2019, 'concours|Paramédical': 2023 };
 
 function parse(text) {
   const [head, ...lines] = text.replace(/^\ufeff/, '').trim().split(/\r?\n/)
@@ -43,7 +44,7 @@ function block(regions) {
   const shown = parse(read('annonces.csv')).filter((r) => KINDS[r.rubrique]).map((r) => [[KINDS[r.rubrique], r.corps, r.grade], r.session, r.publication, r.postes, place(r.region)]);
   return `${START}  const SNAPSHOT = {
     read: '${day}',
-    whole: [${WHOLE.map((x) => `'${x}'`).join(', ')}],
+    whole: { ${Object.entries(WHOLE).map(([k, y]) => `'${k}': ${y}`).join(', ')} }, // historiques entiers : première année complète
     // Relu dans les avis, listes et résultats : épreuve, date limite, postes, convoqués, admis, région, « x » si le site ne l'annonçait pas.
     checked: [
 ${table(checked)}    ],

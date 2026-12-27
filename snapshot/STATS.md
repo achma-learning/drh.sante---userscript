@@ -2,8 +2,8 @@
 
 _Generated from the private archive with its `tools/export.js`. Don't edit by hand._
 
-- **583** announcements: Concours 279 · Examens d'aptitude 130 · Mutations 30 · Avancement au choix 64 · Postes de responsabilité 80
-- **2,382** documents linked: 512 without names (notices, forms, calendars, open posts), 1,870 that contain or may contain names (candidate lists, results)
+- **872** announcements: Concours 568 · Examens d'aptitude 130 · Mutations 30 · Avancement au choix 64 · Postes de responsabilité 80
+- **4,011** documents linked: 822 without names (notices, forms, calendars, open posts), 3,189 that contain or may contain names (candidate lists, results)
 
 ## Possibly open on 2026-12-26
 
@@ -36,33 +36,35 @@ By exam date. `*` = the year may be incomplete, so it is left out of the typical
 
 ### Paramédical
 
-| Grade | 2022* | 2023 | 2024 | 2025 | 2026 | 2027* | Typical year |
+| Grade | 2022* | 2023 | 2024 | 2025 | 2026* | 2027* | Typical year |
 |---|--:|--:|--:|--:|--:|--:|--:|
-| Infirmier(e) et Technicien de Santé 1er grade | 2,971 | 3,241 | 3,056 | 4,225 | 5,361 | 439 | 3,733 |
+| Infirmier(e) et Technicien de Santé 1er grade | 2,971 | 3,241 | 3,056 | 4,225 | 5,361 | 439 | 3,241 |
 
 ### Administratif et technique
 
-| Grade | 2023* | 2024* | 2025* | 2026 | 2027* | Typical year |
-|---|--:|--:|--:|--:|--:|--:|
-| Adjoint Technique 2e grade | 0 | 2 | 698 | 559 | 160 | — |
-| Technicien 4e grade | 4 | 0 | 254 | 452 | 190 | — |
-| Technicien 3e grade | 10 | 8 | 155 | 66 | 120 | — |
-| Administrateur 2e grade | 0 | 0 | 129 | 60 | 100 | — |
-| Professeurs Assistants | 0 | 0 | 200 | 0 | 0 | — |
-| Administrateur 3e grade | 0 | 0 | 10 | 0 | 70 | — |
-| Ingenieur d'etat 1er grade | 0 | 2 | 12 | 0 | 20 | — |
-| Adjoint Technique 3e grade | 19 | 0 | 0 | 0 | 0 | — |
-| Architecte 1er grade | 2 | 1 | 2 | 0 | 0 | — |
-| Total | 35 | 13 | 1,460 | 1,137 | 660 | — |
+| Grade | 2022* | 2023* | 2024* | 2025* | 2026* | 2027* | Typical year |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| Adjoint Technique 2e grade | 0 | 652 | 147 | 698 | 559 | 160 | — |
+| Technicien 4e grade | 93 | 374 | 206 | 254 | 452 | 190 | — |
+| Technicien 3e grade | 166 | 322 | 378 | 155 | 66 | 120 | — |
+| Administrateur 2e grade Total | 98 | 249 | 522 | 0 | 0 | 0 | — |
+| Professeurs Assistants | 30 | 350 | 220 | 200 | 0 | 0 | — |
+| Administrateur 3e grade Total | 5 | 373 | 352 | 0 | 0 | 0 | — |
+| Adjoint Technique 3e grade | 23 | 419 | 0 | 0 | 0 | 0 | — |
+| Administrateur 2e grade | 0 | 0 | 0 | 129 | 60 | 100 | — |
+| Ingenieur d'etat 1er grade | 10 | 19 | 42 | 16 | 0 | 20 | — |
+| Administrateur 3e grade | 0 | 0 | 0 | 10 | 0 | 70 | — |
+| Architecte 1er grade | 1 | 11 | 9 | 2 | 0 | 0 | — |
+| Total | 426 | 2,769 | 1,876 | 1,464 | 1,137 | 660 | — |
 
 ### Médical
 
-| Grade | 2023* | 2024* | 2025 | 2026 | 2027* | Typical year |
-|---|--:|--:|--:|--:|--:|--:|
-| Médecin 1er grade | 0 | 55 | 794 | 556 | 82 | — |
-| Pharmacien 1er grade | 30 | 9 | 26 | 15 | 18 | — |
-| Chirurgien-dentiste 1er grade | 0 | 8 | 38 | 11 | 12 | — |
-| Total | 30 | 72 | 858 | 582 | 112 | — |
+| Grade | 2022* | 2023* | 2024* | 2025 | 2026* | 2027* | Typical year |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| Médecin 1er grade | 155 | 733 | 607 | 824 | 556 | 82 | — |
+| Pharmacien 1er grade | 17 | 110 | 39 | 54 | 22 | 18 | — |
+| Chirurgien-dentiste 1er grade | 11 | 43 | 33 | 55 | 15 | 12 | — |
+| Total | 183 | 886 | 679 | 933 | 593 | 112 | — |
 
 ## Promotion exams: posts per year
 
@@ -119,20 +121,19 @@ All years on the site together. The regions don't have the same history, so this
 
 | Region | Contests | Médical | Paramédical | Administratif et technique |
 |---|--:|--:|--:|--:|
-| Drâa-Tafilalet | 36 | 301 | 2,702 | 189 |
-| Dakhla-Oued Ed-Dahab | 32 | 38 | 496 | 72 |
-| L'Oriental | 29 | 299 | 1,974 | 170 |
-| Béni Mellal-Khénifra | 28 | 136 | 2,298 | 101 |
-| Fès-Meknès | 25 | 111 | 1,551 | 137 |
-| Guelmim-Oued Noun | 20 | 44 | 912 | 51 |
-| Administration centrale | 19 | 118 | 1,257 | 1,100 |
-| Marrakech-Safi | 16 | 115 | 2,153 | 70 |
-| Souss-Massa | 16 | 138 | 1,707 | 98 |
-| Rabat-Salé-Kénitra | 15 | 81 | 1,010 | 163 |
-| Laâyoune-Sakia El Hamra | 13 | 31 | 828 | 12 |
-| Casablanca-Settat | 10 | 120 | 1,075 | 140 |
-| Région non précisée | 10 | 30 | 0 | 950 |
-| Tanger-Tétouan-Al Hoceïma | 10 | 92 | 1,330 | 52 |
+| Drâa-Tafilalet | 87 | 649 | 2,702 | 533 |
+| Béni Mellal-Khénifra | 68 | 396 | 2,298 | 458 |
+| Administration centrale | 65 | 118 | 1,257 | 5,067 |
+| Fès-Meknès | 57 | 280 | 1,551 | 327 |
+| Tanger-Tétouan-Al Hoceïma | 48 | 434 | 1,330 | 347 |
+| Dakhla-Oued Ed-Dahab | 36 | 49 | 496 | 72 |
+| L'Oriental | 32 | 339 | 1,974 | 170 |
+| Guelmim-Oued Noun | 31 | 69 | 912 | 129 |
+| Souss-Massa | 30 | 244 | 1,707 | 165 |
+| Laâyoune-Sakia El Hamra | 30 | 79 | 828 | 126 |
+| Marrakech-Safi | 29 | 170 | 2,153 | 275 |
+| Casablanca-Settat | 29 | 290 | 1,075 | 356 |
+| Rabat-Salé-Kénitra | 26 | 269 | 1,010 | 307 |
 
 ## Not captured
 
@@ -141,6 +142,7 @@ These lists continue on a next screen that could not be read. Older announcement
 - `AC_D`: nothing before 2020-09-16
 - `AC_D_Admin`: nothing before 2024-09-25
 - `AC_D_Paramedical`: nothing before 2018-07-09
+- `ConcoursRegion.Concours_Ex_D_Medical_D_DT`: nothing before 2023-02-05
 - `Concours_Ex_D_Adminstratif_D`: nothing before 2025-02-16
 - `Concours_Ex_D_Medical_D`: nothing before 2024-11-03
 - `EAP_D_D`: nothing before 2024-12-15

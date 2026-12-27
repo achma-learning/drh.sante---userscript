@@ -23,6 +23,26 @@ _Changes since the last version._
 
 ---
 
+## [v3.7.0] — 2026-12-27
+_Checked on saved pages, not yet on the live site._
+
+### Added
+- Nurses and health technicians: 88 contests and 72 exam results checked in the official documents, shown like the medical ones: posts, people invited, people admitted and closing dates, by year, grade and region.
+- Contest posts for nurses: 2,971 in 2022, 3,241 in 2023, 3,056 in 2024, 4,225 in 2025, 5,361 in 2026, 439 in January 2027. The contests start in October 2022, so 2022 is not used in the average.
+- The nurses' exam to grade principal has a detail by profession: nurses, midwives, technicians, rehabilitation, social assistants.
+- A coming exam shows the closing date of its notice, as long as the site still shows the same posts.
+
+### Changed
+- Four medical contests of October 2022 (Béni Mellal, Fès, Tanger, Casablanca: 11 rows, 183 posts) look cancelled and held again in early 2023. They are marked "À vérifier", stay visible in the data, and are left out of every total.
+- The snapshot now holds the older contests of the 12 region pages. Medical contests: 886 posts in 2023 and 679 in 2024, mostly from the site alone.
+
+### Fixed
+- An exam that the site splits into several rows, one per employer, counts its invited and admitted people once.
+- A grade spelled differently on the site ("auxiliare", "de 1er grade", "Infirmier(e)") finds its notice.
+- A result just under 100 % is no longer rounded up to 100 %.
+
+---
+
 ## [v3.6.0] — 2026-12-26
 _Checked on saved pages, not yet on the live site._
 

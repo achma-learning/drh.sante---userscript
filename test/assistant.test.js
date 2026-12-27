@@ -205,7 +205,7 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       eq.equal(await p.evaluate(() => localStorage.getItem('drh-concours-stats:grade')), '0');
       eq.deepEqual(p.errors, []);
     }),
-    t.test('concours médicaux : par année, région et métier, selon les choix', async () => {
+    t.test('concours vérifiés : par année, région et métier, selon les choix', async () => {
       const p = await start('Concours_Ex_C', { role: 'medecin', hash: '#drh-stats' });
       await settled(p);
       const grid = (i) => p.locator('.contests').nth(i).locator('tbody tr').evaluateAll((l) => l.map((tr) => [...tr.cells].map((c) => c.textContent.replace(/[\u202f\u00a0]/g, ' ')).join(' | ')));
@@ -218,14 +218,14 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       await long(p, 'concours-medecin');
       await p.locator('details summary', { hasText: 'un par un' }).click();
       const fes = await list.filter({ hasText: '03/11/2024' }).innerText();
-      eq.ok(/Avis seul, absent des pages lues[\s\S]*30\s+—\s+—\s+01\/11\/2024/.test(fes), fes);
+      eq.ok(/30\s+—\s+—\s+01\/11\/2024/.test(fes) && !/Avis seul/.test(fes), fes);
       eq.ok(/\s0\s+—\s/.test(await list.filter({ hasText: '08/03/2026' }).innerText()), 'personne convoqué = 0, admis = inconnu');
       await long(p, 'concours-liste');
       await p.locator('select[data-id=region]').selectOption('Dakhla-Oued Ed-Dahab');
       eq.equal(await p.locator('.contests').count(), 1, 'une région choisie : seulement par année');
       eq.ok((await p.locator('details table.exams tbody tr').allTextContents()).every((x) => x.includes('Dakhla')));
       eq.deepEqual(p.errors, []);
-      // La page d'une région ne montre que cette région ; un infirmier ne voit pas ces chiffres.
+      // La page d'une région ne montre que cette région ; un infirmier voit ceux des infirmiers.
       const d = await start('ConcoursRegion/Dakhla-Oued-Ed-Dahab', { role: '', hash: '#drh-stats' });
       await settled(d);
       eq.ok((await d.locator('details table.exams tbody tr').allTextContents()).every((x) => x.includes('Dakhla')));
@@ -233,12 +233,44 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       eq.deepEqual(d.errors, []);
       const n = await start('ConcoursRegion/Dakhla-Oued-Ed-Dahab', { role: 'infirmier', hash: '#drh-stats' });
       await settled(n);
-      eq.equal(await n.locator('.contests').count(), 0);
+      eq.equal(await n.locator('.contests').count(), 1);
+      eq.ok((await n.locator('details table.exams tbody tr').allTextContents()).every((x) => x.includes('Infirmier et technicien de santé, Dakhla')));
       const mob = await start('ConcoursRegion/Dakhla-Oued-Ed-Dahab', { role: '', hash: '#drh-stats', opts: { viewport: { width: 375, height: 760 } } });
       await settled(mob);
       await mob.locator('details summary', { hasText: 'un par un' }).click();
       eq.ok(await fits(mob), 'mobile');
       await long(mob, 'concours-mobile');
+    }),
+    t.test('infirmiers : concours et examens vérifiés, octobre 2022 à vérifier pour les médecins', async () => {
+      const read = async (role) => {
+        const p = await start('Concours_Ex_C', { role, hash: '#drh-stats' });
+        await settled(p);
+        await p.getByRole('button', { name: 'Lire tous les concours' }).click();
+        await p.waitForFunction(() => /régions sur 12/.test(document.getElementById('drh-stats-host').shadowRoot.querySelector('[aria-live]').textContent));
+        return p;
+      };
+      const flat = async (p) => (await p.locator('main').innerText()).replace(/[\u202f\u00a0]/g, ' ');
+      const p = await read('infirmier');
+      const main = await flat(p);
+      eq.deepEqual((await p.locator('.contests').first().locator('tbody tr').allInnerTexts()).map((x) => x.replace(/[\u202f\u00a0]/g, ' ').split('\t').join(' | ')), [
+        '2027 | 1 | 439 | 4,9 | —', '2026 | 14 | 5 361 | 4,3 | 5 337 / 5 361', '2025 | 19 | 4 225 | 4,1 | 4 155 / 4 225',
+        '2024 | 16 | 3 056 | 1,8 | 2 712 / 3 056', '2023 | 25 | 3 241 | 1,2 | 2 507 / 3 241', '2022 | 13 | 2 971 | 1,2 | 2 355 / 2 971']);
+      for (const s of ['19 293', "D'octobre 2022 à janvier 2027", 'Source : avis officiels vérifiés.']) eq.ok(main.includes(s), s);
+      eq.ok(!main.includes('À vérifier :') && !main.includes('à Rabat était'), main);
+      await long(p, 'concours-infirmier');
+      const m = await read('medecin');
+      const note = await flat(m);
+      eq.ok(note.includes("À vérifier : 4 concours (155 postes) d'octobre 2022") && note.includes('non comptés dans les totaux'), note);
+      eq.ok(!(await m.locator('.contests').first().innerText()).includes('2022'));
+      await long(m, 'concours-medecin');
+      await m.getByRole('tab', { name: 'Données' }).click();
+      eq.equal(await m.locator('.data tbody tr', { hasText: 'sans doute annulé, non compté' }).count(), 4);
+      eq.deepEqual([...p.errors, ...m.errors], []);
+      const mob = await start('EAP_D', { role: 'infirmier', hash: '#drh-stats', opts: { viewport: { width: 375, height: 760 } } });
+      await settled(mob);
+      await mob.locator('.jobs summary').click();
+      eq.ok(await fits(mob), 'mobile');
+      await long(mob, 'eap-infirmier-mobile');
     }),
     t.test('GST : les 12 régions, où chacune publie, selon le choix des régions', async () => {
       const p = await start('Accueil', { role: 'medecin', site: { ...SITE, Accueil: doc('x') } });
@@ -382,7 +414,13 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       await p.locator('.choose button', { hasText: 'Infirmier' }).click();
       await p.locator('.choose button', { hasText: 'Pas encore recruté' }).click();
       await p.getByRole('tab', { name: 'Rapport' }).click();
-      eq.equal(await p.locator('.exams').count(), 0, 'rien pour le paramédical : ces chiffres ne sont pas encore exportés');
+      await settled(p);
+      for (const d of await p.locator('main details:has(.exams) summary').all()) await d.click();
+      const nurse = (await p.locator('main').innerText()).replace(/[\u202f\u00a0]/g, ' ');
+      for (const s of ['Voir par métier : infirmier, sage-femme, technicien de santé, rééducateur et assistant médico-social', '7 613 admis pour 7 619 postes, soit 99 %', 'Source : avis officiels vérifiés.']) eq.ok(nurse.includes(s), s);
+      eq.ok(/14\/12\/2025\s+Infirmier et technicien de santé grade principal\s+1 498 \/ 1 498\s+8 693\s+09\/12\/2025/.test(nurse), nurse);
+      eq.ok(/14\/12\/2025\s+Sage-femme grade principal\s+278 \/ 278\s+1 560/.test(nurse), 'détail par métier');
+      await long(p, 'eap-infirmier');
       eq.deepEqual(p.errors, []);
     }),
     t.test('EAP_D_Medical_Ts : la page complète est lue à la place des écrans', async () => {
