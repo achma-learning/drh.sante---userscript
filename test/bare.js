@@ -4,4 +4,4 @@ const path = require('node:path');
 const { current } = require('../snapshot/embed.js');
 
 const source = fs.readFileSync(path.join(__dirname, '../drh-concours-stats.user.js'), 'utf8');
-module.exports = source.replace(current(source), () => "  const SNAPSHOT = { read: '2026-12-26', whole: [], checked: [], shown: [] };\n");
+module.exports = source.replace(current(source), () => "  const SNAPSHOT = { read: '2026-12-26', whole: {}, checked: [], shown: [] };\n");

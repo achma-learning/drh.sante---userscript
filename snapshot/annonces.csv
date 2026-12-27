@@ -111,7 +111,7 @@ concours_2026-06-21_dentiste1_beni-mellal-khenifra,Concours,Médical,2026-06-21,
 concours_2026-06-21_medecin1_beni-mellal-khenifra,Concours,Médical,2026-06-21,2026-06-04,Médecin 1er grade,Béni Mellal-Khénifra,,24,2026-12-26,2026-12-26
 concours_2026-06-21_pharmacien1_beni-mellal-khenifra,Concours,Médical,2026-06-21,2026-06-04,Pharmacien 1er grade,Béni Mellal-Khénifra,,4,2026-12-26,2026-12-26
 concours_2026-06-21_medecin1_marrakech-safi,Concours,Médical,2026-06-21,2026-06-01,Médecin 1er grade,Marrakech-Safi,,5,2026-12-26,2026-12-26
-concours_2026-06-21_adjoint-technique-2eme-grade_region-non-precisee,Concours,Administratif et technique,2026-06-21,2026-05-26,Adjoint Technique 2e grade,Région non précisée,,400,2026-12-26,2026-12-26
+concours_2026-06-21_adjoint-technique-2eme-grade_administration-centrale,Concours,Administratif et technique,2026-06-21,2026-05-26,Adjoint Technique 2e grade,Administration centrale,,400,2026-12-26,2026-12-26
 concours_2026-06-21_technicien-4eme-grade_administration-centrale,Concours,Administratif et technique,2026-06-21,2026-05-20,Technicien 4e grade,Administration centrale,,200,2026-12-26,2026-12-26
 concours_2026-05-24_medecin1_l-oriental,Concours,Médical,2026-05-24,2026-05-06,Médecin 1er grade,L'Oriental,,60,2026-12-26,2026-12-26
 concours_2026-05-10_adjoint-technique-2eme-grade_draa-tafilalet,Concours,Administratif et technique,2026-05-10,2026-04-08,Adjoint Technique 2e grade,Drâa-Tafilalet,,15,2026-12-26,2026-12-26
@@ -125,7 +125,9 @@ concours_2026-03-15_medecin1_l-oriental,Concours,Médical,2026-03-15,2026-02-19,
 concours_2026-03-15_technicien-4eme-grade_rabat-sale-kenitra,Concours,Administratif et technique,2026-03-15,2026-02-13,Technicien 4e grade,Rabat-Salé-Kénitra,,30,2026-12-26,2026-12-26
 concours_2026-03-08_medecin1_dakhla-oued-ed-dahab,Concours,Médical,2026-03-08,2026-02-17,Médecin 1er grade,Dakhla-Oued Ed-Dahab,,6,2026-12-26,2026-12-26
 concours_2026-03-08_adjoint-technique-2eme-grade_rabat-sale-kenitra,Concours,Administratif et technique,2026-03-08,2026-02-12,Adjoint Technique 2e grade,Rabat-Salé-Kénitra,Report,45,2026-12-26,2026-12-26
+concours_2026-03-01_dentiste1_draa-tafilalet,Concours,Médical,2026-03-01,2026-02-04,Chirurgien-dentiste 1er grade,Drâa-Tafilalet,,3,2026-12-26,2026-12-26
 concours_2026-03-01_medecin1_draa-tafilalet,Concours,Médical,2026-03-01,2026-02-04,Médecin 1er grade,Drâa-Tafilalet,,41,2026-12-26,2026-12-26
+concours_2026-03-01_pharmacien1_draa-tafilalet,Concours,Médical,2026-03-01,2026-02-04,Pharmacien 1er grade,Drâa-Tafilalet,,2,2026-12-26,2026-12-26
 concours_2026-02-22_medecin1_rabat-sale-kenitra,Concours,Médical,2026-02-22,2026-02-02,Médecin 1er grade,Rabat-Salé-Kénitra,,38,2026-12-26,2026-12-26
 concours_2026-02-15_adjoint-technique-2eme-grade_fes-meknes,Concours,Administratif et technique,2026-02-15,2026-01-22,Adjoint Technique 2e grade,Fès-Meknès,,42,2026-12-26,2026-12-26
 concours_2026-02-15_technicien-4eme-grade_fes-meknes,Concours,Administratif et technique,2026-02-15,2026-01-22,Technicien 4e grade,Fès-Meknès,,35,2026-12-26,2026-12-26
@@ -136,13 +138,15 @@ concours_2026-01-18_medecin1_fes-meknes,Concours,Médical,2026-01-18,2026-01-01,
 concours_2026-01-18_adjoint-technique-2eme-grade_l-oriental,Concours,Administratif et technique,2026-01-18,2025-12-30,Adjoint Technique 2e grade,L'Oriental,,20,2026-12-26,2026-12-26
 concours_2026-01-18_technicien-4eme-grade_casablanca-settat,Concours,Administratif et technique,2026-01-18,2025-12-27,Technicien 4e grade,Casablanca-Settat,,30,2026-12-26,2026-12-26
 concours_2026-01-18_medecin1_l-oriental,Concours,Médical,2026-01-18,2025-12-24,Médecin 1er grade,L'Oriental,,91,2026-12-26,2026-12-26
+concours_2026-01-18_dentiste1_draa-tafilalet,Concours,Médical,2026-01-18,2025-12-10,Chirurgien-dentiste 1er grade,Drâa-Tafilalet,,1,2026-12-26,2026-12-26
 concours_2026-01-18_medecin1_draa-tafilalet,Concours,Médical,2026-01-18,2025-12-10,Médecin 1er grade,Drâa-Tafilalet,,43,2026-12-26,2026-12-26
+concours_2026-01-18_pharmacien1_draa-tafilalet,Concours,Médical,2026-01-18,2025-12-10,Pharmacien 1er grade,Drâa-Tafilalet,,5,2026-12-26,2026-12-26
 concours_2026-01-18_infirmier-e-et-technicien-de-sante-1er-grade_administration-centrale,Concours,Paramédical,2026-01-18,2025-12-08,Infirmier(e) et Technicien de Santé 1er grade,Administration centrale,,800,2026-12-26,2026-12-26
 concours_2026-01-18_adjoint-technique-2eme-grade_draa-tafilalet,Concours,Administratif et technique,2026-01-18,2025-12-02,Adjoint Technique 2e grade,Drâa-Tafilalet,Prolongation délai dépôt,20,2026-12-26,2026-12-26
 concours_2025-12-14_dentiste1_guelmim-oued-noun,Concours,Médical,2025-12-14,2025-11-07,Chirurgien-dentiste 1er grade,Guelmim-Oued Noun,,2,2026-12-26,2026-12-26
 concours_2025-12-14_medecin1_guelmim-oued-noun,Concours,Médical,2025-12-14,2025-11-07,Médecin 1er grade,Guelmim-Oued Noun,,2,2026-12-26,2026-12-26
 concours_2025-12-14_pharmacien1_guelmim-oued-noun,Concours,Médical,2025-12-14,2025-11-07,Pharmacien 1er grade,Guelmim-Oued Noun,,4,2026-12-26,2026-12-26
-concours_2025-12-07_administrateur-3eme-grade_region-non-precisee,Concours,Administratif et technique,2025-12-07,2025-06-26,Administrateur 3e grade,Région non précisée,,10,2026-12-26,2026-12-26
+concours_2025-12-07_administrateur-3eme-grade_administration-centrale,Concours,Administratif et technique,2025-12-07,2025-06-26,Administrateur 3e grade,Administration centrale,,10,2026-12-26,2026-12-26
 concours_2025-11-30_infirmier-e-et-technicien-de-sante-1er-grade_l-oriental,Concours,Paramédical,2025-11-30,2025-11-05,Infirmier(e) et Technicien de Santé 1er grade,L'Oriental,,190,2026-12-26,2026-12-26
 concours_2025-11-30_technicien-3eme-grade_draa-tafilalet,Concours,Administratif et technique,2025-11-30,2025-10-01,Technicien 3e grade,Drâa-Tafilalet,,20,2026-12-26,2026-12-26
 concours_2025-11-30_technicien-4eme-grade_draa-tafilalet,Concours,Administratif et technique,2025-11-30,2025-10-01,Technicien 4e grade,Drâa-Tafilalet,,30,2026-12-26,2026-12-26
@@ -152,7 +156,7 @@ concours_2025-11-16_technicien-4eme-grade_l-oriental,Concours,Administratif et t
 concours_2025-11-16_medecin1_casablanca-settat,Concours,Médical,2025-11-16,2025-10-24,Médecin 1er grade,Casablanca-Settat,,65,2026-12-26,2026-12-26
 concours_2025-11-16_adjoint-technique-2eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2025-11-16,2025-10-17,Adjoint Technique 2e grade,Béni Mellal-Khénifra,,15,2026-12-26,2026-12-26
 concours_2025-11-16_medecin1_beni-mellal-khenifra,Concours,Médical,2025-11-16,2025-10-17,Médecin 1er grade,Béni Mellal-Khénifra,,30,2026-12-26,2026-12-26
-concours_2025-11-14_professeurs-assistants_region-non-precisee,Concours,Administratif et technique,2025-11-14,2025-09-09,Professeurs Assistants,Région non précisée,,200,2026-12-26,2026-12-26
+concours_2025-11-14_professeurs-assistants_administration-centrale,Concours,Administratif et technique,2025-11-14,2025-09-09,Professeurs Assistants,Administration centrale,,200,2026-12-26,2026-12-26
 concours_2025-10-26_adjoint-technique-2eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2025-10-26,2025-10-06,Adjoint Technique 2e grade,Béni Mellal-Khénifra,,7,2026-12-26,2026-12-26
 concours_2025-10-26_administrateur-2eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2025-10-26,2025-10-06,Administrateur 2e grade,Béni Mellal-Khénifra,,4,2026-12-26,2026-12-26
 concours_2025-10-26_technicien-3eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2025-10-26,2025-10-06,Technicien 3e grade,Béni Mellal-Khénifra,,5,2026-12-26,2026-12-26
@@ -166,14 +170,19 @@ concours_2025-10-26_technicien-4eme-grade_l-oriental,Concours,Administratif et t
 concours_2025-10-19_ingenieur-d-etat-1er-grade_l-oriental,Concours,Administratif et technique,2025-10-19,2025-09-29,Ingenieur d'etat 1er grade,L'Oriental,,2,2026-12-26,2026-12-26
 concours_2025-10-19_dentiste1_administration-centrale,Concours,Médical,2025-10-19,2025-09-16,Chirurgien-dentiste 1er grade,Administration centrale,,10,2026-12-26,2026-12-26
 concours_2025-10-19_dentiste1_l-oriental,Concours,Médical,2025-10-19,2025-09-04,Chirurgien-dentiste 1er grade,L'Oriental,,3,2026-12-26,2026-12-26
+concours_2025-10-19_medecin1_l-oriental,Concours,Médical,2025-10-19,2025-09-04,Médecin 1er grade,L'Oriental,,30,2026-12-26,2026-12-26
+concours_2025-10-19_pharmacien1_l-oriental,Concours,Médical,2025-10-19,2025-09-04,Pharmacien 1er grade,L'Oriental,,3,2026-12-26,2026-12-26
 concours_2025-10-12_dentiste1_fes-meknes,Concours,Médical,2025-10-12,2025-09-19,Chirurgien-dentiste 1er grade,Fès-Meknès,,2,2026-12-26,2026-12-26
 concours_2025-10-12_medecin1_fes-meknes,Concours,Médical,2025-10-12,2025-09-19,Médecin 1er grade,Fès-Meknès,,25,2026-12-26,2026-12-26
 concours_2025-10-12_pharmacien1_fes-meknes,Concours,Médical,2025-10-12,2025-09-19,Pharmacien 1er grade,Fès-Meknès,,2,2026-12-26,2026-12-26
 concours_2025-10-12_dentiste1_marrakech-safi,Concours,Médical,2025-10-12,2025-09-17,Chirurgien-dentiste 1er grade,Marrakech-Safi,,3,2026-12-26,2026-12-26
 concours_2025-10-12_medecin1_draa-tafilalet,Concours,Médical,2025-10-12,2025-09-17,Médecin 1er grade,Drâa-Tafilalet,,45,2026-12-26,2026-12-26
 concours_2025-10-12_medecin1_marrakech-safi,Concours,Médical,2025-10-12,2025-09-17,Médecin 1er grade,Marrakech-Safi,,30,2026-12-26,2026-12-26
+concours_2025-10-12_pharmacien1_marrakech-safi,Concours,Médical,2025-10-12,2025-09-17,Pharmacien 1er grade,Marrakech-Safi,,5,2026-12-26,2026-12-26
 concours_2025-10-12_architecte-1er-grade_draa-tafilalet,Concours,Administratif et technique,2025-10-12,2025-09-11,Architecte 1er grade,Drâa-Tafilalet,,2,2026-12-26,2026-12-26
+concours_2025-10-12_dentiste1_souss-massa,Concours,Médical,2025-10-12,2025-09-09,Chirurgien-dentiste 1er grade,Souss-Massa,,10,2026-12-26,2026-12-26
 concours_2025-10-12_medecin1_souss-massa,Concours,Médical,2025-10-12,2025-09-09,Médecin 1er grade,Souss-Massa,,40,2026-12-26,2026-12-26
+concours_2025-10-12_pharmacien1_souss-massa,Concours,Médical,2025-10-12,2025-09-09,Pharmacien 1er grade,Souss-Massa,,10,2026-12-26,2026-12-26
 concours_2025-10-05_medecin1_beni-mellal-khenifra,Concours,Médical,2025-10-05,2025-09-19,Médecin 1er grade,Béni Mellal-Khénifra,,28,2026-12-26,2026-12-26
 concours_2025-10-05_infirmier-e-et-technicien-de-sante-1er-grade_beni-mellal-khenifra,Concours,Paramédical,2025-10-05,2025-09-03,Infirmier(e) et Technicien de Santé 1er grade,Béni Mellal-Khénifra,,504,2026-12-26,2026-12-26
 concours_2025-10-05_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2025-10-05,2025-09-02,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,,410,2026-12-26,2026-12-26
@@ -188,10 +197,10 @@ concours_2025-10-05_infirmier-e-et-technicien-de-sante-1er-grade_casablanca-sett
 concours_2025-10-05_infirmier-e-et-technicien-de-sante-1er-grade_guelmim-oued-noun,Concours,Paramédical,2025-10-05,2025-08-11,Infirmier(e) et Technicien de Santé 1er grade,Guelmim-Oued Noun,,166,2026-12-26,2026-12-26
 concours_2025-10-05_infirmier-e-et-technicien-de-sante-1er-grade_souss-massa,Concours,Paramédical,2025-10-05,2025-08-11,Infirmier(e) et Technicien de Santé 1er grade,Souss-Massa,,320,2026-12-26,2026-12-26
 concours_2025-10-05_infirmier-e-et-technicien-de-sante-1er-grade_l-oriental,Concours,Paramédical,2025-10-05,2025-08-07,Infirmier(e) et Technicien de Santé 1er grade,L'Oriental,,311,2026-12-26,2026-12-26
-concours_2025-09-28_administrateur-2eme-grade_region-non-precisee,Concours,Administratif et technique,2025-09-28,2025-06-26,Administrateur 2e grade,Région non précisée,,100,2026-12-26,2026-12-26
-concours_2025-09-21_adjoint-technique-2eme-grade_region-non-precisee,Concours,Administratif et technique,2025-09-21,2025-08-25,Adjoint Technique 2e grade,Région non précisée,,50,2026-12-26,2026-12-26
+concours_2025-09-28_administrateur-2eme-grade_administration-centrale,Concours,Administratif et technique,2025-09-28,2025-06-26,Administrateur 2e grade,Administration centrale,,100,2026-12-26,2026-12-26
+concours_2025-09-21_adjoint-technique-2eme-grade_administration-centrale,Concours,Administratif et technique,2025-09-21,2025-08-25,Adjoint Technique 2e grade,Administration centrale,,50,2026-12-26,2026-12-26
 concours_2025-09-14_infirmier-e-et-technicien-de-sante-1er-grade_tanger-tetouan-al-hoceima,Concours,Paramédical,2025-09-14,2025-08-09,Infirmier(e) et Technicien de Santé 1er grade,Tanger-Tétouan-Al Hoceïma,,382,2026-12-26,2026-12-26
-concours_2025-09-14_technicien-3eme-grade_region-non-precisee,Concours,Administratif et technique,2025-09-14,2025-06-26,Technicien 3e grade,Région non précisée,,100,2026-12-26,2026-12-26
+concours_2025-09-14_technicien-3eme-grade_administration-centrale,Concours,Administratif et technique,2025-09-14,2025-06-26,Technicien 3e grade,Administration centrale,,100,2026-12-26,2026-12-26
 concours_2025-09-07_adjoint-technique-2eme-grade_marrakech-safi,Concours,Administratif et technique,2025-09-07,2025-07-29,Adjoint Technique 2e grade,Marrakech-Safi,,25,2026-12-26,2026-12-26
 concours_2025-09-07_technicien-4eme-grade_marrakech-safi,Concours,Administratif et technique,2025-09-07,2025-07-29,Technicien 4e grade,Marrakech-Safi,,10,2026-12-26,2026-12-26
 concours_2025-09-07_adjoint-technique-2eme-grade_casablanca-settat,Concours,Administratif et technique,2025-09-07,2025-07-24,Adjoint Technique 2e grade,Casablanca-Settat,,50,2026-12-26,2026-12-26
@@ -210,11 +219,13 @@ concours_2025-09-07_technicien-4eme-grade_beni-mellal-khenifra,Concours,Administ
 concours_2025-09-07_technicien-4eme-grade_draa-tafilalet,Concours,Administratif et technique,2025-09-07,2025-07-23,Technicien 4e grade,Drâa-Tafilalet,,15,2026-12-26,2026-12-26
 concours_2025-09-07_technicien-4eme-grade_l-oriental,Concours,Administratif et technique,2025-09-07,2025-07-23,Technicien 4e grade,L'Oriental,,5,2026-12-26,2026-12-26
 concours_2025-09-07_technicien-4eme-grade_souss-massa,Concours,Administratif et technique,2025-09-07,2025-07-23,Technicien 4e grade,Souss-Massa,,10,2026-12-26,2026-12-26
+concours_2025-07-27_dentiste1_draa-tafilalet,Concours,Médical,2025-07-27,2025-07-04,Chirurgien-dentiste 1er grade,Drâa-Tafilalet,,7,2026-12-26,2026-12-26
 concours_2025-07-27_medecin1_draa-tafilalet,Concours,Médical,2025-07-27,2025-07-04,Médecin 1er grade,Drâa-Tafilalet,,45,2026-12-26,2026-12-26
+concours_2025-07-27_pharmacien1_draa-tafilalet,Concours,Médical,2025-07-27,2025-07-04,Pharmacien 1er grade,Drâa-Tafilalet,,10,2026-12-26,2026-12-26
 concours_2025-07-27_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2025-07-27,2025-07-03,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,,60,2026-12-26,2026-12-26
-concours_2025-07-27_adjoint-technique-2eme-grade_region-non-precisee,Concours,Administratif et technique,2025-07-27,2025-06-23,Adjoint Technique 2e grade,Région non précisée,,35,2026-12-26,2026-12-26
-concours_2025-07-27_ingenieur-d-etat-1er-grade_region-non-precisee,Concours,Administratif et technique,2025-07-27,2025-06-23,Ingenieur d'etat 1er grade,Région non précisée,,10,2026-12-26,2026-12-26
-concours_2025-07-20_technicien-4eme-grade_region-non-precisee,Concours,Administratif et technique,2025-07-20,2025-06-23,Technicien 4e grade,Région non précisée,,45,2026-12-26,2026-12-26
+concours_2025-07-27_adjoint-technique-2eme-grade_administration-centrale,Concours,Administratif et technique,2025-07-27,2025-06-23,Adjoint Technique 2e grade,Administration centrale,,35,2026-12-26,2026-12-26
+concours_2025-07-27_ingenieur-d-etat-1er-grade_administration-centrale,Concours,Administratif et technique,2025-07-27,2025-06-23,Ingenieur d'etat 1er grade,Administration centrale,,10,2026-12-26,2026-12-26
+concours_2025-07-20_technicien-4eme-grade_administration-centrale,Concours,Administratif et technique,2025-07-20,2025-06-23,Technicien 4e grade,Administration centrale,,45,2026-12-26,2026-12-26
 concours_2025-07-06_infirmier-e-et-technicien-de-sante-1er-grade_beni-mellal-khenifra,Concours,Paramédical,2025-07-06,2025-06-11,Infirmier(e) et Technicien de Santé 1er grade,Béni Mellal-Khénifra,,87,2026-12-26,2026-12-26
 concours_2025-06-15_medecin1_draa-tafilalet,Concours,Médical,2025-06-15,2025-05-22,Médecin 1er grade,Drâa-Tafilalet,,21,2026-12-26,2026-12-26
 concours_2025-06-15_dentiste1_beni-mellal-khenifra,Concours,Médical,2025-06-15,2025-05-20,Chirurgien-dentiste 1er grade,Béni Mellal-Khénifra,,6,2026-12-26,2026-12-26
@@ -264,20 +275,39 @@ concours_2025-02-09_medecin1_laayoune-sakia-el-hamra,Concours,Médical,2025-02-0
 concours_2025-02-02_dentiste1_l-oriental,Concours,Médical,2025-02-02,2025-01-06,Chirurgien-dentiste 1er grade,L'Oriental,,3,2026-12-26,2026-12-26
 concours_2025-02-02_medecin1_l-oriental,Concours,Médical,2025-02-02,2025-01-06,Médecin 1er grade,L'Oriental,,38,2026-12-26,2026-12-26
 concours_2025-02-02_pharmacien1_l-oriental,Concours,Médical,2025-02-02,2025-01-06,Pharmacien 1er grade,L'Oriental,,3,2026-12-26,2026-12-26
+concours_2025-02-02_ingenieur-d-etat-1er-grade_draa-tafilalet,Concours,Administratif et technique,2025-02-02,2024-12-30,Ingenieur d'etat 1er grade,Drâa-Tafilalet,,4,2026-12-26,2026-12-26
 concours_2025-02-02_medecin1_draa-tafilalet,Concours,Médical,2025-02-02,2024-12-26,Médecin 1er grade,Drâa-Tafilalet,,26,2026-12-26,2026-12-26
-concours_2025-01-26_medecin1_rabat-sale-kenitra,Concours,Médical,2025-01-26,2024-08-23,Médecin 1er grade,Rabat-Salé-Kénitra,,,2026-12-26,2026-12-26
-concours_2025-01-26_medecin1_region-non-precisee,Concours,Médical,2025-01-26,2024-08-23,Médecin 1er grade,Région non précisée,,30,2026-12-26,2026-12-26
+concours_2025-01-26_medecin1_rabat-sale-kenitra,Concours,Médical,2025-01-26,2024-08-23,Médecin 1er grade,Rabat-Salé-Kénitra,Report,30,2026-12-26,2026-12-26
 concours_2025-01-05_medecin1_souss-massa,Concours,Médical,2025-01-05,2024-12-13,Médecin 1er grade,Souss-Massa,,37,2026-12-26,2026-12-26
+concours_2024-12-08_adjoint-technique-2eme-grade_administration-centrale,Concours,Administratif et technique,2024-12-08,2024-07-26,Adjoint Technique 2e grade,Administration centrale,,55,2026-12-26,2026-12-26
 concours_2024-11-24_dentiste1_tanger-tetouan-al-hoceima,Concours,Médical,2024-11-24,2024-10-17,Chirurgien-dentiste 1er grade,Tanger-Tétouan-Al Hoceïma,,5,2026-12-26,2026-12-26
 concours_2024-11-24_medecin1_tanger-tetouan-al-hoceima,Concours,Médical,2024-11-24,2024-10-17,Médecin 1er grade,Tanger-Tétouan-Al Hoceïma,,45,2026-12-26,2026-12-26
 concours_2024-11-24_pharmacien1_tanger-tetouan-al-hoceima,Concours,Médical,2024-11-24,2024-10-17,Pharmacien 1er grade,Tanger-Tétouan-Al Hoceïma,,6,2026-12-26,2026-12-26
+concours_2024-11-24_technicien-4eme-grade_administration-centrale,Concours,Administratif et technique,2024-11-24,2024-07-26,Technicien 4e grade,Administration centrale,,180,2026-12-26,2026-12-26
+concours_2024-11-10_technicien-3eme-grade_administration-centrale,Concours,Administratif et technique,2024-11-10,2024-07-26,Technicien 3e grade,Administration centrale,,230,2026-12-26,2026-12-26
 concours_2024-11-03_dentiste1_fes-meknes,Concours,Médical,2024-11-03,2024-10-17,Chirurgien-dentiste 1er grade,Fès-Meknès,,2,2026-12-26,2026-12-26
+concours_2024-11-03_medecin1_fes-meknes,Concours,Médical,2024-11-03,2024-10-17,Médecin 1er grade,Fès-Meknès,,30,2026-12-26,2026-12-26
 concours_2024-11-03_pharmacien1_fes-meknes,Concours,Médical,2024-11-03,2024-10-17,Pharmacien 1er grade,Fès-Meknès,,2,2026-12-26,2026-12-26
+concours_2024-11-03_administrateur-2eme-grade-total_fes-meknes,Concours,Administratif et technique,2024-11-03,2024-10-12,Administrateur 2e grade Total,Fès-Meknès,,15,2026-12-26,2026-12-26
+concours_2024-10-27_adjoint-technique-2eme-grade_draa-tafilalet,Concours,Administratif et technique,2024-10-27,2024-10-02,Adjoint Technique 2e grade,Drâa-Tafilalet,,20,2026-12-26,2026-12-26
+concours_2024-10-27_medecin1_draa-tafilalet,Concours,Médical,2024-10-27,2024-10-02,Médecin 1er grade,Drâa-Tafilalet,,29,2026-12-26,2026-12-26
+concours_2024-10-27_pharmacien1_draa-tafilalet,Concours,Médical,2024-10-27,2024-10-02,Pharmacien 1er grade,Drâa-Tafilalet,,3,2026-12-26,2026-12-26
+concours_2024-10-27_medecin1_l-oriental,Concours,Médical,2024-10-27,2024-10-01,Médecin 1er grade,L'Oriental,,7,2026-12-26,2026-12-26
+concours_2024-10-27_adjoint-technique-2eme-grade_laayoune-sakia-el-hamra,Concours,Administratif et technique,2024-10-27,2024-09-19,Adjoint Technique 2e grade,Laâyoune-Sakia El Hamra,Report,40,2026-12-26,2026-12-26
+concours_2024-10-27_architecte-1er-grade_administration-centrale,Concours,Administratif et technique,2024-10-27,2024-07-26,Architecte 1er grade,Administration centrale,,6,2026-12-26,2026-12-26
+concours_2024-10-27_ingenieur-d-etat-1er-grade_administration-centrale,Concours,Administratif et technique,2024-10-27,2024-07-26,Ingenieur d'etat 1er grade,Administration centrale,,25,2026-12-26,2026-12-26
+concours_2024-10-25_professeurs-assistants_administration-centrale,Concours,Administratif et technique,2024-10-25,2024-09-30,Professeurs Assistants,Administration centrale,,20,2026-12-26,2026-12-26
+concours_2024-10-20_medecin1_beni-mellal-khenifra,Concours,Médical,2024-10-20,2024-10-17,Médecin 1er grade,Béni Mellal-Khénifra,,9,2026-12-26,2026-12-26
+concours_2024-10-20_medecin1_souss-massa,Concours,Médical,2024-10-20,2024-09-27,Médecin 1er grade,Souss-Massa,,38,2026-12-26,2026-12-26
 concours_2024-10-20_dentiste1_dakhla-oued-ed-dahab,Concours,Médical,2024-10-20,2024-09-18,Chirurgien-dentiste 1er grade,Dakhla-Oued Ed-Dahab,,1,2026-12-26,2026-12-26
 concours_2024-10-20_infirmier-e-et-technicien-de-sante-1er-grade_dakhla-oued-ed-dahab,Concours,Paramédical,2024-10-20,2024-09-18,Infirmier(e) et Technicien de Santé 1er grade,Dakhla-Oued Ed-Dahab,,68,2026-12-26,2026-12-26
 concours_2024-10-20_medecin1_dakhla-oued-ed-dahab,Concours,Médical,2024-10-20,2024-09-18,Médecin 1er grade,Dakhla-Oued Ed-Dahab,,4,2026-12-26,2026-12-26
 concours_2024-10-20_pharmacien1_dakhla-oued-ed-dahab,Concours,Médical,2024-10-20,2024-09-18,Pharmacien 1er grade,Dakhla-Oued Ed-Dahab,,1,2026-12-26,2026-12-26
 concours_2024-10-20_infirmier-e-et-technicien-de-sante-1er-grade_souss-massa,Concours,Paramédical,2024-10-20,2024-07-26,Infirmier(e) et Technicien de Santé 1er grade,Souss-Massa,Report,254,2026-12-26,2026-12-26
+concours_2024-10-13_administrateur-3eme-grade-total_administration-centrale,Concours,Administratif et technique,2024-10-13,2024-07-26,Administrateur 3e grade Total,Administration centrale,,160,2026-12-26,2026-12-26
+concours_2024-09-29_dentiste1_marrakech-safi,Concours,Médical,2024-09-29,2024-09-10,Chirurgien-dentiste 1er grade,Marrakech-Safi,,7,2026-12-26,2026-12-26
+concours_2024-09-29_administrateur-2eme-grade-total_administration-centrale,Concours,Administratif et technique,2024-09-29,2024-07-26,Administrateur 2e grade Total,Administration centrale,,192,2026-12-26,2026-12-26
+concours_2024-09-29_adjoint-technique-2eme-grade_draa-tafilalet,Concours,Administratif et technique,2024-09-29,2024-07-23,Adjoint Technique 2e grade,Drâa-Tafilalet,Report report,20,2026-12-26,2026-12-26
 concours_2024-09-22_infirmier-e-et-technicien-de-sante-1er-grade_rabat-sale-kenitra,Concours,Paramédical,2024-09-22,2024-08-17,Infirmier(e) et Technicien de Santé 1er grade,Rabat-Salé-Kénitra,,160,2026-12-26,2026-12-26
 concours_2024-09-22_infirmier-e-et-technicien-de-sante-1er-grade_casablanca-settat,Concours,Paramédical,2024-09-22,2024-08-02,Infirmier(e) et Technicien de Santé 1er grade,Casablanca-Settat,,180,2026-12-26,2026-12-26
 concours_2024-09-22_infirmier-e-et-technicien-de-sante-1er-grade_beni-mellal-khenifra,Concours,Paramédical,2024-09-22,2024-07-29,Infirmier(e) et Technicien de Santé 1er grade,Béni Mellal-Khénifra,,348,2026-12-26,2026-12-26
@@ -286,62 +316,321 @@ concours_2024-09-22_infirmier-e-et-technicien-de-sante-1er-grade_fes-meknes,Conc
 concours_2024-09-22_infirmier-e-et-technicien-de-sante-1er-grade_l-oriental,Concours,Paramédical,2024-09-22,2024-07-26,Infirmier(e) et Technicien de Santé 1er grade,L'Oriental,,194,2026-12-26,2026-12-26
 concours_2024-09-22_infirmier-e-et-technicien-de-sante-1er-grade_laayoune-sakia-el-hamra,Concours,Paramédical,2024-09-22,2024-07-24,Infirmier(e) et Technicien de Santé 1er grade,Laâyoune-Sakia El Hamra,,92,2026-12-26,2026-12-26
 concours_2024-09-22_infirmier-e-et-technicien-de-sante-1er-grade_tanger-tetouan-al-hoceima,Concours,Paramédical,2024-09-22,2024-07-24,Infirmier(e) et Technicien de Santé 1er grade,Tanger-Tétouan-Al Hoceïma,,332,2026-12-26,2026-12-26
+concours_2024-09-22_medecin1_laayoune-sakia-el-hamra,Concours,Médical,2024-09-22,2024-07-24,Médecin 1er grade,Laâyoune-Sakia El Hamra,,8,2026-12-26,2026-12-26
 concours_2024-09-22_infirmier-e-et-technicien-de-sante-1er-grade_marrakech-safi,Concours,Paramédical,2024-09-22,2024-07-23,Infirmier(e) et Technicien de Santé 1er grade,Marrakech-Safi,,380,2026-12-26,2026-12-26
 concours_2024-09-15_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2024-09-15,2024-07-23,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,Report,330,2026-12-26,2026-12-26
 concours_2024-08-25_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2024-08-25,2024-07-16,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,,20,2026-12-26,2026-12-26
+concours_2024-08-11_medecin1_tanger-tetouan-al-hoceima,Concours,Médical,2024-08-11,2024-07-24,Médecin 1er grade,Tanger-Tétouan-Al Hoceïma,,20,2026-12-26,2026-12-26
+concours_2024-08-04_dentiste1_beni-mellal-khenifra,Concours,Médical,2024-08-04,2024-07-17,Chirurgien-dentiste 1er grade,Béni Mellal-Khénifra,,5,2026-12-26,2026-12-26
+concours_2024-08-04_medecin1_beni-mellal-khenifra,Concours,Médical,2024-08-04,2024-07-17,Médecin 1er grade,Béni Mellal-Khénifra,,31,2026-12-26,2026-12-26
+concours_2024-08-04_pharmacien1_beni-mellal-khenifra,Concours,Médical,2024-08-04,2024-07-17,Pharmacien 1er grade,Béni Mellal-Khénifra,,1,2026-12-26,2026-12-26
+concours_2024-08-04_dentiste1_draa-tafilalet,Concours,Médical,2024-08-04,2024-07-12,Chirurgien-dentiste 1er grade,Drâa-Tafilalet,,5,2026-12-26,2026-12-26
+concours_2024-08-04_medecin1_draa-tafilalet,Concours,Médical,2024-08-04,2024-07-12,Médecin 1er grade,Drâa-Tafilalet,,29,2026-12-26,2026-12-26
+concours_2024-08-04_pharmacien1_draa-tafilalet,Concours,Médical,2024-08-04,2024-07-12,Pharmacien 1er grade,Drâa-Tafilalet,,5,2026-12-26,2026-12-26
+concours_2024-07-14_medecin1_tanger-tetouan-al-hoceima,Concours,Médical,2024-07-14,2024-06-26,Médecin 1er grade,Tanger-Tétouan-Al Hoceïma,,10,2026-12-26,2026-12-26
+concours_2024-07-14_dentiste1_souss-massa,Concours,Médical,2024-07-14,2024-06-24,Chirurgien-dentiste 1er grade,Souss-Massa,,4,2026-12-26,2026-12-26
+concours_2024-07-14_medecin1_souss-massa,Concours,Médical,2024-07-14,2024-06-24,Médecin 1er grade,Souss-Massa,,40,2026-12-26,2026-12-26
+concours_2024-07-14_pharmacien1_souss-massa,Concours,Médical,2024-07-14,2024-06-24,Pharmacien 1er grade,Souss-Massa,,4,2026-12-26,2026-12-26
 concours_2024-07-14_infirmier-e-et-technicien-de-sante-1er-grade_l-oriental,Concours,Paramédical,2024-07-14,2024-06-14,Infirmier(e) et Technicien de Santé 1er grade,L'Oriental,,108,2026-12-26,2026-12-26
+concours_2024-06-23_medecin1_draa-tafilalet,Concours,Médical,2024-06-23,2024-05-30,Médecin 1er grade,Drâa-Tafilalet,,30,2026-12-26,2026-12-26
+concours_2024-06-23_medecin1_marrakech-safi,Concours,Médical,2024-06-23,2024-05-27,Médecin 1er grade,Marrakech-Safi,,8,2026-12-26,2026-12-26
+concours_2024-06-02_ingenieur-d-etat-1er-grade_administration-centrale,Concours,Administratif et technique,2024-06-02,2024-05-10,Ingenieur d'etat 1er grade,Administration centrale,,10,2026-12-26,2026-12-26
+concours_2024-05-19_dentiste1_laayoune-sakia-el-hamra,Concours,Médical,2024-05-19,2024-04-29,Chirurgien-dentiste 1er grade,Laâyoune-Sakia El Hamra,,1,2026-12-26,2026-12-26
+concours_2024-05-19_medecin1_laayoune-sakia-el-hamra,Concours,Médical,2024-05-19,2024-04-29,Médecin 1er grade,Laâyoune-Sakia El Hamra,,14,2026-12-26,2026-12-26
+concours_2024-05-19_pharmacien1_laayoune-sakia-el-hamra,Concours,Médical,2024-05-19,2024-04-29,Pharmacien 1er grade,Laâyoune-Sakia El Hamra,,4,2026-12-26,2026-12-26
+concours_2024-05-12_medecin1_fes-meknes,Concours,Médical,2024-05-12,2024-04-26,Médecin 1er grade,Fès-Meknès,,15,2026-12-26,2026-12-26
+concours_2024-05-12_dentiste1_beni-mellal-khenifra,Concours,Médical,2024-05-12,2024-04-24,Chirurgien-dentiste 1er grade,Béni Mellal-Khénifra,,2,2026-12-26,2026-12-26
+concours_2024-05-12_ingenieur-d-etat-1er-grade_beni-mellal-khenifra,Concours,Administratif et technique,2024-05-12,2024-04-24,Ingenieur d'etat 1er grade,Béni Mellal-Khénifra,,1,2026-12-26,2026-12-26
+concours_2024-05-12_medecin1_beni-mellal-khenifra,Concours,Médical,2024-05-12,2024-04-24,Médecin 1er grade,Béni Mellal-Khénifra,,20,2026-12-26,2026-12-26
+concours_2024-05-12_pharmacien1_beni-mellal-khenifra,Concours,Médical,2024-05-12,2024-04-24,Pharmacien 1er grade,Béni Mellal-Khénifra,,2,2026-12-26,2026-12-26
+concours_2024-05-05_administrateur-2eme-grade-total_guelmim-oued-noun,Concours,Administratif et technique,2024-05-05,2024-03-07,Administrateur 2e grade Total,Guelmim-Oued Noun,,8,2026-12-26,2026-12-26
+concours_2024-05-05_administrateur-3eme-grade-total_guelmim-oued-noun,Concours,Administratif et technique,2024-05-05,2024-03-07,Administrateur 3e grade Total,Guelmim-Oued Noun,Rectificatif,20,2026-12-26,2026-12-26
 concours_2024-04-21_infirmier-e-et-technicien-de-sante-1er-grade_dakhla-oued-ed-dahab,Concours,Paramédical,2024-04-21,2024-03-19,Infirmier(e) et Technicien de Santé 1er grade,Dakhla-Oued Ed-Dahab,,17,2026-12-26,2026-12-26
 concours_2024-04-21_medecin1_dakhla-oued-ed-dahab,Concours,Médical,2024-04-21,2024-03-19,Médecin 1er grade,Dakhla-Oued Ed-Dahab,,6,2026-12-26,2026-12-26
+concours_2024-03-17_medecin1_tanger-tetouan-al-hoceima,Concours,Médical,2024-03-17,2024-02-26,Médecin 1er grade,Tanger-Tétouan-Al Hoceïma,,31,2026-12-26,2026-12-26
+concours_2024-03-10_ingenieur-d-etat-1er-grade_beni-mellal-khenifra,Concours,Administratif et technique,2024-03-10,2024-02-21,Ingenieur d'etat 1er grade,Béni Mellal-Khénifra,,1,2026-12-26,2026-12-26
+concours_2024-03-10_medecin1_beni-mellal-khenifra,Concours,Médical,2024-03-10,2024-02-21,Médecin 1er grade,Béni Mellal-Khénifra,,23,2026-12-26,2026-12-26
+concours_2024-03-10_adjoint-technique-2eme-grade_rabat-sale-kenitra,Concours,Administratif et technique,2024-03-10,2024-02-16,Adjoint Technique 2e grade,Rabat-Salé-Kénitra,Aide Soignant,10,2026-12-26,2026-12-26
+concours_2024-03-03_administrateur-3eme-grade-total_fes-meknes,Concours,Administratif et technique,2024-03-03,2024-02-13,Administrateur 3e grade Total,Fès-Meknès,,9,2026-12-26,2026-12-26
+concours_2024-02-26_professeurs-assistants_administration-centrale,Concours,Administratif et technique,2024-02-26,2024-01-24,Professeurs Assistants,Administration centrale,,200,2026-12-26,2026-12-26
+concours_2024-02-25_medecin1_marrakech-safi,Concours,Médical,2024-02-25,2024-02-07,Médecin 1er grade,Marrakech-Safi,,30,2026-12-26,2026-12-26
+concours_2024-02-25_pharmacien1_marrakech-safi,Concours,Médical,2024-02-25,2024-02-07,Pharmacien 1er grade,Marrakech-Safi,,5,2026-12-26,2026-12-26
 concours_2024-02-25_adjoint-technique-2eme-grade_dakhla-oued-ed-dahab,Concours,Administratif et technique,2024-02-25,2024-02-01,Adjoint Technique 2e grade,Dakhla-Oued Ed-Dahab,Mécanique Auto,2,2026-12-26,2026-12-26
 concours_2024-02-25_architecte-1er-grade_dakhla-oued-ed-dahab,Concours,Administratif et technique,2024-02-25,2024-02-01,Architecte 1er grade,Dakhla-Oued Ed-Dahab,,1,2026-12-26,2026-12-26
 concours_2024-02-25_ingenieur-d-etat-1er-grade_dakhla-oued-ed-dahab,Concours,Administratif et technique,2024-02-25,2024-02-01,Ingenieur d'etat 1er grade,Dakhla-Oued Ed-Dahab,,2,2026-12-26,2026-12-26
 concours_2024-02-25_technicien-3eme-grade_dakhla-oued-ed-dahab,Concours,Administratif et technique,2024-02-25,2024-02-01,Technicien 3e grade,Dakhla-Oued Ed-Dahab,,8,2026-12-26,2026-12-26
+concours_2024-02-25_technicien-3eme-grade_guelmim-oued-noun,Concours,Administratif et technique,2024-02-25,2024-01-24,Technicien 3e grade,Guelmim-Oued Noun,,21,2026-12-26,2026-12-26
+concours_2024-02-25_technicien-4eme-grade_guelmim-oued-noun,Concours,Administratif et technique,2024-02-25,2024-01-24,Technicien 4e grade,Guelmim-Oued Noun,,10,2026-12-26,2026-12-26
 concours_2024-02-18_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2024-02-18,2024-01-27,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,,150,2026-12-26,2026-12-26
+concours_2024-02-18_medecin1_draa-tafilalet,Concours,Médical,2024-02-18,2024-01-26,Médecin 1er grade,Drâa-Tafilalet,,42,2026-12-26,2026-12-26
+concours_2024-02-18_pharmacien1_draa-tafilalet,Concours,Médical,2024-02-18,2024-01-26,Pharmacien 1er grade,Drâa-Tafilalet,,5,2026-12-26,2026-12-26
+concours_2024-02-18_administrateur-3eme-grade-total_souss-massa,Concours,Administratif et technique,2024-02-18,2023-12-12,Administrateur 3e grade Total,Souss-Massa,Report report 2,3,2026-12-26,2026-12-26
+concours_2024-02-11_administrateur-3eme-grade-total_marrakech-safi,Concours,Administratif et technique,2024-02-11,2023-11-08,Administrateur 3e grade Total,Marrakech-Safi,Report,60,2026-12-26,2026-12-26
+concours_2024-02-04_dentiste1_tanger-tetouan-al-hoceima,Concours,Médical,2024-02-04,2024-01-09,Chirurgien-dentiste 1er grade,Tanger-Tétouan-Al Hoceïma,,1,2026-12-26,2026-12-26
+concours_2024-02-04_pharmacien1_tanger-tetouan-al-hoceima,Concours,Médical,2024-02-04,2024-01-09,Pharmacien 1er grade,Tanger-Tétouan-Al Hoceïma,,1,2026-12-26,2026-12-26
+concours_2024-02-04_administrateur-2eme-grade-total_souss-massa,Concours,Administratif et technique,2024-02-04,2023-12-12,Administrateur 2e grade Total,Souss-Massa,Report,7,2026-12-26,2026-12-26
+concours_2024-02-04_administrateur-2eme-grade-total_administration-centrale,Concours,Administratif et technique,2024-02-04,2023-11-01,Administrateur 2e grade Total,Administration centrale,,300,2026-12-26,2026-12-26
+concours_2024-01-28_technicien-3eme-grade_casablanca-settat,Concours,Administratif et technique,2024-01-28,2023-12-08,Technicien 3e grade,Casablanca-Settat,,7,2026-12-26,2026-12-26
+concours_2024-01-28_technicien-4eme-grade_casablanca-settat,Concours,Administratif et technique,2024-01-28,2023-12-08,Technicien 4e grade,Casablanca-Settat,,7,2026-12-26,2026-12-26
+concours_2024-01-28_administrateur-3eme-grade-total_administration-centrale,Concours,Administratif et technique,2024-01-28,2023-11-01,Administrateur 3e grade Total,Administration centrale,,100,2026-12-26,2026-12-26
+concours_2024-01-21_technicien-3eme-grade_souss-massa,Concours,Administratif et technique,2024-01-21,2023-12-29,Technicien 3e grade,Souss-Massa,,12,2026-12-26,2026-12-26
+concours_2024-01-21_technicien-4eme-grade_souss-massa,Concours,Administratif et technique,2024-01-21,2023-12-29,Technicien 4e grade,Souss-Massa,Technicien ambulancier,9,2026-12-26,2026-12-26
+concours_2024-01-21_medecin1_casablanca-settat,Concours,Médical,2024-01-21,2023-12-08,Médecin 1er grade,Casablanca-Settat,,50,2026-12-26,2026-12-26
+concours_2024-01-21_technicien-3eme-grade_administration-centrale,Concours,Administratif et technique,2024-01-21,2023-11-27,Technicien 3e grade,Administration centrale,,100,2026-12-26,2026-12-26
+concours_2024-01-07_architecte-1er-grade_draa-tafilalet,Concours,Administratif et technique,2024-01-07,2023-12-14,Architecte 1er grade,Drâa-Tafilalet,,2,2026-12-26,2026-12-26
+concours_2024-01-07_ingenieur-d-etat-1er-grade_draa-tafilalet,Concours,Administratif et technique,2024-01-07,2023-12-14,Ingenieur d'etat 1er grade,Drâa-Tafilalet,,3,2026-12-26,2026-12-26
+concours_2024-01-07_medecin1_tanger-tetouan-al-hoceima,Concours,Médical,2024-01-07,2023-12-13,Médecin 1er grade,Tanger-Tétouan-Al Hoceïma,,38,2026-12-26,2026-12-26
+concours_2023-12-31_adjoint-technique-2eme-grade_casablanca-settat,Concours,Administratif et technique,2023-12-31,2023-12-08,Adjoint Technique 2e grade,Casablanca-Settat,Aide soignant,40,2026-12-26,2026-12-26
+concours_2023-12-31_technicien-4eme-grade_casablanca-settat,Concours,Administratif et technique,2023-12-31,2023-12-08,Technicien 4e grade,Casablanca-Settat,Technicien ambulancier,20,2026-12-26,2026-12-26
+concours_2023-12-31_technicien-4eme-grade_laayoune-sakia-el-hamra,Concours,Administratif et technique,2023-12-31,2023-11-28,Technicien 4e grade,Laâyoune-Sakia El Hamra,Technicien ambulancier,6,2026-12-26,2026-12-26
+concours_2023-12-24_administrateur-3eme-grade-total_fes-meknes,Concours,Administratif et technique,2023-12-24,2023-12-07,Administrateur 3e grade Total,Fès-Meknès,,6,2026-12-26,2026-12-26
+concours_2023-12-24_adjoint-technique-2eme-grade_souss-massa,Concours,Administratif et technique,2023-12-24,2023-12-01,Adjoint Technique 2e grade,Souss-Massa,Aides soignants,30,2026-12-26,2026-12-26
+concours_2023-12-24_dentiste1_draa-tafilalet,Concours,Médical,2023-12-24,2023-12-01,Chirurgien-dentiste 1er grade,Drâa-Tafilalet,,2,2026-12-26,2026-12-26
+concours_2023-12-24_medecin1_draa-tafilalet,Concours,Médical,2023-12-24,2023-12-01,Médecin 1er grade,Drâa-Tafilalet,,45,2026-12-26,2026-12-26
+concours_2023-12-24_pharmacien1_draa-tafilalet,Concours,Médical,2023-12-24,2023-12-01,Pharmacien 1er grade,Drâa-Tafilalet,,5,2026-12-26,2026-12-26
+concours_2023-12-24_adjoint-technique-2eme-grade_tanger-tetouan-al-hoceima,Concours,Administratif et technique,2023-12-24,2023-11-23,Adjoint Technique 2e grade,Tanger-Tétouan-Al Hoceïma,Aide soignant,30,2026-12-26,2026-12-26
+concours_2023-12-24_technicien-3eme-grade_tanger-tetouan-al-hoceima,Concours,Administratif et technique,2023-12-24,2023-11-23,Technicien 3e grade,Tanger-Tétouan-Al Hoceïma,,6,2026-12-26,2026-12-26
+concours_2023-12-24_technicien-4eme-grade_tanger-tetouan-al-hoceima,Concours,Administratif et technique,2023-12-24,2023-11-23,Technicien 4e grade,Tanger-Tétouan-Al Hoceïma,Technicien ambulancier,10,2026-12-26,2026-12-26
+concours_2023-12-24_adjoint-technique-2eme-grade_rabat-sale-kenitra,Concours,Administratif et technique,2023-12-24,2023-11-03,Adjoint Technique 2e grade,Rabat-Salé-Kénitra,Aide soignant,20,2026-12-26,2026-12-26
+concours_2023-12-24_adjoint-technique-2eme-grade_administration-centrale,Concours,Administratif et technique,2023-12-24,2023-11-01,Adjoint Technique 2e grade,Administration centrale,,50,2026-12-26,2026-12-26
+concours_2023-12-24_adjoint-technique-2eme-grade_administration-centrale_2,Concours,Administratif et technique,2023-12-24,2023-11-01,Adjoint Technique 2e grade,Administration centrale,,50,2026-12-26,2026-12-26
+concours_2023-12-17_architecte-1er-grade_fes-meknes,Concours,Administratif et technique,2023-12-17,2023-11-27,Architecte 1er grade,Fès-Meknès,,2,2026-12-26,2026-12-26
+concours_2023-12-17_dentiste1_fes-meknes,Concours,Médical,2023-12-17,2023-11-27,Chirurgien-dentiste 1er grade,Fès-Meknès,,4,2026-12-26,2026-12-26
+concours_2023-12-17_ingenieur-d-etat-1er-grade_fes-meknes,Concours,Administratif et technique,2023-12-17,2023-11-27,Ingenieur d'etat 1er grade,Fès-Meknès,,2,2026-12-26,2026-12-26
+concours_2023-12-17_medecin1_fes-meknes,Concours,Médical,2023-12-17,2023-11-27,Médecin 1er grade,Fès-Meknès,,30,2026-12-26,2026-12-26
+concours_2023-12-17_pharmacien1_fes-meknes,Concours,Médical,2023-12-17,2023-11-27,Pharmacien 1er grade,Fès-Meknès,,3,2026-12-26,2026-12-26
+concours_2023-12-17_adjoint-technique-2eme-grade_fes-meknes,Concours,Administratif et technique,2023-12-17,2023-11-22,Adjoint Technique 2e grade,Fès-Meknès,Aide Soignant report,15,2026-12-26,2026-12-26
+concours_2023-12-17_adjoint-technique-2eme-grade_fes-meknes_2,Concours,Administratif et technique,2023-12-17,2023-11-22,Adjoint Technique 2e grade,Fès-Meknès,Mecanique Auto report,10,2026-12-26,2026-12-26
+concours_2023-12-17_technicien-4eme-grade_fes-meknes,Concours,Administratif et technique,2023-12-17,2023-11-22,Technicien 4e grade,Fès-Meknès,Technicien Ambulancier report,2,2026-12-26,2026-12-26
+concours_2023-12-17_adjoint-technique-2eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2023-12-17,2023-11-18,Adjoint Technique 2e grade,Béni Mellal-Khénifra,Aide soignant,119,2026-12-26,2026-12-26
+concours_2023-12-17_administrateur-2eme-grade-total_beni-mellal-khenifra,Concours,Administratif et technique,2023-12-17,2023-11-17,Administrateur 2e grade Total,Béni Mellal-Khénifra,,3,2026-12-26,2026-12-26
+concours_2023-12-17_ingenieur-d-etat-1er-grade_beni-mellal-khenifra,Concours,Administratif et technique,2023-12-17,2023-11-17,Ingenieur d'etat 1er grade,Béni Mellal-Khénifra,,1,2026-12-26,2026-12-26
+concours_2023-12-17_medecin1_beni-mellal-khenifra,Concours,Médical,2023-12-17,2023-11-17,Médecin 1er grade,Béni Mellal-Khénifra,,26,2026-12-26,2026-12-26
+concours_2023-12-17_pharmacien1_beni-mellal-khenifra,Concours,Médical,2023-12-17,2023-11-17,Pharmacien 1er grade,Béni Mellal-Khénifra,,2,2026-12-26,2026-12-26
+concours_2023-12-17_technicien-4eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2023-12-17,2023-11-17,Technicien 4e grade,Béni Mellal-Khénifra,Technicien ambulancier,10,2026-12-26,2026-12-26
+concours_2023-12-17_technicien-4eme-grade_draa-tafilalet,Concours,Administratif et technique,2023-12-17,2023-11-02,Technicien 4e grade,Drâa-Tafilalet,Tafilalelt Technicien ambulancier,5,2026-12-26,2026-12-26
+concours_2023-12-17_technicien-4eme-grade_draa-tafilalet_2,Concours,Administratif et technique,2023-12-17,2023-10-31,Technicien 4e grade,Drâa-Tafilalet,Tafilalelt,10,2026-12-26,2026-12-26
+concours_2023-12-10_administrateur-3eme-grade-total_draa-tafilalet,Concours,Administratif et technique,2023-12-10,2023-10-26,Administrateur 3e grade Total,Drâa-Tafilalet,Report,25,2026-12-26,2026-12-26
+concours_2023-12-03_adjoint-technique-2eme-grade_guelmim-oued-noun,Concours,Administratif et technique,2023-12-03,2023-11-03,Adjoint Technique 2e grade,Guelmim-Oued Noun,Aide soignant,10,2026-12-26,2026-12-26
+concours_2023-12-03_adjoint-technique-2eme-grade_guelmim-oued-noun_2,Concours,Administratif et technique,2023-12-03,2023-11-03,Adjoint Technique 2e grade,Guelmim-Oued Noun,Mécanique auto,3,2026-12-26,2026-12-26
+concours_2023-12-03_technicien-4eme-grade_guelmim-oued-noun,Concours,Administratif et technique,2023-12-03,2023-11-03,Technicien 4e grade,Guelmim-Oued Noun,Techncien ambulancier,4,2026-12-26,2026-12-26
 concours_2023-11-26_infirmier-e-et-technicien-de-sante-1er-grade_fes-meknes,Concours,Paramédical,2023-11-26,2023-11-03,Infirmier(e) et Technicien de Santé 1er grade,Fès-Meknès,Prolongation,248,2026-12-26,2026-12-26
 concours_2023-11-26_infirmier-e-et-technicien-de-sante-1er-grade_rabat-sale-kenitra,Concours,Paramédical,2023-11-26,2023-11-03,Infirmier(e) et Technicien de Santé 1er grade,Rabat-Salé-Kénitra,,120,2026-12-26,2026-12-26
+concours_2023-11-26_adjoint-technique-2eme-grade_souss-massa,Concours,Administratif et technique,2023-11-26,2023-11-01,Adjoint Technique 2e grade,Souss-Massa,,2,2026-12-26,2026-12-26
+concours_2023-11-26_architecte-1er-grade_souss-massa,Concours,Administratif et technique,2023-11-26,2023-11-01,Architecte 1er grade,Souss-Massa,,2,2026-12-26,2026-12-26
 concours_2023-11-26_infirmier-e-et-technicien-de-sante-1er-grade_souss-massa,Concours,Paramédical,2023-11-26,2023-11-01,Infirmier(e) et Technicien de Santé 1er grade,Souss-Massa,,281,2026-12-26,2026-12-26
+concours_2023-11-26_ingenieur-d-etat-1er-grade_souss-massa,Concours,Administratif et technique,2023-11-26,2023-11-01,Ingenieur d'etat 1er grade,Souss-Massa,,2,2026-12-26,2026-12-26
 concours_2023-11-26_infirmier-e-et-technicien-de-sante-1er-grade_l-oriental,Concours,Paramédical,2023-11-26,2023-10-31,Infirmier(e) et Technicien de Santé 1er grade,L'Oriental,,298,2026-12-26,2026-12-26
 concours_2023-11-26_infirmier-e-et-technicien-de-sante-1er-grade_casablanca-settat,Concours,Paramédical,2023-11-26,2023-10-27,Infirmier(e) et Technicien de Santé 1er grade,Casablanca-Settat,,110,2026-12-26,2026-12-26
 concours_2023-11-26_infirmier-e-et-technicien-de-sante-1er-grade_marrakech-safi,Concours,Paramédical,2023-11-26,2023-10-26,Infirmier(e) et Technicien de Santé 1er grade,Marrakech-Safi,,398,2026-12-26,2026-12-26
 concours_2023-11-26_infirmier-e-et-technicien-de-sante-1er-grade_tanger-tetouan-al-hoceima,Concours,Paramédical,2023-11-26,2023-10-26,Infirmier(e) et Technicien de Santé 1er grade,Tanger-Tétouan-Al Hoceïma,,283,2026-12-26,2026-12-26
+concours_2023-11-26_administrateur-2eme-grade-total_draa-tafilalet,Concours,Administratif et technique,2023-11-26,2023-10-24,Administrateur 2e grade Total,Drâa-Tafilalet,,15,2026-12-26,2026-12-26
+concours_2023-11-26_administrateur-2eme-grade-total_draa-tafilalet_2,Concours,Administratif et technique,2023-11-26,2023-10-16,Administrateur 2e grade Total,Drâa-Tafilalet,,6,2026-12-26,2026-12-26
+concours_2023-11-19_medecin1_rabat-sale-kenitra,Concours,Médical,2023-11-19,2023-10-26,Médecin 1er grade,Rabat-Salé-Kénitra,,60,2026-12-26,2026-12-26
+concours_2023-11-19_technicien-3eme-grade_draa-tafilalet,Concours,Administratif et technique,2023-11-19,2023-10-16,Technicien 3e grade,Drâa-Tafilalet,,10,2026-12-26,2026-12-26
+concours_2023-11-12_adjoint-technique-2eme-grade_laayoune-sakia-el-hamra,Concours,Administratif et technique,2023-11-12,2023-10-18,Adjoint Technique 2e grade,Laâyoune-Sakia El Hamra,Aide soignant,10,2026-12-26,2026-12-26
+concours_2023-11-12_adjoint-technique-2eme-grade_laayoune-sakia-el-hamra_2,Concours,Administratif et technique,2023-11-12,2023-10-18,Adjoint Technique 2e grade,Laâyoune-Sakia El Hamra,Mécanique Auto,4,2026-12-26,2026-12-26
+concours_2023-11-12_administrateur-2eme-grade-total_laayoune-sakia-el-hamra,Concours,Administratif et technique,2023-11-12,2023-10-18,Administrateur 2e grade Total,Laâyoune-Sakia El Hamra,,3,2026-12-26,2026-12-26
 concours_2023-11-12_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2023-11-12,2023-10-13,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,,25,2026-12-26,2026-12-26
+concours_2023-11-12_architecte-1er-grade_tanger-tetouan-al-hoceima,Concours,Administratif et technique,2023-11-12,2023-09-26,Architecte 1er grade,Tanger-Tétouan-Al Hoceïma,,1,2026-12-26,2026-12-26
+concours_2023-11-12_ingenieur-d-etat-1er-grade_tanger-tetouan-al-hoceima,Concours,Administratif et technique,2023-11-12,2023-09-26,Ingenieur d'etat 1er grade,Tanger-Tétouan-Al Hoceïma,,2,2026-12-26,2026-12-26
+concours_2023-11-05_adjoint-technique-2eme-grade_draa-tafilalet,Concours,Administratif et technique,2023-11-05,2023-10-09,Adjoint Technique 2e grade,Drâa-Tafilalet,Aide Soignant,20,2026-12-26,2026-12-26
+concours_2023-10-29_administrateur-2eme-grade-total_tanger-tetouan-al-hoceima,Concours,Administratif et technique,2023-10-29,2023-09-26,Administrateur 2e grade Total,Tanger-Tétouan-Al Hoceïma,,14,2026-12-26,2026-12-26
+concours_2023-10-29_technicien-3eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2023-10-29,2023-08-03,Technicien 3e grade,Béni Mellal-Khénifra,Report,10,2026-12-26,2026-12-26
+concours_2023-10-29_technicien-4eme-grade_administration-centrale,Concours,Administratif et technique,2023-10-29,2023-06-19,Technicien 4e grade,Administration centrale,,100,2026-12-26,2026-12-26
+concours_2023-10-22_architecte-1er-grade_guelmim-oued-noun,Concours,Administratif et technique,2023-10-22,2023-09-21,Architecte 1er grade,Guelmim-Oued Noun,,2,2026-12-26,2026-12-26
+concours_2023-10-22_dentiste1_guelmim-oued-noun,Concours,Médical,2023-10-22,2023-09-21,Chirurgien-dentiste 1er grade,Guelmim-Oued Noun,,2,2026-12-26,2026-12-26
+concours_2023-10-22_medecin1_guelmim-oued-noun,Concours,Médical,2023-10-22,2023-09-21,Médecin 1er grade,Guelmim-Oued Noun,,20,2026-12-26,2026-12-26
+concours_2023-10-22_pharmacien1_guelmim-oued-noun,Concours,Médical,2023-10-22,2023-09-21,Pharmacien 1er grade,Guelmim-Oued Noun,,3,2026-12-26,2026-12-26
+concours_2023-10-15_adjoint-technique-2eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2023-10-15,2023-08-07,Adjoint Technique 2e grade,Béni Mellal-Khénifra,(Mécanique Auto) report,15,2026-12-26,2026-12-26
+concours_2023-10-15_technicien-4eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2023-10-15,2023-08-03,Technicien 4e grade,Béni Mellal-Khénifra,Report,4,2026-12-26,2026-12-26
+concours_2023-10-15_technicien-3eme-grade_administration-centrale,Concours,Administratif et technique,2023-10-15,2023-06-19,Technicien 3e grade,Administration centrale,,100,2026-12-26,2026-12-26
 concours_2023-10-08_infirmier-e-et-technicien-de-sante-1er-grade_dakhla-oued-ed-dahab,Concours,Paramédical,2023-10-08,2023-09-18,Infirmier(e) et Technicien de Santé 1er grade,Dakhla-Oued Ed-Dahab,,61,2026-12-26,2026-12-26
 concours_2023-10-08_infirmier-e-et-technicien-de-sante-1er-grade_laayoune-sakia-el-hamra,Concours,Paramédical,2023-10-08,2023-09-14,Infirmier(e) et Technicien de Santé 1er grade,Laâyoune-Sakia El Hamra,,78,2026-12-26,2026-12-26
+concours_2023-10-08_architecte-1er-grade_laayoune-sakia-el-hamra,Concours,Administratif et technique,2023-10-08,2023-09-13,Architecte 1er grade,Laâyoune-Sakia El Hamra,,1,2026-12-26,2026-12-26
+concours_2023-10-08_ingenieur-d-etat-1er-grade_laayoune-sakia-el-hamra,Concours,Administratif et technique,2023-10-08,2023-09-13,Ingenieur d'etat 1er grade,Laâyoune-Sakia El Hamra,,1,2026-12-26,2026-12-26
+concours_2023-10-08_medecin1_laayoune-sakia-el-hamra,Concours,Médical,2023-10-08,2023-09-13,Médecin 1er grade,Laâyoune-Sakia El Hamra,,17,2026-12-26,2026-12-26
+concours_2023-10-08_pharmacien1_laayoune-sakia-el-hamra,Concours,Médical,2023-10-08,2023-09-13,Pharmacien 1er grade,Laâyoune-Sakia El Hamra,,4,2026-12-26,2026-12-26
+concours_2023-10-08_adjoint-technique-2eme-grade_tanger-tetouan-al-hoceima,Concours,Administratif et technique,2023-10-08,2023-06-26,Adjoint Technique 2e grade,Tanger-Tétouan-Al Hoceïma,Report,8,2026-12-26,2026-12-26
 concours_2023-10-01_infirmier-e-et-technicien-de-sante-1er-grade_beni-mellal-khenifra,Concours,Paramédical,2023-10-01,2023-09-14,Infirmier(e) et Technicien de Santé 1er grade,Béni Mellal-Khénifra,,300,2026-12-26,2026-12-26
 concours_2023-10-01_infirmier-e-et-technicien-de-sante-1er-grade_guelmim-oued-noun,Concours,Paramédical,2023-10-01,2023-09-12,Infirmier(e) et Technicien de Santé 1er grade,Guelmim-Oued Noun,,130,2026-12-26,2026-12-26
+concours_2023-09-24_dentiste1_beni-mellal-khenifra,Concours,Médical,2023-09-24,2023-08-03,Chirurgien-dentiste 1er grade,Béni Mellal-Khénifra,Report,2,2026-12-26,2026-12-26
+concours_2023-09-24_medecin1_beni-mellal-khenifra,Concours,Médical,2023-09-24,2023-08-03,Médecin 1er grade,Béni Mellal-Khénifra,Report,30,2026-12-26,2026-12-26
+concours_2023-09-24_pharmacien1_beni-mellal-khenifra,Concours,Médical,2023-09-24,2023-08-03,Pharmacien 1er grade,Béni Mellal-Khénifra,Report,5,2026-12-26,2026-12-26
+concours_2023-09-20_professeurs-assistants_administration-centrale,Concours,Administratif et technique,2023-09-20,2023-07-11,Professeurs Assistants,Administration centrale,,200,2026-12-26,2026-12-26
+concours_2023-09-10_dentiste1_tanger-tetouan-al-hoceima,Concours,Médical,2023-09-10,2023-06-26,Chirurgien-dentiste 1er grade,Tanger-Tétouan-Al Hoceïma,,3,2026-12-26,2026-12-26
+concours_2023-09-10_medecin1_tanger-tetouan-al-hoceima,Concours,Médical,2023-09-10,2023-06-26,Médecin 1er grade,Tanger-Tétouan-Al Hoceïma,,50,2026-12-26,2026-12-26
+concours_2023-09-10_pharmacien1_tanger-tetouan-al-hoceima,Concours,Médical,2023-09-10,2023-06-26,Pharmacien 1er grade,Tanger-Tétouan-Al Hoceïma,,4,2026-12-26,2026-12-26
+concours_2023-09-10_technicien-3eme-grade_tanger-tetouan-al-hoceima,Concours,Administratif et technique,2023-09-10,2023-06-26,Technicien 3e grade,Tanger-Tétouan-Al Hoceïma,,20,2026-12-26,2026-12-26
+concours_2023-09-10_technicien-4eme-grade_tanger-tetouan-al-hoceima,Concours,Administratif et technique,2023-09-10,2023-06-26,Technicien 4e grade,Tanger-Tétouan-Al Hoceïma,,20,2026-12-26,2026-12-26
 concours_2023-09-03_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2023-09-03,2023-08-09,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,,367,2026-12-26,2026-12-26
 concours_2023-07-29_infirmier-e-et-technicien-de-sante-1er-grade_l-oriental,Concours,Paramédical,2023-07-29,2023-07-11,Infirmier(e) et Technicien de Santé 1er grade,L'Oriental,,54,2026-12-26,2026-12-26
+concours_2023-07-29_administrateur-3eme-grade-total_marrakech-safi,Concours,Administratif et technique,2023-07-29,2023-06-13,Administrateur 3e grade Total,Marrakech-Safi,Réctificatif,30,2026-12-26,2026-12-26
+concours_2023-07-23_administrateur-3eme-grade-total_tanger-tetouan-al-hoceima,Concours,Administratif et technique,2023-07-23,2023-06-26,Administrateur 3e grade Total,Tanger-Tétouan-Al Hoceïma,,5,2026-12-26,2026-12-26
+concours_2023-07-23_administrateur-3eme-grade-total_administration-centrale,Concours,Administratif et technique,2023-07-23,2023-06-19,Administrateur 3e grade Total,Administration centrale,,150,2026-12-26,2026-12-26
+concours_2023-07-23_administrateur-2eme-grade-total_marrakech-safi,Concours,Administratif et technique,2023-07-23,2023-06-13,Administrateur 2e grade Total,Marrakech-Safi,,10,2026-12-26,2026-12-26
+concours_2023-07-16_adjoint-technique-2eme-grade_draa-tafilalet,Concours,Administratif et technique,2023-07-16,2023-06-13,Adjoint Technique 2e grade,Drâa-Tafilalet,Aide soignant,20,2026-12-26,2026-12-26
+concours_2023-07-16_administrateur-2eme-grade-total_draa-tafilalet,Concours,Administratif et technique,2023-07-16,2023-06-13,Administrateur 2e grade Total,Drâa-Tafilalet,,4,2026-12-26,2026-12-26
+concours_2023-07-16_technicien-3eme-grade_marrakech-safi,Concours,Administratif et technique,2023-07-16,2023-06-13,Technicien 3e grade,Marrakech-Safi,,30,2026-12-26,2026-12-26
+concours_2023-07-09_administrateur-2eme-grade-total_administration-centrale,Concours,Administratif et technique,2023-07-09,2023-06-12,Administrateur 2e grade Total,Administration centrale,,100,2026-12-26,2026-12-26
+concours_2023-07-09_technicien-4eme-grade_marrakech-safi,Concours,Administratif et technique,2023-07-09,2023-06-06,Technicien 4e grade,Marrakech-Safi,,10,2026-12-26,2026-12-26
+concours_2023-06-18_ingenieur-d-etat-1er-grade_draa-tafilalet,Concours,Administratif et technique,2023-06-18,2023-05-29,Ingenieur d'etat 1er grade,Drâa-Tafilalet,,3,2026-12-26,2026-12-26
+concours_2023-06-18_adjoint-technique-2eme-grade_draa-tafilalet,Concours,Administratif et technique,2023-06-18,2023-05-26,Adjoint Technique 2e grade,Drâa-Tafilalet,Mécanique auto,5,2026-12-26,2026-12-26
+concours_2023-06-18_dentiste1_draa-tafilalet,Concours,Médical,2023-06-18,2023-05-26,Chirurgien-dentiste 1er grade,Drâa-Tafilalet,,5,2026-12-26,2026-12-26
+concours_2023-06-18_medecin1_draa-tafilalet,Concours,Médical,2023-06-18,2023-05-26,Médecin 1er grade,Drâa-Tafilalet,,45,2026-12-26,2026-12-26
+concours_2023-06-18_pharmacien1_draa-tafilalet,Concours,Médical,2023-06-18,2023-05-26,Pharmacien 1er grade,Drâa-Tafilalet,,10,2026-12-26,2026-12-26
+concours_2023-06-11_adjoint-technique-2eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2023-06-11,2023-05-24,Adjoint Technique 2e grade,Béni Mellal-Khénifra,(aide soignant),49,2026-12-26,2026-12-26
 concours_2023-06-11_infirmier-e-et-technicien-de-sante-1er-grade_beni-mellal-khenifra,Concours,Paramédical,2023-06-11,2023-05-24,Infirmier(e) et Technicien de Santé 1er grade,Béni Mellal-Khénifra,,32,2026-12-26,2026-12-26
+concours_2023-06-11_medecin1_beni-mellal-khenifra,Concours,Médical,2023-06-11,2023-05-24,Médecin 1er grade,Béni Mellal-Khénifra,,18,2026-12-26,2026-12-26
+concours_2023-06-11_pharmacien1_beni-mellal-khenifra,Concours,Médical,2023-06-11,2023-05-24,Pharmacien 1er grade,Béni Mellal-Khénifra,,1,2026-12-26,2026-12-26
+concours_2023-06-11_architecte-1er-grade_fes-meknes,Concours,Administratif et technique,2023-06-11,2023-05-21,Architecte 1er grade,Fès-Meknès,,1,2026-12-26,2026-12-26
+concours_2023-06-11_dentiste1_fes-meknes,Concours,Médical,2023-06-11,2023-05-21,Chirurgien-dentiste 1er grade,Fès-Meknès,,2,2026-12-26,2026-12-26
+concours_2023-06-11_pharmacien1_fes-meknes,Concours,Médical,2023-06-11,2023-05-21,Pharmacien 1er grade,Fès-Meknès,,1,2026-12-26,2026-12-26
+concours_2023-06-11_technicien-3eme-grade_fes-meknes,Concours,Administratif et technique,2023-06-11,2023-05-21,Technicien 3e grade,Fès-Meknès,,16,2026-12-26,2026-12-26
+concours_2023-05-28_medecin1_fes-meknes,Concours,Médical,2023-05-28,2023-05-10,Médecin 1er grade,Fès-Meknès,,8,2026-12-26,2026-12-26
 concours_2023-05-14_infirmier-e-et-technicien-de-sante-1er-grade_beni-mellal-khenifra,Concours,Paramédical,2023-05-14,2023-04-06,Infirmier(e) et Technicien de Santé 1er grade,Béni Mellal-Khénifra,Reporté,40,2026-12-26,2026-12-26
+concours_2023-05-07_medecin1_tanger-tetouan-al-hoceima,Concours,Médical,2023-05-07,2023-04-19,Médecin 1er grade,Tanger-Tétouan-Al Hoceïma,,24,2026-12-26,2026-12-26
 concours_2023-05-07_infirmier-e-et-technicien-de-sante-1er-grade_guelmim-oued-noun,Concours,Paramédical,2023-05-07,2023-04-17,Infirmier(e) et Technicien de Santé 1er grade,Guelmim-Oued Noun,,20,2026-12-26,2026-12-26
 concours_2023-05-07_pharmacien1_administration-centrale,Concours,Médical,2023-05-07,2023-04-13,Pharmacien 1er grade,Administration centrale,,30,2026-12-26,2026-12-26
 concours_2023-05-07_infirmier-e-et-technicien-de-sante-1er-grade_rabat-sale-kenitra,Concours,Paramédical,2023-05-07,2023-04-12,Infirmier(e) et Technicien de Santé 1er grade,Rabat-Salé-Kénitra,,115,2026-12-26,2026-12-26
+concours_2023-05-07_medecin1_rabat-sale-kenitra,Concours,Médical,2023-05-07,2023-04-12,Médecin 1er grade,Rabat-Salé-Kénitra,,30,2026-12-26,2026-12-26
+concours_2023-04-30_medecin1_beni-mellal-khenifra,Concours,Médical,2023-04-30,2023-04-04,Médecin 1er grade,Béni Mellal-Khénifra,,20,2026-12-26,2026-12-26
+concours_2023-04-30_pharmacien1_beni-mellal-khenifra,Concours,Médical,2023-04-30,2023-04-04,Pharmacien 1er grade,Béni Mellal-Khénifra,,3,2026-12-26,2026-12-26
+concours_2023-04-30_technicien-4eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2023-04-30,2023-04-04,Technicien 4e grade,Béni Mellal-Khénifra,Technicien ambulancier,6,2026-12-26,2026-12-26
+concours_2023-04-30_technicien-4eme-grade_tanger-tetouan-al-hoceima,Concours,Administratif et technique,2023-04-30,2023-03-31,Technicien 4e grade,Tanger-Tétouan-Al Hoceïma,Rectifié technicien ambulancier,3,2026-12-26,2026-12-26
 concours_2023-04-20_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2023-04-20,2023-04-04,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,,67,2026-12-26,2026-12-26
+concours_2023-04-16_adjoint-technique-3eme-grade_tanger-tetouan-al-hoceima,Concours,Administratif et technique,2023-04-16,2023-03-28,Adjoint Technique 3e grade,Tanger-Tétouan-Al Hoceïma,(mecanique auto),4,2026-12-26,2026-12-26
+concours_2023-04-16_ingenieur-d-etat-1er-grade_tanger-tetouan-al-hoceima,Concours,Administratif et technique,2023-04-16,2023-03-28,Ingenieur d'etat 1er grade,Tanger-Tétouan-Al Hoceïma,,1,2026-12-26,2026-12-26
+concours_2023-04-16_medecin1_tanger-tetouan-al-hoceima,Concours,Médical,2023-04-16,2023-03-28,Médecin 1er grade,Tanger-Tétouan-Al Hoceïma,,19,2026-12-26,2026-12-26
 concours_2023-04-16_architecte-1er-grade_dakhla-oued-ed-dahab,Concours,Administratif et technique,2023-04-16,2023-03-23,Architecte 1er grade,Dakhla-Oued Ed-Dahab,,1,2026-12-26,2026-12-26
 concours_2023-04-16_infirmier-e-et-technicien-de-sante-1er-grade_dakhla-oued-ed-dahab,Concours,Paramédical,2023-04-16,2023-03-23,Infirmier(e) et Technicien de Santé 1er grade,Dakhla-Oued Ed-Dahab,,6,2026-12-26,2026-12-26
+concours_2023-04-16_medecin1_dakhla-oued-ed-dahab,Concours,Médical,2023-04-16,2023-03-23,Médecin 1er grade,Dakhla-Oued Ed-Dahab,Eddahhab,3,2026-12-26,2026-12-26
+concours_2023-04-16_pharmacien1_dakhla-oued-ed-dahab,Concours,Médical,2023-04-16,2023-03-23,Pharmacien 1er grade,Dakhla-Oued Ed-Dahab,,1,2026-12-26,2026-12-26
+concours_2023-04-16_adjoint-technique-2eme-grade_administration-centrale,Concours,Administratif et technique,2023-04-16,2023-02-28,Adjoint Technique 2e grade,Administration centrale,,50,2026-12-26,2026-12-26
+concours_2023-04-09_technicien-4eme-grade_administration-centrale,Concours,Administratif et technique,2023-04-09,2023-02-28,Technicien 4e grade,Administration centrale,,50,2026-12-26,2026-12-26
 concours_2023-04-02_infirmier-e-et-technicien-de-sante-1er-grade_guelmim-oued-noun,Concours,Paramédical,2023-04-02,2023-02-24,Infirmier(e) et Technicien de Santé 1er grade,Guelmim-Oued Noun,,40,2026-12-26,2026-12-26
+concours_2023-04-02_technicien-3eme-grade_marrakech-safi,Concours,Administratif et technique,2023-04-02,2023-02-21,Technicien 3e grade,Marrakech-Safi,,20,2026-12-26,2026-12-26
+concours_2023-04-02_technicien-3eme-grade_administration-centrale,Concours,Administratif et technique,2023-04-02,2023-02-20,Technicien 3e grade,Administration centrale,,80,2026-12-26,2026-12-26
+concours_2023-03-26_medecin1_tanger-tetouan-al-hoceima,Concours,Médical,2023-03-26,2023-03-03,Médecin 1er grade,Tanger-Tétouan-Al Hoceïma,,31,2026-12-26,2026-12-26
+concours_2023-03-26_administrateur-2eme-grade-total_marrakech-safi,Concours,Administratif et technique,2023-03-26,2023-02-21,Administrateur 2e grade Total,Marrakech-Safi,,25,2026-12-26,2026-12-26
+concours_2023-03-26_administrateur-2eme-grade-total_administration-centrale,Concours,Administratif et technique,2023-03-26,2023-02-20,Administrateur 2e grade Total,Administration centrale,,30,2026-12-26,2026-12-26
+concours_2023-03-20_professeurs-assistants_administration-centrale,Concours,Administratif et technique,2023-03-20,2023-02-21,Professeurs Assistants,Administration centrale,,150,2026-12-26,2026-12-26
+concours_2023-03-19_dentiste1_draa-tafilalet,Concours,Médical,2023-03-19,2023-02-28,Chirurgien-dentiste 1er grade,Drâa-Tafilalet,,2,2026-12-26,2026-12-26
+concours_2023-03-19_medecin1_draa-tafilalet,Concours,Médical,2023-03-19,2023-02-28,Médecin 1er grade,Drâa-Tafilalet,,37,2026-12-26,2026-12-26
+concours_2023-03-19_pharmacien1_draa-tafilalet,Concours,Médical,2023-03-19,2023-02-28,Pharmacien 1er grade,Drâa-Tafilalet,,6,2026-12-26,2026-12-26
+concours_2023-03-19_administrateur-3eme-grade-total_marrakech-safi,Concours,Administratif et technique,2023-03-19,2023-02-21,Administrateur 3e grade Total,Marrakech-Safi,,20,2026-12-26,2026-12-26
+concours_2023-03-19_administrateur-3eme-grade-total_administration-centrale,Concours,Administratif et technique,2023-03-19,2023-02-20,Administrateur 3e grade Total,Administration centrale,,70,2026-12-26,2026-12-26
 concours_2023-03-19_infirmier-e-et-technicien-de-sante-1er-grade_administration-centrale,Concours,Paramédical,2023-03-19,2023-02-20,Infirmier(e) et Technicien de Santé 1er grade,Administration centrale,,18,2026-12-26,2026-12-26
 concours_2023-03-19_infirmier-e-et-technicien-de-sante-1er-grade_laayoune-sakia-el-hamra,Concours,Paramédical,2023-03-19,2023-02-20,Infirmier(e) et Technicien de Santé 1er grade,Laâyoune-Sakia El Hamra,,25,2026-12-26,2026-12-26
 concours_2023-03-12_infirmier-e-et-technicien-de-sante-1er-grade_beni-mellal-khenifra,Concours,Paramédical,2023-03-12,2023-02-21,Infirmier(e) et Technicien de Santé 1er grade,Béni Mellal-Khénifra,,100,2026-12-26,2026-12-26
+concours_2023-03-12_technicien-3eme-grade_draa-tafilalet,Concours,Administratif et technique,2023-03-12,2023-02-21,Technicien 3e grade,Drâa-Tafilalet,,2,2026-12-26,2026-12-26
 concours_2023-03-12_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2023-03-12,2023-02-18,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,,25,2026-12-26,2026-12-26
-concours_2023-01-22_adjoint-technique-3eme-grade_dakhla-oued-ed-dahab,Concours,Administratif et technique,2023-01-22,2022-12-14,Adjoint Technique 3e grade,Dakhla-Oued Ed-Dahab,Chauffeur,4,2026-12-26,2026-12-26
-concours_2023-01-22_adjoint-technique-3eme-grade_dakhla-oued-ed-dahab_2,Concours,Administratif et technique,2023-01-22,2022-12-14,Adjoint Technique 3e grade,Dakhla-Oued Ed-Dahab,Aide soignant,15,2026-12-26,2026-12-26
+concours_2023-02-26_adjoint-technique-3eme-grade_rabat-sale-kenitra,Concours,Administratif et technique,2023-02-26,2023-01-27,Adjoint Technique 3e grade,Rabat-Salé-Kénitra,Aide soignant),85,2026-12-26,2026-12-26
+concours_2023-02-26_technicien-4eme-grade_rabat-sale-kenitra,Concours,Administratif et technique,2023-02-26,2023-01-27,Technicien 4e grade,Rabat-Salé-Kénitra,,10,2026-12-26,2026-12-26
+concours_2023-02-26_technicien-4eme-grade_rabat-sale-kenitra_2,Concours,Administratif et technique,2023-02-26,2023-01-27,Technicien 4e grade,Rabat-Salé-Kénitra,(tech ambulancier),13,2026-12-26,2026-12-26
+concours_2023-02-26_adjoint-technique-3eme-grade_laayoune-sakia-el-hamra,Concours,Administratif et technique,2023-02-26,2023-01-26,Adjoint Technique 3e grade,Laâyoune-Sakia El Hamra,Aide soignant),37,2026-12-26,2026-12-26
+concours_2023-02-26_technicien-4eme-grade_laayoune-sakia-el-hamra,Concours,Administratif et technique,2023-02-26,2023-01-26,Technicien 4e grade,Laâyoune-Sakia El Hamra,(tech ambulancier),5,2026-12-26,2026-12-26
+concours_2023-02-19_technicien-3eme-grade_casablanca-settat,Concours,Administratif et technique,2023-02-19,2022-12-15,Technicien 3e grade,Casablanca-Settat,,8,2026-12-26,2026-12-26
+concours_2023-02-19_technicien-4eme-grade_casablanca-settat,Concours,Administratif et technique,2023-02-19,2022-12-15,Technicien 4e grade,Casablanca-Settat,,8,2026-12-26,2026-12-26
+concours_2023-02-12_administrateur-3eme-grade-total_rabat-sale-kenitra,Concours,Administratif et technique,2023-02-12,2022-12-29,Administrateur 3e grade Total,Rabat-Salé-Kénitra,,6,2026-12-26,2026-12-26
+concours_2023-02-12_administrateur-2eme-grade-total_casablanca-settat,Concours,Administratif et technique,2023-02-12,2022-12-15,Administrateur 2e grade Total,Casablanca-Settat,,8,2026-12-26,2026-12-26
+concours_2023-02-12_administrateur-3eme-grade-total_casablanca-settat,Concours,Administratif et technique,2023-02-12,2022-12-15,Administrateur 3e grade Total,Casablanca-Settat,,4,2026-12-26,2026-12-26
+concours_2023-02-05_dentiste1_fes-meknes,Concours,Médical,2023-02-05,2023-01-16,Chirurgien-dentiste 1er grade,Fès-Meknès,,4,2026-12-26,2026-12-26
+concours_2023-02-05_medecin1_fes-meknes,Concours,Médical,2023-02-05,2023-01-16,Médecin 1er grade,Fès-Meknès,,30,2026-12-26,2026-12-26
+concours_2023-02-05_pharmacien1_fes-meknes,Concours,Médical,2023-02-05,2023-01-16,Pharmacien 1er grade,Fès-Meknès,,4,2026-12-26,2026-12-26
+concours_2023-02-05_adjoint-technique-3eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2023-02-05,2023-01-10,Adjoint Technique 3e grade,Béni Mellal-Khénifra,(aide soignant),78,2026-12-26,2026-12-26
+concours_2023-02-05_dentiste1_draa-tafilalet,Concours,Médical,2023-02-05,2023-01-10,Chirurgien-dentiste 1er grade,Drâa-Tafilalet,,5,2026-12-26,2026-12-26
+concours_2023-02-05_pharmacien1_draa-tafilalet,Concours,Médical,2023-02-05,2023-01-10,Pharmacien 1er grade,Drâa-Tafilalet,,10,2026-12-26,2026-12-26
+concours_2023-02-05_technicien-4eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2023-02-05,2023-01-10,Technicien 4e grade,Béni Mellal-Khénifra,(tech ambulancier),15,2026-12-26,2026-12-26
+concours_2023-02-05_adjoint-technique-3eme-grade_tanger-tetouan-al-hoceima,Concours,Administratif et technique,2023-02-05,2023-01-04,Adjoint Technique 3e grade,Tanger-Tétouan-Al Hoceïma,Aide soignant),80,2026-12-26,2026-12-26
+concours_2023-02-05_adjoint-technique-3eme-grade_tanger-tetouan-al-hoceima_2,Concours,Administratif et technique,2023-02-05,2023-01-04,Adjoint Technique 3e grade,Tanger-Tétouan-Al Hoceïma,Mécanique auto),16,2026-12-26,2026-12-26
+concours_2023-02-05_technicien-4eme-grade_tanger-tetouan-al-hoceima,Concours,Administratif et technique,2023-02-05,2023-01-04,Technicien 4e grade,Tanger-Tétouan-Al Hoceïma,(tech ambulancier),15,2026-12-26,2026-12-26
+concours_2023-02-05_adjoint-technique-2eme-grade_fes-meknes,Concours,Administratif et technique,2023-02-05,2023-01-02,Adjoint Technique 2e grade,Fès-Meknès,(Aide soignant),30,2026-12-26,2026-12-26
+concours_2023-02-05_technicien-4eme-grade_fes-meknes,Concours,Administratif et technique,2023-02-05,2023-01-02,Technicien 4e grade,Fès-Meknès,Technicien ambulacier),11,2026-12-26,2026-12-26
+concours_2023-02-05_adjoint-technique-3eme-grade_casablanca-settat,Concours,Administratif et technique,2023-02-05,2022-12-31,Adjoint Technique 3e grade,Casablanca-Settat,(Aide Soignant),80,2026-12-26,2026-12-26
+concours_2023-02-05_technicien-4eme-grade_casablanca-settat,Concours,Administratif et technique,2023-02-05,2022-12-31,Technicien 4e grade,Casablanca-Settat,Tech ambulancier),25,2026-12-26,2026-12-26
+concours_2023-02-05_dentiste1_rabat-sale-kenitra,Concours,Médical,2023-02-05,2022-12-29,Chirurgien-dentiste 1er grade,Rabat-Salé-Kénitra,,5,2026-12-26,2026-12-26
+concours_2023-02-05_medecin1_rabat-sale-kenitra,Concours,Médical,2023-02-05,2022-12-29,Médecin 1er grade,Rabat-Salé-Kénitra,,60,2026-12-26,2026-12-26
+concours_2023-02-05_pharmacien1_rabat-sale-kenitra,Concours,Médical,2023-02-05,2022-12-29,Pharmacien 1er grade,Rabat-Salé-Kénitra,,3,2026-12-26,2026-12-26
+concours_2023-02-05_adjoint-technique-2eme-grade_draa-tafilalet,Concours,Administratif et technique,2023-02-05,2022-12-20,Adjoint Technique 2e grade,Drâa-Tafilalet,(Aide soignant) report,55,2026-12-26,2026-12-26
+concours_2023-02-05_adjoint-technique-3eme-grade_draa-tafilalet,Concours,Administratif et technique,2023-02-05,2022-12-20,Adjoint Technique 3e grade,Drâa-Tafilalet,(chauffeur) report,15,2026-12-26,2026-12-26
+concours_2023-02-05_technicien-4eme-grade_draa-tafilalet,Concours,Administratif et technique,2023-02-05,2022-12-20,Technicien 4e grade,Drâa-Tafilalet,(tech ambulancier) report,8,2026-12-26,2026-12-26
+concours_2023-01-29_ingenieur-d-etat-1er-grade_administration-centrale,Concours,Administratif et technique,2023-01-29,2022-12-06,Ingenieur d'etat 1er grade,Administration centrale,,5,2026-12-26,2026-12-26
+concours_2023-01-29_technicien-3eme-grade_administration-centrale,Concours,Administratif et technique,2023-01-29,2022-12-06,Technicien 3e grade,Administration centrale,,10,2026-12-26,2026-12-26
+concours_2023-01-22_administrateur-2eme-grade-total_beni-mellal-khenifra,Concours,Administratif et technique,2023-01-22,2022-12-20,Administrateur 2e grade Total,Béni Mellal-Khénifra,,11,2026-12-26,2026-12-26
+concours_2023-01-22_administrateur-3eme-grade-total_beni-mellal-khenifra,Concours,Administratif et technique,2023-01-22,2022-12-20,Administrateur 3e grade Total,Béni Mellal-Khénifra,,4,2026-12-26,2026-12-26
+concours_2023-01-22_adjoint-technique-2eme-grade_casablanca-settat,Concours,Administratif et technique,2023-01-22,2022-12-15,Adjoint Technique 2e grade,Casablanca-Settat,Chauffeurs,7,2026-12-26,2026-12-26
+concours_2023-01-22_dentiste1_casablanca-settat,Concours,Médical,2023-01-22,2022-12-15,Chirurgien-dentiste 1er grade,Casablanca-Settat,,5,2026-12-26,2026-12-26
+concours_2023-01-22_ingenieur-d-etat-1er-grade_casablanca-settat,Concours,Administratif et technique,2023-01-22,2022-12-15,Ingenieur d'etat 1er grade,Casablanca-Settat,,2,2026-12-26,2026-12-26
+concours_2023-01-22_medecin1_casablanca-settat,Concours,Médical,2023-01-22,2022-12-15,Médecin 1er grade,Casablanca-Settat,,50,2026-12-26,2026-12-26
+concours_2023-01-22_pharmacien1_casablanca-settat,Concours,Médical,2023-01-22,2022-12-15,Pharmacien 1er grade,Casablanca-Settat,,5,2026-12-26,2026-12-26
+concours_2023-01-22_adjoint-technique-3eme-grade_dakhla-oued-ed-dahab,Concours,Administratif et technique,2023-01-22,2022-12-14,Adjoint Technique 3e grade,Dakhla-Oued Ed-Dahab,Aide soignant,15,2026-12-26,2026-12-26
+concours_2023-01-22_adjoint-technique-3eme-grade_dakhla-oued-ed-dahab_2,Concours,Administratif et technique,2023-01-22,2022-12-14,Adjoint Technique 3e grade,Dakhla-Oued Ed-Dahab,Chauffeur,4,2026-12-26,2026-12-26
 concours_2023-01-22_architecte-1er-grade_dakhla-oued-ed-dahab,Concours,Administratif et technique,2023-01-22,2022-12-14,Architecte 1er grade,Dakhla-Oued Ed-Dahab,,1,2026-12-26,2026-12-26
+concours_2023-01-22_medecin1_dakhla-oued-ed-dahab,Concours,Médical,2023-01-22,2022-12-14,Médecin 1er grade,Dakhla-Oued Ed-Dahab,,5,2026-12-26,2026-12-26
+concours_2023-01-22_pharmacien1_dakhla-oued-ed-dahab,Concours,Médical,2023-01-22,2022-12-14,Pharmacien 1er grade,Dakhla-Oued Ed-Dahab,,2,2026-12-26,2026-12-26
 concours_2023-01-22_technicien-3eme-grade_dakhla-oued-ed-dahab,Concours,Administratif et technique,2023-01-22,2022-12-14,Technicien 3e grade,Dakhla-Oued Ed-Dahab,,10,2026-12-26,2026-12-26
 concours_2023-01-22_technicien-4eme-grade_dakhla-oued-ed-dahab,Concours,Administratif et technique,2023-01-22,2022-12-14,Technicien 4e grade,Dakhla-Oued Ed-Dahab,,4,2026-12-26,2026-12-26
+concours_2023-01-22_dentiste1_tanger-tetouan-al-hoceima,Concours,Médical,2023-01-22,2022-12-07,Chirurgien-dentiste 1er grade,Tanger-Tétouan-Al Hoceïma,,2,2026-12-26,2026-12-26
+concours_2023-01-22_medecin1_tanger-tetouan-al-hoceima,Concours,Médical,2023-01-22,2022-12-07,Médecin 1er grade,Tanger-Tétouan-Al Hoceïma,,50,2026-12-26,2026-12-26
+concours_2023-01-22_pharmacien1_tanger-tetouan-al-hoceima,Concours,Médical,2023-01-22,2022-12-07,Pharmacien 1er grade,Tanger-Tétouan-Al Hoceïma,,3,2026-12-26,2026-12-26
+concours_2023-01-15_adjoint-technique-3eme-grade_administration-centrale,Concours,Administratif et technique,2023-01-15,2022-12-06,Adjoint Technique 3e grade,Administration centrale,,5,2026-12-26,2026-12-26
+concours_2023-01-15_administrateur-2eme-grade-total_administration-centrale,Concours,Administratif et technique,2023-01-15,2022-12-06,Administrateur 2e grade Total,Administration centrale,,20,2026-12-26,2026-12-26
+concours_2023-01-08_medecin1_beni-mellal-khenifra,Concours,Médical,2023-01-08,2022-12-13,Médecin 1er grade,Béni Mellal-Khénifra,,25,2026-12-26,2026-12-26
+concours_2023-01-08_pharmacien1_beni-mellal-khenifra,Concours,Médical,2023-01-08,2022-12-13,Pharmacien 1er grade,Béni Mellal-Khénifra,,5,2026-12-26,2026-12-26
+concours_2023-01-08_administrateur-3eme-grade-total_administration-centrale,Concours,Administratif et technique,2023-01-08,2022-12-07,Administrateur 3e grade Total,Administration centrale,,30,2026-12-26,2026-12-26
+concours_2023-01-08_administrateur-3eme-grade-total_fes-meknes,Concours,Administratif et technique,2023-01-08,2022-12-07,Administrateur 3e grade Total,Fès-Meknès,,10,2026-12-26,2026-12-26
+concours_2023-01-08_administrateur-3eme-grade-total_laayoune-sakia-el-hamra,Concours,Administratif et technique,2023-01-08,2022-12-06,Administrateur 3e grade Total,Laâyoune-Sakia El Hamra,,5,2026-12-26,2026-12-26
+concours_2023-01-08_administrateur-3eme-grade-total_tanger-tetouan-al-hoceima,Concours,Administratif et technique,2023-01-08,2022-12-06,Administrateur 3e grade Total,Tanger-Tétouan-Al Hoceïma,,8,2026-12-26,2026-12-26
+concours_2022-12-25_administrateur-2eme-grade-total_fes-meknes,Concours,Administratif et technique,2022-12-25,2022-12-08,Administrateur 2e grade Total,Fès-Meknès,,14,2026-12-26,2026-12-26
+concours_2022-12-25_ingenieur-d-etat-1er-grade_fes-meknes,Concours,Administratif et technique,2022-12-25,2022-12-08,Ingenieur d'etat 1er grade,Fès-Meknès,,3,2026-12-26,2026-12-26
+concours_2022-12-18_adjoint-technique-3eme-grade_fes-meknes,Concours,Administratif et technique,2022-12-18,2022-11-29,Adjoint Technique 3e grade,Fès-Meknès,(Chauffeurs),18,2026-12-26,2026-12-26
+concours_2022-12-18_technicien-3eme-grade_fes-meknes,Concours,Administratif et technique,2022-12-18,2022-11-29,Technicien 3e grade,Fès-Meknès,,16,2026-12-26,2026-12-26
+concours_2022-12-18_technicien-4eme-grade_fes-meknes,Concours,Administratif et technique,2022-12-18,2022-11-29,Technicien 4e grade,Fès-Meknès,,10,2026-12-26,2026-12-26
+concours_2022-12-18_administrateur-2eme-grade-total_tanger-tetouan-al-hoceima,Concours,Administratif et technique,2022-12-18,2022-11-24,Administrateur 2e grade Total,Tanger-Tétouan-Al Hoceïma,,12,2026-12-26,2026-12-26
+concours_2022-12-18_technicien-3eme-grade_tanger-tetouan-al-hoceima,Concours,Administratif et technique,2022-12-18,2022-11-24,Technicien 3e grade,Tanger-Tétouan-Al Hoceïma,,20,2026-12-26,2026-12-26
+concours_2022-12-18_technicien-4eme-grade_tanger-tetouan-al-hoceima,Concours,Administratif et technique,2022-12-18,2022-11-24,Technicien 4e grade,Tanger-Tétouan-Al Hoceïma,,20,2026-12-26,2026-12-26
+concours_2022-12-18_technicien-3eme-grade_draa-tafilalet,Concours,Administratif et technique,2022-12-18,2022-10-29,Technicien 3e grade,Drâa-Tafilalet,Report,35,2026-12-26,2026-12-26
+concours_2022-12-11_technicien-3eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2022-12-11,2022-11-15,Technicien 3e grade,Béni Mellal-Khénifra,,15,2026-12-26,2026-12-26
+concours_2022-12-11_technicien-4eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2022-12-11,2022-11-15,Technicien 4e grade,Béni Mellal-Khénifra,,9,2026-12-26,2026-12-26
+concours_2022-12-11_administrateur-2eme-grade-total_laayoune-sakia-el-hamra,Concours,Administratif et technique,2022-12-11,2022-11-07,Administrateur 2e grade Total,Laâyoune-Sakia El Hamra,,2,2026-12-26,2026-12-26
+concours_2022-12-11_administrateur-2eme-grade-total_draa-tafilalet,Concours,Administratif et technique,2022-12-11,2022-10-29,Administrateur 2e grade Total,Drâa-Tafilalet,,30,2026-12-26,2026-12-26
+concours_2022-12-11_technicien-4eme-grade_draa-tafilalet,Concours,Administratif et technique,2022-12-11,2022-10-29,Technicien 4e grade,Drâa-Tafilalet,,15,2026-12-26,2026-12-26
+concours_2022-12-04_adjoint-technique-3eme-grade_beni-mellal-khenifra,Concours,Administratif et technique,2022-12-04,2022-11-15,Adjoint Technique 3e grade,Béni Mellal-Khénifra,(chauffeurs),5,2026-12-26,2026-12-26
+concours_2022-12-04_ingenieur-d-etat-1er-grade_beni-mellal-khenifra,Concours,Administratif et technique,2022-12-04,2022-11-15,Ingenieur d'etat 1er grade,Béni Mellal-Khénifra,,1,2026-12-26,2026-12-26
 concours_2022-11-27_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2022-11-27,2022-10-21,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,Tafilelt,250,2026-12-26,2026-12-26
+concours_2022-11-27_technicien-3eme-grade_administration-centrale,Concours,Administratif et technique,2022-11-27,2022-10-06,Technicien 3e grade,Administration centrale,,10,2026-12-26,2026-12-26
+concours_2022-11-20_administrateur-3eme-grade-total_draa-tafilalet,Concours,Administratif et technique,2022-11-20,2022-10-29,Administrateur 3e grade Total,Drâa-Tafilalet,,5,2026-12-26,2026-12-26
+concours_2022-11-20_architecte-1er-grade_draa-tafilalet,Concours,Administratif et technique,2022-11-20,2022-10-29,Architecte 1er grade,Drâa-Tafilalet,Tafilalelt,1,2026-12-26,2026-12-26
+concours_2022-11-20_ingenieur-d-etat-1er-grade_draa-tafilalet,Concours,Administratif et technique,2022-11-20,2022-10-29,Ingenieur d'etat 1er grade,Drâa-Tafilalet,Tafilalelt,6,2026-12-26,2026-12-26
+concours_2022-10-16_dentiste1_casablanca-settat,Concours,Médical,2022-10-16,2022-09-14,Chirurgien-dentiste 1er grade,Casablanca-Settat,Annulé,5,2026-12-26,2026-12-26
+concours_2022-10-16_medecin1_casablanca-settat,Concours,Médical,2022-10-16,2022-09-14,Médecin 1er grade,Casablanca-Settat,Annulé,50,2026-12-26,2026-12-26
+concours_2022-10-16_pharmacien1_casablanca-settat,Concours,Médical,2022-10-16,2022-09-14,Pharmacien 1er grade,Casablanca-Settat,Annulé,5,2026-12-26,2026-12-26
+concours_2022-10-02_medecin1_beni-mellal-khenifra,Concours,Médical,2022-10-02,2022-09-15,Médecin 1er grade,Béni Mellal-Khénifra,Annulé,25,2026-12-26,2026-12-26
+concours_2022-10-02_pharmacien1_beni-mellal-khenifra,Concours,Médical,2022-10-02,2022-09-15,Pharmacien 1er grade,Béni Mellal-Khénifra,Annulé,5,2026-12-26,2026-12-26
+concours_2022-10-02_dentiste1_fes-meknes,Concours,Médical,2022-10-02,2022-09-08,Chirurgien-dentiste 1er grade,Fès-Meknès,Annulé,4,2026-12-26,2026-12-26
 concours_2022-10-02_infirmier-e-et-technicien-de-sante-1er-grade_beni-mellal-khenifra,Concours,Paramédical,2022-10-02,2022-09-08,Infirmier(e) et Technicien de Santé 1er grade,Béni Mellal-Khénifra,,303,2026-12-26,2026-12-26
 concours_2022-10-02_infirmier-e-et-technicien-de-sante-1er-grade_casablanca-settat,Concours,Paramédical,2022-10-02,2022-09-08,Infirmier(e) et Technicien de Santé 1er grade,Casablanca-Settat,,218,2026-12-26,2026-12-26
 concours_2022-10-02_infirmier-e-et-technicien-de-sante-1er-grade_rabat-sale-kenitra,Concours,Paramédical,2022-10-02,2022-09-08,Infirmier(e) et Technicien de Santé 1er grade,Rabat-Salé-Kénitra,,195,2026-12-26,2026-12-26
+concours_2022-10-02_medecin1_fes-meknes,Concours,Médical,2022-10-02,2022-09-08,Médecin 1er grade,Fès-Meknès,Annulé,30,2026-12-26,2026-12-26
+concours_2022-10-02_pharmacien1_fes-meknes,Concours,Médical,2022-10-02,2022-09-08,Pharmacien 1er grade,Fès-Meknès,Annulé,4,2026-12-26,2026-12-26
 concours_2022-10-02_infirmier-e-et-technicien-de-sante-1er-grade_dakhla-oued-ed-dahab,Concours,Paramédical,2022-10-02,2022-09-07,Infirmier(e) et Technicien de Santé 1er grade,Dakhla-Oued Ed-Dahab,,39,2026-12-26,2026-12-26
 concours_2022-10-02_infirmier-e-et-technicien-de-sante-1er-grade_fes-meknes,Concours,Paramédical,2022-10-02,2022-09-07,Infirmier(e) et Technicien de Santé 1er grade,Fès-Meknès,,265,2026-12-26,2026-12-26
+concours_2022-10-02_dentiste1_tanger-tetouan-al-hoceima,Concours,Médical,2022-10-02,2022-09-06,Chirurgien-dentiste 1er grade,Tanger-Tétouan-Al Hoceïma,Annulé,2,2026-12-26,2026-12-26
 concours_2022-10-02_infirmier-e-et-technicien-de-sante-1er-grade_draa-tafilalet,Concours,Paramédical,2022-10-02,2022-09-06,Infirmier(e) et Technicien de Santé 1er grade,Drâa-Tafilalet,,268,2026-12-26,2026-12-26
 concours_2022-10-02_infirmier-e-et-technicien-de-sante-1er-grade_souss-massa,Concours,Paramédical,2022-10-02,2022-09-06,Infirmier(e) et Technicien de Santé 1er grade,Souss-Massa,,252,2026-12-26,2026-12-26
+concours_2022-10-02_medecin1_tanger-tetouan-al-hoceima,Concours,Médical,2022-10-02,2022-09-06,Médecin 1er grade,Tanger-Tétouan-Al Hoceïma,Annulé,50,2026-12-26,2026-12-26
+concours_2022-10-02_pharmacien1_tanger-tetouan-al-hoceima,Concours,Médical,2022-10-02,2022-09-06,Pharmacien 1er grade,Tanger-Tétouan-Al Hoceïma,Annulé,3,2026-12-26,2026-12-26
 concours_2022-10-02_infirmier-e-et-technicien-de-sante-1er-grade_guelmim-oued-noun,Concours,Paramédical,2022-10-02,2022-09-05,Infirmier(e) et Technicien de Santé 1er grade,Guelmim-Oued Noun,,99,2026-12-26,2026-12-26
 concours_2022-10-02_infirmier-e-et-technicien-de-sante-1er-grade_l-oriental,Concours,Paramédical,2022-10-02,2022-09-05,Infirmier(e) et Technicien de Santé 1er grade,L'Oriental,,225,2026-12-26,2026-12-26
 concours_2022-10-02_infirmier-e-et-technicien-de-sante-1er-grade_laayoune-sakia-el-hamra,Concours,Paramédical,2022-10-02,2022-09-05,Infirmier(e) et Technicien de Santé 1er grade,Laâyoune-Sakia El Hamra,,73,2026-12-26,2026-12-26
 concours_2022-10-02_infirmier-e-et-technicien-de-sante-1er-grade_tanger-tetouan-al-hoceima,Concours,Paramédical,2022-10-02,2022-09-05,Infirmier(e) et Technicien de Santé 1er grade,Tanger-Tétouan-Al Hoceïma,,333,2026-12-26,2026-12-26
 concours_2022-10-02_infirmier-e-et-technicien-de-sante-1er-grade_marrakech-safi,Concours,Paramédical,2022-10-02,2022-09-02,Infirmier(e) et Technicien de Santé 1er grade,Marrakech-Safi,,451,2026-12-26,2026-12-26
+concours_2022-09-25_technicien-4eme-grade_administration-centrale,Concours,Administratif et technique,2022-09-25,2022-07-21,Technicien 4e grade,Administration centrale,,39,2026-12-26,2026-12-26
+concours_2022-09-18_technicien-3eme-grade_administration-centrale,Concours,Administratif et technique,2022-09-18,2022-07-21,Technicien 3e grade,Administration centrale,,70,2026-12-26,2026-12-26
+concours_2022-09-04_administrateur-2eme-grade-total_administration-centrale,Concours,Administratif et technique,2022-09-04,2022-07-15,Administrateur 2e grade Total,Administration centrale,,40,2026-12-26,2026-12-26
+concours_2022-09-01_professeurs-assistants_administration-centrale,Concours,Administratif et technique,2022-09-01,2022-07-15,Professeurs Assistants,Administration centrale,,20,2026-12-26,2026-12-26
+concours_2022-04-25_professeurs-assistants_administration-centrale,Concours,Administratif et technique,2022-04-25,2022-03-19,Professeurs Assistants,Administration centrale,,10,2026-12-26,2026-12-26
 eap_2027-01-10_dentiste-exceptionnel_medical,Examens d'aptitude,Médical,2027-01-10,2026-12-18,Chirurgien-dentiste grade exceptionnel,,,60,2026-12-26,2026-12-26
 eap_2027-01-10_dentiste-hors_medical,Examens d'aptitude,Médical,2027-01-10,2026-12-18,Chirurgien-dentiste hors grade,,,80,2026-12-26,2026-12-26
 eap_2027-01-10_medecin-exceptionnel_medical,Examens d'aptitude,Médical,2027-01-10,2026-12-18,Médecin grade exceptionnel,,,645,2026-12-26,2026-12-26

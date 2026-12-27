@@ -14,7 +14,7 @@ The official site announces contests, promotion exams, transfers and management 
 
 It runs in your browser, on that site only. It has no account, no server and no dependency, and it sends nothing anywhere. Your profession, grade and regions stay in your browser.
 
-[`snapshot/`](./snapshot/STATS.md) keeps the figures the site showed on 26 December 2026: 583 announcements, the posts per year, and the checked results of the medical exams and contests, without any name. Old pages disappear, so this is the memory.
+[`snapshot/`](./snapshot/STATS.md) keeps the figures the site showed on 26 December 2026: 872 announcements, the posts per year, and the checked results of the medical and paramedical exams and contests, without any name. Old pages disappear, so this is the memory.
 
 It is an independent project, not an official ministry tool. **Only the official notice is authoritative.**
 
@@ -72,6 +72,8 @@ The site doesn't publish closing dates. For the ministry's coming contests, the 
 The regional health groups (GST) and university hospitals run contests that are not on the DRH site. They also hold their own promotion exams. The "Liens" tab lists the 12 regions with the address where each one publishes today, and ready-made searches on emploi-public.ma.
 
 ## What's new
+
+**v3.7.0** — nurses and health technicians now have the same checked numbers as doctors: posts, people invited, people admitted and closing dates, for 88 contests and every promotion exam since 2019.
 
 **v3.6.0** — "Postes par an" and every total now use the numbers checked in the official notices, and the report says when a figure comes from the site alone.
 

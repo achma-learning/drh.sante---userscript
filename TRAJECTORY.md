@@ -1,5 +1,5 @@
 # TRAJECTORY
-_Last synced: 2026-12-26 @ 9dc8824 · built from: my requests (chat) + GitHub issues #3 and #5_
+_Last synced: 2026-12-27 @ d5ea738 · built from: my requests (chat) + GitHub issues #3 and #5_
 
 ## 🎯 Final Goal
 An "intelligence button for health professionals" on the Ministry of Health's HR site: a guide buddy that knows the current open contests for my profession, gives quick access to the relevant websites, and shows statistics like a statistics professor would, but easy to read. It covers contests, exams, mutations, promotions and management posts, for the central administration and the 12 regions. It shows current and past years, fed by a snapshot without names that comes from the private archive (`drh-sante-docs`).
@@ -23,13 +23,15 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 - [ ] **T002** — Tag the versions — `main` has the script, but there is no tag to go back to · `(chat)`
 
 ### Later
-- [ ] **T037** — Show the exam and contest facts for nurses, technicians and administrative staff: the script is ready, only the data is missing · start when: I ask, and the archive exports them (D019) · `(chat)`
+- [ ] **T037** — Show the exam and contest facts for administrative staff: the script is ready, only the data is missing · start when: I ask, and the archive exports them (D019) · `(chat)`
+- [ ] **T042** — Settle the four medical contests of October 2022: cancelled or not? Then delete `DOUBTS` or keep them out for good · start when: their notices are read in the archive · `(chat)`
 - [ ] **T040** — Past years of mutations, promotions and management posts from the snapshot — it counts announcements there, not posts · start when: the archive has the post counts · `(chat)`
 - [ ] **T025** — Read `Concours_Ex_D` instead of 13 pages for the current contests — fewer requests on a fragile server · start when: T001 shows it lists the same contests · `(chat)`
 - [ ] **T035** — Read the GST pages inside the panel, next to the DRH rows — needs a new browser permission and one reader per website · start when: several GST publish mostly on their own site · `(#5)`
 - [ ] **T007** — Add the medical council (`cnom.ma`) to the useful websites — its hosting was suspended on 2026-12-26 · start when: the site works again · `(chat, 4f3ad05)`
 
 ## ✔️ Done (latest 10)
+- [x] **T041** — Nurses and technicians: checked posts, invited, admitted and closing dates, by year, grade and region · v3.7.0
 - [x] **T039** — "Postes par an" and every statistic use the checked notices first, and say where the numbers come from · v3.6.0
 - [x] **T028** — Past contests and exams the site no longer shows come from `snapshot/` · v3.6.0
 - [x] **T038** — Medical contests by year, region and profession: posts, invited per post, admitted; December 2022 corrected · v3.5.0
@@ -39,7 +41,6 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 - [x] **T032** — Choose the current grade, with its step n/total, and see what leads to the next one · v3.3.0 `(#3)`
 - [x] **T030** — Real closing dates and ready-made searches from emploi-public.ma, and a note on regional health groups (GST) · v3.2.0
 - [x] **T026** — Choose specific regions and see only their data · `(50616dc)`
-- [x] **T027** — Keep a dated backup of the site's data; moved to the private repo, with a snapshot without names here · `(07ce068)`
 
 ## ❌ Won't Do
 - **T018, T019, T022, T023** — Copying documents, saving missing pages, OCR and its database: moved to the private repo `drh-sante-docs`, as D001 to D008.
