@@ -141,7 +141,7 @@ test('variantes dans le navigateur', { concurrency: true }, async (t) => {
     t.test('page hors rubrique : assistant sans rapport', async () => {
       const p = await open('Caps');
       await p.getByRole('button', { name: 'Assistant DRH' }).click();
-      eq.deepEqual(await p.getByRole('tab').allTextContents(), ['En ce moment', 'Liens', 'Guide']);
+      eq.deepEqual(await p.getByRole('tab').allTextContents(), ['En ce moment', 'Statistiques', 'Liens', 'Guide']);
       eq.deepEqual(p.errors, []);
     }),
   ]);

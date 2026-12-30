@@ -19,7 +19,7 @@ _Last synced: 2026-12-30 @ e1ae163
   sh demo/build.sh && python3 -m http.server -d demo/dist 8765
   ```
   Then open http://127.0.0.1:8765.
-- **Run the tests:** `node --test test/*.test.js` (89 tests, about 15 seconds).
+- **Run the tests:** `node --test test/*.test.js` (91 tests, about 15 seconds).
 - **Build / deploy:** none. The `.user.js` file is the product. Userscript managers update from the raw file on `main` (`@updateURL`), and only when `@version` goes up.
 - **Required env vars:** none. No keys, no accounts.
 
@@ -49,6 +49,7 @@ Open `drh-concours-stats.user.js` first. It has two halves:
 - **`TEXTS`, `ROLES`, `SITE_MAP`, `SITES`**: every label, profession and link. `epLinks` builds the emploi-public.ma searches, `GST` lists the 12 regional health groups, when each started and where it publishes.
 - **`startApp`** (rest of the file): the panel.
   - `scan`: the "En ce moment" reading, 17 pages. `readLater`: history pages for the report. `readAll`: a whole section.
+  - `tabStats` + `statsOf`: posts per year on every page, from `Core.merge` over the snapshot and the "En ce moment" reading. `now.past` keeps the contests and exams held since the snapshot. A year is marked `*` unless it is over and `SNAPSHOT.whole` covers it.
   - `loadRows`: one page, plus its next screens when the site cuts a list. `readSure` wraps it with the last good copy of each page.
   - `mineOnly`, `inPlace`, `gradePick`: the profession, grade and region settings applied to notices and to the report.
 - `test/fixtures/`: real pages saved on 2026-12-26, signed out. The reference for "does it read the site correctly".
@@ -101,7 +102,7 @@ Open `drh-concours-stats.user.js` first. It has two halves:
 - **Region pages:** all 12 are read live; only Dakhla has a fixture. The other pages were read correctly from the real copies kept in the private archive.
 
 ## 7. Current State
-- **Last shipped:** v3.8.0: all 203 medical contests since January 2023 checked, October 2022 settled. v3.4.0 to v3.8.0 have not been tried on the live site yet.
+- **Last shipped:** v3.9.0: "Statistiques" tab on every page, version next to the name. v3.8.0: all 203 medical contests since January 2023 checked, October 2022 settled. v3.4.0 to v3.9.0 have not been tried on the live site yet.
 - **Archive:** in `drh-sante-docs`, with 4,004 listed documents copied. Medical and paramedical facts are exported; administrative documents are being read.
 - **Working on now:** nothing. The hourly review is off; the owner decides what comes next.
 - **Next up:** see `TRAJECTORY.md`.

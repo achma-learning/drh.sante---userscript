@@ -390,6 +390,44 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       eq.ok((await text(p, '.brief')).includes('Rien à afficher'), await text(p, '.brief'));
       eq.deepEqual(p.errors, []);
     }),
+    t.test('statistiques et version : sur toutes les pages, même quand le site ne répond pas', async () => {
+      const version = fs.readFileSync(SRC, 'utf8').match(/@version\s+(\S+)/)[1].replace(/\.0$/, '');
+      const cells = async (p, i, n) => (await p.locator('table.years').nth(i).locator('tbody tr', { has: p.locator('th', { hasText: n }) }).locator('td').allTextContents()).map((x) => x.replace(/\s/g, ''));
+      const heads = (p, i) => p.locator('table.years').nth(i).locator('thead th').allTextContents();
+      // Site lu : 5 postes FICTIFS en 2024 dans 11 régions (+55) ; l'épreuve du 27/12/2026 (8 postes) n'y est pas, donc pas comptée d'avance.
+      for (const [file, site] of [['Accueil', { ...SITE, Accueil: doc('x') }], ['Accueil', { Accueil: doc('x') }], ['EAP_D', SITE], ['Concours_Ex_C', SITE]]) {
+        const p = await start(file, { role: 'medecin', site });
+        await fab(p).click();
+        eq.equal(await text(p, 'h2'), `Assistant DRH - ver : ${version}`);
+        await p.getByRole('tab', { name: 'Statistiques' }).click();
+        if (Object.keys(site).length === 1) await p.getByText("Pages non lues aujourd'hui").waitFor(); else await settled(p);
+        eq.deepEqual(await heads(p, 0), ['Spécialité', '2023*', '2024*', '2025*', '2026*', '2027*'], file);
+        eq.deepEqual((await cells(p, 0, 'Médecin 1er grade')).slice(0, 4), Object.keys(site).length === 1 ? ['778', '607', '824', '556'] : ['778', '662', '824', '548'], file);
+        eq.deepEqual(await heads(p, 1), ['Grade', '2020', '2021', '2022', '2023', '2024', '2025', '2026*']);
+        eq.deepEqual((await cells(p, 1, 'Total')).slice(0, 6), ['2120', '955', '1799', '862', '891', '1960']);
+        eq.ok(await fits(p));
+        if (file === 'Accueil') await long(p, `statistiques-${Object.keys(site).length}`);
+        eq.deepEqual(p.errors, []);
+        await p.context().close();
+      }
+    }),
+    t.test('statistiques : tous les métiers, puis une région', async () => {
+      const p = await start('Accueil', { role: '', site: { ...SITE, Accueil: doc('x') }, opts: { viewport: { width: 390, height: 800 } } });
+      await fab(p).click();
+      await p.getByRole('tab', { name: 'Statistiques' }).click();
+      await settled(p);
+      const sum = async (i) => (await p.locator('table.years').nth(i).locator('tbody tr').last().locator('td').allTextContents()).map((x) => x.replace(/\s/g, ''));
+      eq.deepEqual((await sum(0)).slice(0, 5), ['3397', '6945', '5669', '6622', '7083'], '426 + 2971 en 2022 ; 935 + 3241 + 2769 en 2023 ; 55 postes FICTIFS en 2024');
+      eq.ok(await fits(p));
+      await long(p, 'statistiques-tous');
+      await p.locator('[data-id=regions]').click();
+      await p.locator('.tick', { hasText: 'Dakhla' }).locator('input').check();
+      await p.locator('[data-id=central]').uncheck();
+      await p.locator('[data-id=ok]').click();
+      eq.equal(await p.getByRole('tab', { name: 'Statistiques' }).getAttribute('aria-selected'), 'true');
+      eq.ok(+(await sum(0))[1] < 6945, 'la région choisie limite les concours');
+      eq.deepEqual(p.errors, []);
+    }),
     t.test('carte de rubrique → rapport ouvert sur la page', async () => {
       const p = await start('EAP_D', { role: 'medecin' });
       await fab(p).click();

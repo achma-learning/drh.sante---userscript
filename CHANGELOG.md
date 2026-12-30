@@ -23,6 +23,15 @@ _Changes since the last version._
 
 ---
 
+## [v3.9.0] — 2026-12-30
+_Checked on saved pages, not yet on the live site._
+
+### Added
+- "Statistiques" tab on every page of the DRH site: posts per year for contests and promotion exams, as a chart and a table, for the chosen profession and regions. Past years come from the snapshot, so the tab also works when the site doesn't answer. Before, the chart existed only on the section pages.
+- The version is written next to the name: "Assistant DRH - ver : 3.9". A final `.0` is left out.
+
+---
+
 ## [v3.8.0] — 2026-12-30
 _Checked on saved pages, not yet on the live site._
 

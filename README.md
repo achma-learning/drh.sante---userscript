@@ -62,6 +62,7 @@ So two exams need a quick look at their notice, and one contest no longer takes 
 
 The other tabs:
 
+- **Statistiques** — posts per year for contests and promotion exams, for your profession and regions. On every page of the site.
 - **Rapport** — posts per year and per grade, a typical year, a trend when there is one, and how far to trust the numbers. Only on contest, exam, transfer, promotion and management pages.
 - **Données** — every row it read, with an Excel export.
 - **Liens** — the pages for your staff group, and official websites worth knowing.
@@ -72,6 +73,8 @@ The site doesn't publish closing dates. For the ministry's coming contests, the 
 The regional health groups (GST) and university hospitals run contests that are not on the DRH site. They also hold their own promotion exams. The "Liens" tab lists the 12 regions with the address where each one publishes today, and ready-made searches on emploi-public.ma.
 
 ## What's new
+
+**v3.9.0** — a "Statistiques" tab on every page of the site shows the posts per year, and the version is written next to the name.
 
 **v3.8.0** — every medical contest from January 2023 to January 2027 is now checked in the official notices, lists and results: 203 contests instead of 108. 52 posts that the site leaves out are counted: 935 posts in 2023 (site: 886) and 682 in 2024 (site: 679).
 
