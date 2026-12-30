@@ -23,7 +23,7 @@ It is an independent project, not an official ministry tool. **Only the official
 It is a userscript, a small script that a browser extension runs on one site.
 
 1. Add [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/) to your browser.
-2. Open [the install link](https://github.com/achma-learning/drh.sante---userscript/raw/main/drh-concours-stats.user.js) and accept.
+2. Open [the install link](https://github.com/achma-learning/drh.sante---userscript/raw/main/drh-concours-stats.user.js) and accept. Each version, with its file and its changes, is also on the [Releases](https://github.com/achma-learning/drh.sante---userscript/releases) page.
 3. If you had version 2 or older, delete it in the extension. The script was renamed, so the old copy stays beside the new one.
 
 To try it without installing anything, run the offline demo:

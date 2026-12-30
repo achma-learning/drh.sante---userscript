@@ -1,0 +1,42 @@
+# One GitHub Release per @version of the userscript: tag v<version>, the script attached, notes taken
+# from that version's section of CHANGELOG.md. Runs when the script changes on main, or by hand.
+# Installed copies do not read the release: they update from the raw file on main (@updateURL).
+name: Release the userscript
+on:
+  push:
+    branches: [main]
+    paths:
+      - drh-concours-stats.user.js
+      - .github/workflows/release.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: release, cancel-in-progress: false }
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the version, once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCRIPT: drh-concours-stats.user.js
+        run: |
+          VERSION=$(sed -nE 's|^// @version +([0-9][0-9A-Za-z.-]*) *$|\1|p' "$SCRIPT")
+          [ -n "$VERSION" ] || { echo "::error::no @version in $SCRIPT"; exit 1; }
+          TAG="v$VERSION"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$SCRIPT" --dir "$RUNNER_TEMP"
+            cmp "$SCRIPT" "$RUNNER_TEMP/$SCRIPT" && { echo "$TAG is already published"; exit 0; }
+            echo "::error::the script changed but @version is still $VERSION: raise it, or installed copies won't update"
+            exit 1
+          fi
+          {
+            echo "**Installer :** ajouter l'extension [Tampermonkey](https://www.tampermonkey.net/) ou [Violentmonkey](https://violentmonkey.github.io/), puis ouvrir [$SCRIPT](https://github.com/$GITHUB_REPOSITORY/raw/main/$SCRIPT). Les mises à jour arrivent ensuite seules. Projet non officiel : seul l'avis du ministère fait foi."
+            echo
+            awk -v head="## [$TAG]" 'index($0, head) == 1 { on = 1; next } on && /^(## \[|---$)/ { exit } on' CHANGELOG.md
+          } > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" "$SCRIPT" --repo "$GITHUB_REPOSITORY" --latest \
+            --title "DRH Santé Assistant $VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+          echo "https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG" >> "$GITHUB_STEP_SUMMARY"
