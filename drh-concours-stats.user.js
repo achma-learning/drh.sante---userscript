@@ -1994,7 +1994,7 @@ function startApp() {
         for (const { url, unit } of Core.shortTables(page.doc, x.url, page.rows)) {
           if (asked.has(id(url)) || !page.rows.filter((r) => `${r.region}|${r.corps}` === unit).every(current)) continue;
           asked.add(id(url));
-          queue.push({ url, profile: x.profile, region: Core.pageRegion(x.url) });
+          queue.push({ url, profile: x.profile, region: Core.regionFrom(url, Core.pageRegion(x.url)) });
           now.total++;
         }
         got.push(...page.rows);
