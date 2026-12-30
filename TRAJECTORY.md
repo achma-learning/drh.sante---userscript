@@ -1,5 +1,5 @@
 # TRAJECTORY
-_Last synced: 2026-12-30 @ e1ae163 · built from: my requests (chat) + GitHub issues #3 and #5_
+_Last synced: 2026-12-30 @ 8951865 · built from: my requests (chat) + GitHub issues #3, #5 and #7_
 
 ## 🎯 Final Goal
 An "intelligence button for health professionals" on the Ministry of Health's HR site: a guide buddy that knows the current open contests for my profession, gives quick access to the relevant websites, and shows statistics like a statistics professor would, but easy to read. It covers contests, exams, mutations, promotions and management posts, for the central administration and the 12 regions. It shows current and past years, fed by a snapshot without names that comes from the private archive (`drh-sante-docs`).
@@ -17,10 +17,9 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 - [ ] **T036** — Refresh the exam dates in `EAP_NOTICES` when a new promotion exam appears — read by eye in the notice · `(chat)`
 
 ### Next
-- [ ] **T006** — Check the 11 region pages never seen — only Dakhla was compared with its source; the pages come from the private archive · `(chat, CONTEXT §6)`
+- [ ] **T006** — Compare the 11 other region pages with their source — they are read without failure on the live site, but only Dakhla was checked line by line · `(chat, CONTEXT §6)`
 - [ ] **T031** — Refresh the closing dates when new contests appear — they are written in the script and only cover contests known on 2026-12-26 · `(chat)`
-- [ ] **T034** — Follow the move from the DRH site to the regional health groups: find the missing GST websites, add each new group when it starts · `(#5)`
-- [ ] **T002** — Tag the versions — `main` has the script, but there is no tag to go back to · `(chat)`
+- [ ] **T034** — Follow the move from the DRH site to the regional health groups: find the missing GST websites, add each new group when it starts · `(#5, #7)`
 
 ### Later
 - [ ] **T040** — Past years of mutations and management posts from the snapshot — it counts announcements there, not posts · start when: the archive has the post counts · `(chat)`
@@ -29,6 +28,8 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 - [ ] **T007** — Add the medical council (`cnom.ma`) to the useful websites — its hosting was suspended on 2026-12-26 · start when: the site works again · `(chat, 4f3ad05)`
 
 ## ✔️ Done (latest 10)
+- [x] **T047** — v3.12.0 confirmed on the live site: the baseline to come back to when something breaks · `(8951865)` `(chat)`
+- [x] **T002** — Each version gets its tag and its release by itself, since v3.11.0 · `(bd50587)` `(chat)`
 - [x] **T046** — The 98 older contests of 2022 to 2024 checked in their notices, complete years from 2023 · v3.12.0 `(chat)`
 - [x] **T045** — Finished years never lose posts, and promotions by selection per year and grade · v3.11.0 `(chat)`
 - [x] **T037** — Administrative and technical contests: checked posts, invited and admitted · v3.11.0 `(chat)`
@@ -37,8 +38,6 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 - [x] **T042** — The four medical contests of October 2022 were postponed to early 2023, counted once; 95 older medical contests checked · v3.8.0
 - [x] **T041** — Nurses and technicians: checked posts, invited, admitted and closing dates, by year, grade and region · v3.7.0
 - [x] **T039** — "Postes par an" and every statistic use the checked notices first, and say where the numbers come from · v3.6.0
-- [x] **T028** — Past contests and exams the site no longer shows come from `snapshot/` · v3.6.0
-- [x] **T038** — Medical contests by year, region and profession: posts, invited per post, admitted; December 2022 corrected · v3.5.0
 
 ## ❌ Won't Do
 - **T018, T019, T022, T023** — Copying documents, saving missing pages, OCR and its database: moved to the private repo `drh-sante-docs`, as D001 to D008.
@@ -47,6 +46,7 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 - **T024** — Opening the archived copy from the script: visitors can't read a private repo. T028 covers the figures.
 
 ## ❓ Questions for me
+- At the end of a year, "Rapport" already counts that year in the average and "Statistiques" waits for 1 January, so they show different averages for a few days. Which rule do you want in both?
 - Contests count by exam date, exams by publication date. Should contests also use the publication date? It would move all the January 2027 contests into 2026.
 - Should the button also appear on other websites? It would need an extra permission in the browser.
 - After you asked how to improve the script, two ideas were offered and never answered: a deadline calendar, news from the home page. Keep any?

@@ -1,5 +1,5 @@
 # DRH Santé Assistant — AI Context File
-_Last synced: 2026-12-30 @ e1ae163
+_Last synced: 2026-12-30 @ 8951865 (v3.12.0, the baseline: see §7)_
 
 ## 1. What This Is (Plain English)
 - **In one sentence:** a button added to the HR website of Morocco's Ministry of Health that tells a doctor, pharmacist, nurse or technician which contests and exams are still open for them, and how many posts usually come up each year.
@@ -19,7 +19,7 @@ _Last synced: 2026-12-30 @ e1ae163
   sh demo/build.sh && python3 -m http.server -d demo/dist 8765
   ```
   Then open http://127.0.0.1:8765.
-- **Run the tests:** `node --test test/*.test.js` (96 tests, about 15 seconds).
+- **Run the tests:** `node --test test/*.test.js` (97 tests, about 15 seconds).
 - **Build / deploy:** none. The `.user.js` file is the product. Userscript managers update from the raw file on `main` (`@updateURL`), and only when `@version` goes up.
 - **Required env vars:** none. No keys, no accounts.
 
@@ -28,7 +28,7 @@ _Last synced: 2026-12-30 @ e1ae163
 - **Framework / key libraries:** none in the script, on purpose. Playwright 1.63 in the tests.
 - **What kind of project:** a userscript (`@grant none`, `@match *://drh.sante.gov.ma/*`).
 - **External services:** it reads public pages of `drh.sante.gov.ma`, from that same site. Nothing is ever sent anywhere else. Other official sites are only linked.
-- **CI:** none.
+- **CI:** `.github/workflows/release.yml` publishes a release when the script changes on `main`. It does **not** run the tests: run them before every merge. GitHub Pages is also still switched on, although the page it served moved to the private repo (`386c913`).
 
 ## 4. Code Map (The Important Files Only)
 Open `drh-concours-stats.user.js` first. It has two halves:
@@ -73,9 +73,45 @@ Open `drh-concours-stats.user.js` first. It has two halves:
 - **Bump `@version`** for every change users should receive, and give that version its own `## [vX.Y.Z]` section in CHANGELOG. On `main`, `.github/workflows/release.yml` then publishes the release `vX.Y.Z` with the script attached and that section as notes. It fails if the script changed but `@version` did not.
 - **A new page from the site = a new fixture + a test with values counted by hand.** Remove form tokens (`__VIEWSTATE`, digests) before saving it.
 - **No personal data** in fixtures, demo or docs.
+- **Baseline rule (owner, 2026-12-30):** no refactoring, renaming or clean-up on the side. Each change is asked for, and ends with a line in CHANGELOG.
 - **Nothing from the archive is committed here by hand:** no document, no list of people, no link to a list. A fact read by OCR arrives only through the export, once checked.
 
 ## 6. Fragile Bits & Landmines
+Documented as it is on 2026-12-30. Nothing below is a to-do: change it only when the owner asks.
+
+- **Years and averages (the numbers people read):**
+  - Two tabs, two rules for "complete year". `Core.report` (Rapport) counts the current year once no new contest can still fit in it (`yearIsClosed`); `statsOf` (Statistiques) never does. On 2026-12-30, with the snapshot alone, all medical contests average 891.8 a year in Rapport and 991.3 in Statistiques. They agree again on 1 January.
+  - `SNAPSHOT.whole` has a first year but no last year. On 1 January the year just ended counts as complete, in both tabs, even if nobody refreshed the snapshot. Example: Béni Mellal-Khénifra, 27 December 2026 (8 posts) is after the snapshot's date, so it is missing from 2026 if the site drops it before this browser has read it. **Refresh the snapshot each January.**
+  - `SNAPSHOT.read` is still 2026-12-26 although 98 contests were added on 2026-12-30. It is not only a label: it separates "over" from "coming" in `merge`, `remember`, `readClosing` and `scan`. `embed.js` takes it from the title of `STATS.md`, which also still says 872 announcements for 970 rows.
+  - `today` is computed once, when the page loads. A tab left open overnight keeps yesterday's statuses.
+- **Facts typed by hand in the script, which go stale:**
+  - `CLOSING`, `EAP_NOTICES`, `GST`, `SITES`, `EP_CORPS`, `EP_HOSPITALS` and `EP_REGIONS` (numeric codes of emploi-public.ma). After 10 January 2027 every row of `EAP_NOTICES` is past; after 28 March 2027 every row of `CLOSING` is.
+  - Sentences tied to one case: `postponedNote`, `statsOf`, `tabData` and `toCsv` say "octobre 2022", "début 2023" or "Laâyoune du 27/10/2024" in plain text, and `contestResults` tests for `2025-01-26`. A new row in `POSTPONED` or `UNDATED` would show the old sentence.
+  - `POSTPONED` matches a whole day and region, not a grade: any medical row of that day is left out, also when its region is unknown.
+  - `statsOf` still holds the sentence "Des concours médicaux et administratifs de 2022 à 2024 manquent…", untrue since v3.12.0. It shows only if a contest has no staff group.
+- **The same thing written in several places (change all of them):**
+  - The version: `@version` and `VERSION`. The address: `@updateURL`, `@downloadURL` and `UPDATE`. Tests compare them, except `@updateURL`.
+  - The 12 regions: `REGIONS`, `REGION_PAGES` (the site's spelling), `EP_REGIONS`, `GST`, plus `REGION_WORDS` for the misspellings. `SNAPSHOT` stores a region as its **position** in `REGIONS`: after any reordering, run `embed.js` again (a test catches it).
+  - Months: `MONTHS` (no accents, to read) and `MONTH_NAMES` (to show). Known pages: `PROFILES.seeds` and `SITE_MAP`. Counting per year: `summarize` and `statsOf`.
+  - Two different buttons are both called "Copier le diagnostic": the Guide tab's and the one of `emptyState`.
+- **Works because of an order, or by luck:**
+  - First match wins in `REGIONS`, `COLS`, `LEVELS`, `JOBS`, `LADDERS` and `PROFILES`. "Infirmier auxiliaire" must stay above "Infirmier".
+  - `FACTS`, `SHOWN` and `STEPS` are computed while the file loads, so `REGIONS`, `PROFS` and `LEVELS` must stay above the snapshot block. The two marker comments around it are searched for by `embed.js` and `test/bare.js`: don't edit them.
+  - `parsePosts` adds up employers only when a cell names one (TTA, GST, AMSD, "agence") or has a colon. `720 30` gives 720, and `50 100` gives 50,100, read as a thousand separator. Neither form appears in the rows of the saved test pages.
+  - `dedupe` needs the same publication date and posts on both pages. If the site corrects one page only, the contest counts twice until a checked notice covers it.
+  - `taught` remembers which staff group a page belongs to, from buttons seen earlier. The same address can therefore be understood differently depending on what was read before.
+  - `guessMap` reads a table without a header by the look of its cells. Those rows are flagged `guessed`.
+  - `gstNote` expects at least one link for every GST that has a start date. A date alone would break the "En ce moment" tab.
+- **Browser storage:** keys `drh-concours-stats:` + `role`, `grade`, `regions`, `now:v3`, `copies:v4:<section>`, `past:v1`, and `v3:<section>` in the session. If the shape of a row changes, raise the number in the key, or old copies are read with the new code. A full storage is ignored without a message.
+- **Tests, demo, release:**
+  - Every browser test freezes the clock at 2026-12-26. What happens in January 2027 or later is not tested.
+  - Playwright's version is written nowhere but in §2: there is no `package.json`.
+  - `demo/build.sh` wraps the script in a function that replaces `location`, `fetch`, `sessionStorage` and `localStorage`. Code that uses `window.fetch` or `window.location` would escape the demo.
+  - What is on `main` is live at once: new installs read the raw file, whether or not the release worked. If the script changes without a new `@version`, the release fails but the file is already served.
+  - The release notes are the CHANGELOG section `## [vX.Y.Z]`, up to the next `---` line. Keep that format.
+  - In `snapshot/embed.js`, the comment above `WHOLE` says the medical contests are left out. They are in since v3.12.0: the code is right, the comment is old.
+  - A few explanations sit above the wrong function in the script: the one for `EAP_NOTICES` is above `POSTPONED`, the one for `yearOf` is above `merge`.
+- **Public history:** the first archive (`07ce068`, removed in `386c913`) stays readable in git. It holds 2,382 links to the ministry's own documents, some of them lists of people. No list was ever copied. No key or password was found in the whole history (checked 2026-12-30).
 - **Hard-won fixes:**
   - `parsePosts`: "50 10 TTA" means 50 + 10 (two employers), "1 318" is one number, "12 dont 3 réservés" is 12. Reading only the first number lost posts.
   - `yearOf`: exams (`eap`) count by **publication** year, contests by **session** year. A January exam belongs to the previous year's round; counting by exam date made one year empty and the next one double.
@@ -102,11 +138,12 @@ Open `drh-concours-stats.user.js` first. It has two halves:
   - "Étape" is the grade's place in the staff group, never the "échelon" (pay step). Ladder lengths come from the decrees named above `LADDERS`; two of them (rédacteurs, auxiliary nurses) come from published pay grids and the site's own exams.
   - GST: publishing is moving from the DRH site to the regional groups, region by region. The script only links to them: `@grant none` can't read another site. Update `GST` and `GST_READ` when a group starts or opens a website.
   - Regions: exams, transfers and promotions carry no region, so the filter never hides them. A region page opened on purpose is never emptied by it.
-- **Live check (2026-12-26, v3.3.0):** all 17 pages read without failure in a real browser, 24 to 36 rows per region page. The development machine itself can't reach the site. `nextScreen` picks the right button on 55 real pages, but its request has never been sent to the site.
+- **Live check (2026-12-26, v3.3.0):** all 17 pages read without failure in a real browser, 24 to 36 rows per region page. The development machine itself can't reach the site. On 2026-12-30 the owner exported 669 contests with v3.11.0, including older ones that sit behind the "next" screens, so `nextScreen` works in a normal browser. The site's firewall refuses those screens to automated browsers: don't try to get round it. Two history pages answered 404 that day (`Concours_Ex_D_Medical_D_CS`, `SConcours_Ex_D_Medical_D_BMK`).
 - **Skip on cleanup passes:** `retry` (SharePoint fills some lists late), the zero-width character filter in `clean`, and `skip: /^concours_ex_d$/`. That page lists the latest contests of every organiser; the script already reads them on the central page and the 12 region pages.
 - **Region pages:** all 12 are read live; only Dakhla has a fixture. The other pages were read correctly from the real copies kept in the private archive.
 
 ## 7. Current State
+- **Baseline:** v3.12.0, commit `8951865`. ✅ Known good: confirmed on the live site by the owner on 2026-12-30, and 97 of 97 tests pass on saved pages. If something breaks later, compare with this commit first.
 - **Last shipped:** v3.12.0: the 98 older contests of 2022 to 2024 that the site cuts off, all read in their notice; contests count as complete from 2023 (`WHOLE` in `snapshot/embed.js`), 2022 stays out of the averages because it starts in the year. v3.11.0: administrative facts, promotions per year, finished years that never drop, browser memory of finished contests. v3.10.0: "Mettre à jour" button (`UPDATE`, a plain link to `@downloadURL`). v3.9.0: "Statistiques" tab on every page, version next to the name. v3.8.1: the national list no longer takes the region of a page that links to it. v3.8.0 (203 checked medical contests, October 2022 settled) was read on the live site by the owner on 2026-12-30.
 - **Known limits:** people invited and admitted are unknown for those 98 contests. L'Oriental, 2 October and 25 December 2022 (25 doctors, 3 pharmacists each), may be one contest counted twice: no notice proves it, so both are kept.
 - **Archive:** in `drh-sante-docs`, with 4,078 listed documents copied. Medical, paramedical and administrative contest facts and promotions are exported. Left: the transfers of administrative staff.
