@@ -29,6 +29,15 @@ _Checked on saved pages, not yet on the live site._
 ### Added
 - "Statistiques" tab on every page of the DRH site: posts per year for contests and promotion exams, as a chart and a table, for the chosen profession and regions. Past years come from the snapshot, so the tab also works when the site doesn't answer. Before, the chart existed only on the section pages.
 - The version is written next to the name: "Assistant DRH - ver : 3.9". A final `.0` is left out.
+## [v3.8.1] — 2026-12-30
+_Checked on every saved page, not yet on the live site._
+
+### Fixed
+- Contests of the national list were counted a second time, under L'Oriental: the central contest of 3 January 2027 (74 posts) and Rabat, 26 January 2025 (30 posts). Cause: five region pages link to the same national list, and the list took the region of the first page that linked to it. Only pages of the site's `ConcoursRegion` folder now receive a region. The same rule applies to the "En ce moment" tab.
+- The copies of pages kept by the browser are read again once, because they held the wrong region.
+
+### Corrected
+- v3.8.0 said 935 medical posts in 2023 and 682 in 2024. That is what the checked notices give, but the archive misses older contests of L'Oriental, Souss-Massa, Marrakech-Safi, Guelmim and Laâyoune, whose lists the site cuts after 12 rows. The live report, which reads further, is higher.
 
 ---
 

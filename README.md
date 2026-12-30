@@ -77,6 +77,9 @@ The regional health groups (GST) and university hospitals run contests that are 
 **v3.9.0** — a "Statistiques" tab on every page of the site shows the posts per year, and the version is written next to the name.
 
 **v3.8.0** — every medical contest from January 2023 to January 2027 is now checked in the official notices, lists and results: 203 contests instead of 108. 52 posts that the site leaves out are counted: 935 posts in 2023 (site: 886) and 682 in 2024 (site: 679).
+**v3.8.1** — a contest of the national list is no longer counted a second time under L'Oriental.
+
+**v3.8.0** — 203 medical contests, January 2023 to January 2027, are now checked in the official notices, lists and results, instead of 108. 52 posts that the site leaves out are counted. Older contests of five regions are not in the archive yet: they show as "Site seul".
 
 **v3.7.0** — nurses and health technicians now have the same checked numbers as doctors: posts, people invited, people admitted and closing dates, for 88 contests and every promotion exam since 2019.
 

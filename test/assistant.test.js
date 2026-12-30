@@ -326,6 +326,23 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       eq.equal(await live(), 4);
       eq.deepEqual(p.errors, []);
     }),
+    t.test('liste nationale citée par une page de région : elle ne prend pas cette région, rien n’est compté deux fois', async () => {
+      const row = (d, n) => [d, '26/11/2026', 'Medecin Premier Grade', '<a href="/central.pdf">Avis</a>', n, ''];
+      const head = ['Date de Session', 'Date de Publication', 'Grade', 'Avis', 'Postes Ouverts', 'Résultat'];
+      const all = '<a href="/Pages/Concours_Ex_D_Medical_D.aspx">Toutes les Sessions</a>';
+      const site = { ...SITE, 'ConcoursRegion/Oriental': doc(table(head, [row('16/06/2024', '5')]) + all), 'ConcoursRegion/Souss-Massa': doc(table(head, [row('16/06/2024', '5')]) + all),
+        Concours_Ex_D_Medical_D: doc(table(head, [row('03/01/2027', '74')])) }; // le concours central, sans nom de région
+      const p = await start('Concours_Ex_C', { role: 'medecin', site, hash: '#drh-stats' });
+      await settled(p);
+      await p.getByRole('button', { name: 'Lire tous les concours' }).click();
+      await p.waitForFunction(() => /régions sur 12/.test(document.getElementById('drh-stats-host').shadowRoot.querySelector('[aria-live]').textContent));
+      eq.ok(p.seen.includes('Concours_Ex_D_Medical_D'), 'la liste nationale est lue');
+      await p.getByRole('tab', { name: 'Données' }).click();
+      const jan = await p.locator('.data tbody tr', { hasText: '03/01/2027' }).allInnerTexts();
+      eq.equal(jan.length, 1, jan.join('\n'));
+      eq.ok(jan[0].includes('Administration centrale') && jan[0].includes('74'), jan[0]);
+      eq.deepEqual(p.errors, []);
+    }),
     t.test('régions : rapport limité au choix, page régionale ouverte exprès jamais vidée', async () => {
       const p = await start('Concours_Ex_C', { role: 'medecin' });
       await p.evaluate(() => localStorage.setItem('drh-concours-stats:regions', '{"list":["Souss-Massa","<b>x</b>"],"central":false}'));

@@ -81,6 +81,7 @@ Open `drh-concours-stats.user.js` first. It has two halves:
   - `MA_D` has no "type" column: the type comes from the block title above the table (`isBlock`). Without it the page reads as 0 rows.
   - `dedupe`: the same contest sits on several pages, but two identical rows on **one** page are two contests. Mutations keep one row per staff group.
   - `_Ts` pages of the exams show 10 rows at a time; `fullPage` reads the page without `_Ts` instead.
+  - `regionFrom`: a history page takes the region of the page that links to it only inside `ConcoursRegion/`. Five regions link to the national list; without this rule its central contests were counted twice, under L'Oriental.
   - `nextScreen`: next screens need a POST of the page's own form, with the link's argument percent-decoded.
   - `GAP_MAX = 38` days: longest gap between closing date and exam date over 260 ministry contests on emploi-public.ma (median 9). Below it, "à vérifier vite". It was 16, from 3 notices, and wrong for 43 of the 260.
   - Checked facts: the closing date of a coming exam is used only while the site shows the same posts (`readClosing`, like `CLOSING` and `EAP_NOTICES`), because it can be postponed.
@@ -103,6 +104,8 @@ Open `drh-concours-stats.user.js` first. It has two halves:
 
 ## 7. Current State
 - **Last shipped:** v3.9.0: "Statistiques" tab on every page, version next to the name. v3.8.0: all 203 medical contests since January 2023 checked, October 2022 settled. v3.4.0 to v3.9.0 have not been tried on the live site yet.
+- **Last shipped:** v3.8.1: the national list no longer takes the region of a page that links to it. v3.8.0 (203 checked medical contests, October 2022 settled) was read on the live site by the owner on 2026-12-30.
+- **Known gap:** the archive misses the older medical and administrative contests of L'Oriental, Souss-Massa, Marrakech-Safi, Guelmim and Laâyoune (site lists cut after 12 rows; the rest is on the next screens of `Concours_Ex_D_Medical_D` and `Concours_Ex_D_Adminstratif_D`). The live report shows them as "Site seul" (504 doctors' posts, 2022 to 2024).
 - **Archive:** in `drh-sante-docs`, with 4,004 listed documents copied. Medical and paramedical facts are exported; administrative documents are being read.
 - **Working on now:** nothing. The hourly review is off; the owner decides what comes next.
 - **Next up:** see `TRAJECTORY.md`.

@@ -521,6 +521,11 @@ const Core = (() => {
     if (/^concours_ex_d_.*_d(_[a-z]+)?$/.test(path)) return 'regional'; // …_D_DOAD : historique de Dakhla
     return null; // la page peut mêler les deux : chaque ligne tranche
   }
+  /**
+   * Région qu'une page d'historique reçoit de la page qui la cite. Seules les pages du dossier « ConcoursRegion » sont propres à une région :
+   * cinq régions citent la liste nationale (Concours_Ex_D_Medical_D), qui mêle toutes les régions et le niveau central.
+   */
+  const regionFrom = (url, region) => (/\/concoursregion\//i.test(decode(new URL(url).pathname)) ? region : null);
   const fileName = (url) => decode(new URL(url).pathname).split('/').pop().replace(/\.aspx$/i, '');
   const ADMIN = 'Administratif et technique';
   /**
@@ -1112,7 +1117,7 @@ const Core = (() => {
   }
 
   return { GAP_MAX, CLOSING, CLOSING_READ, closingOf, EAP_NOTICES, sharesOf, EXAMS, CONTESTS, lastResult, admission, tally, SNAPSHOT, SHOWN, FACTS, merge, openCuts, POSTPONED, postponed, sources, RECENT, PROFILES, NO_CORPS, CENTRAL, LINKS, REGION_NAMES: REGIONS.map((x) => x[0]), ROLE_CORPS, nextScreen, related, fullPage, historyCorps, shortTables, fullYears, yearIsClosed, detailOf, hubLinks, originOf, pageKey, fileName, setOrigins, forRole, LADDERS, ladderOf, stepOf, forGrade, inRegions, trend, yearStats, reliability, profileOf, corpsOf, decode, STATUS, NO_REGION, MONTHS, clean, norm, textOf, parseDate, parsePosts,
-    findRegion, pageRegion, classify, parseDoc, isPaged, dedupe, statusOf, daysBetween, todayMorocco,
+    findRegion, pageRegion, regionFrom, classify, parseDoc, isPaged, dedupe, statusOf, daysBetween, todayMorocco,
     yearOf, report, toCsv, safeUrl };
 })();
 
@@ -1386,7 +1391,7 @@ function startApp() {
     const seen = new Set([id(base)]);
     const full = Core.fullPage(base);
     return [...(full === base ? [] : [full]), ...links].filter((u) => Core.historyCorps(u) && !seen.has(id(u)) && seen.add(id(u)))
-      .map((url) => ({ url, region, corps: Core.historyCorps(url) }));
+      .map((url) => ({ url, region: Core.regionFrom(url, region), corps: Core.historyCorps(url) }));
   }
   /** Un médecin n'a pas besoin de l'historique des ingénieurs : on lit trois fois moins de pages. */
   const needed = (corps) => !corps || !state.role || corps === Core.ROLE_CORPS[state.role];
@@ -1451,7 +1456,7 @@ function startApp() {
    * Dernière bonne lecture de chaque page de la rubrique, gardée d'une visite à l'autre. Une panne ne l'efface jamais : elle la remplace
    * à l'écran, avec sa date. Une liste qui perd plus de la moitié de ses lignes n'est crue qu'à la deuxième lecture identique.
    */
-  const COPIES = `drh-concours-stats:copies:v3:${P?.id}`;
+  const COPIES = `drh-concours-stats:copies:v4:${P?.id}`;
   let copies = null;
   async function readSure(url, region) {
     if (!copies) { try { copies = JSON.parse(localStorage.getItem(COPIES)) || {}; } catch (_) { copies = {}; } }
@@ -1586,7 +1591,7 @@ function startApp() {
     let total = 0;
     const wanted = (u) => { const o = view && Core.originOf(u, hub); return !o || o === view; };
     const add = (url, region) => {
-      if (region && !regionOf.has(id(url))) regionOf.set(id(url), region);
+      if (Core.regionFrom(url, region) && !regionOf.has(id(url))) regionOf.set(id(url), region);
       if (!wanted(url) || seen.has(id(url))) return;
       const corps = Core.historyCorps(url);
       if (!needed(corps)) { if (!later.has(id(url))) later.set(id(url), { url, region, corps }); return; }
@@ -1991,7 +1996,7 @@ function startApp() {
         for (const { url, unit } of Core.shortTables(page.doc, x.url, page.rows)) {
           if (asked.has(id(url)) || !page.rows.filter((r) => `${r.region}|${r.corps}` === unit).every(current)) continue;
           asked.add(id(url));
-          queue.push({ url, profile: x.profile, region: Core.pageRegion(x.url) });
+          queue.push({ url, profile: x.profile, region: Core.regionFrom(url, Core.pageRegion(x.url)) });
           now.total++;
         }
         got.push(...page.rows);
