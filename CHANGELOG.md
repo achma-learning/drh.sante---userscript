@@ -21,7 +21,7 @@ _Changes since the last version. The script itself has not changed._
 ---
 
 ## [v3.12.0] — 2026-12-30
-_Commit `caab2fc`, merged in `8951865`: the baseline. Checked on saved pages (97 of 97 tests), not yet on the live site._
+_Commit `caab2fc`, merged in `8951865`: the baseline. ✅ known good (8951865): confirmed on the live site by the owner on 2026-12-30, and 97 of 97 tests pass._
 
 ### Added
 - 98 older contests (1,467 posts: 43 medical, 55 administrative and technical), found by the owner's CSV export and read in their 74 official notices. The site shows them only behind its "next" screens. Medical posts: 140 in 2022, 1,250 in 2023 (was 935), 791 in 2024 (was 682).

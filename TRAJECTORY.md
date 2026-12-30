@@ -14,7 +14,6 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 ## ✅ To Do
 
 ### Now
-- [ ] **T047** — Confirm on the live site that v3.12.0 works, then mark it ✅ in CHANGELOG — it becomes the point to come back to when something breaks · `(chat)`
 - [ ] **T036** — Refresh the exam dates in `EAP_NOTICES` when a new promotion exam appears — read by eye in the notice · `(chat)`
 
 ### Next
@@ -29,6 +28,7 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 - [ ] **T007** — Add the medical council (`cnom.ma`) to the useful websites — its hosting was suspended on 2026-12-26 · start when: the site works again · `(chat, 4f3ad05)`
 
 ## ✔️ Done (latest 10)
+- [x] **T047** — v3.12.0 confirmed on the live site: the baseline to come back to when something breaks · `(8951865)` `(chat)`
 - [x] **T002** — Each version gets its tag and its release by itself, since v3.11.0 · `(bd50587)` `(chat)`
 - [x] **T046** — The 98 older contests of 2022 to 2024 checked in their notices, complete years from 2023 · v3.12.0 `(chat)`
 - [x] **T045** — Finished years never lose posts, and promotions by selection per year and grade · v3.11.0 `(chat)`
@@ -38,7 +38,6 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 - [x] **T042** — The four medical contests of October 2022 were postponed to early 2023, counted once; 95 older medical contests checked · v3.8.0
 - [x] **T041** — Nurses and technicians: checked posts, invited, admitted and closing dates, by year, grade and region · v3.7.0
 - [x] **T039** — "Postes par an" and every statistic use the checked notices first, and say where the numbers come from · v3.6.0
-- [x] **T028** — Past contests and exams the site no longer shows come from `snapshot/` · v3.6.0
 
 ## ❌ Won't Do
 - **T018, T019, T022, T023** — Copying documents, saving missing pages, OCR and its database: moved to the private repo `drh-sante-docs`, as D001 to D008.
