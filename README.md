@@ -14,7 +14,7 @@ The official site announces contests, promotion exams, transfers and management 
 
 It runs in your browser, on that site only. It has no account, no server and no dependency, and it sends nothing anywhere. Your profession, grade and regions stay in your browser.
 
-[`snapshot/`](./snapshot/STATS.md) keeps the figures the site showed on 26 December 2026: 872 announcements, the posts per year, and the checked results of the medical and paramedical exams and contests, without any name. Old pages disappear, so this is the memory.
+[`snapshot/`](./snapshot/STATS.md) keeps the figures the site showed on 26 December 2026: 872 announcements, the posts per year, and the checked results of the medical, paramedical and administrative contests, and the promotions per year, without any name. Old pages disappear, so this is the memory.
 
 It is an independent project, not an official ministry tool. **Only the official notice is authoritative.**
 
@@ -62,7 +62,7 @@ So two exams need a quick look at their notice, and one contest no longer takes 
 
 The other tabs:
 
-- **Statistiques** — posts per year for contests and promotion exams, for your profession and regions. On every page of the site.
+- **Statistiques** — posts per year for contests and promotion exams, for your profession and regions, and the people promoted by selection each year. On every page of the site.
 - **Rapport** — posts per year and per grade, a typical year, a trend when there is one, and how far to trust the numbers. Only on contest, exam, transfer, promotion and management pages.
 - **Données** — every row it read, with an Excel export.
 - **Liens** — the pages for your staff group, and official websites worth knowing.
@@ -73,6 +73,8 @@ The site doesn't publish closing dates. For the ministry's coming contests, the 
 The regional health groups (GST) and university hospitals run contests that are not on the DRH site. They also hold their own promotion exams. The "Liens" tab lists the 12 regions with the address where each one publishes today, and ready-made searches on emploi-public.ma.
 
 ## What's new
+
+**v3.11.0** — administrative and technical contests are checked too (259 contests), "Statistiques" shows the promotions by selection per year, and the total of a finished year can no longer go down, even when the site removes its old rows.
 
 **v3.10.0** — a "Mettre à jour" button, next to "Fermer", opens the latest version in your browser extension.
 
