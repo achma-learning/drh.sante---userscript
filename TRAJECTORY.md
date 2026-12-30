@@ -1,5 +1,5 @@
 # TRAJECTORY
-_Last synced: 2026-12-30 @ 8951865 · built from: my requests (chat) + GitHub issues #3, #5 and #7_
+_Last synced: 2026-12-30 @ 9750e0f · built from: my requests (chat) + GitHub issues #3, #5 and #7_
 
 ## 🎯 Final Goal
 An "intelligence button for health professionals" on the Ministry of Health's HR site: a guide buddy that knows the current open contests for my profession, gives quick access to the relevant websites, and shows statistics like a statistics professor would, but easy to read. It covers contests, exams, mutations, promotions and management posts, for the central administration and the 12 regions. It shows current and past years, fed by a snapshot without names that comes from the private archive (`drh-sante-docs`).
@@ -14,9 +14,11 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 ## ✅ To Do
 
 ### Now
+- [ ] **T048** — January refresh of the built-in data: export the contests from the browser, add the new ones to the archive, read their notices and results, then `node snapshot/embed.js` and a new version — on 1 January 2026 counts as complete even if its last contests are missing · `(chat, CONTEXT §6, §7)`
 - [ ] **T036** — Refresh the exam dates in `EAP_NOTICES` when a new promotion exam appears — read by eye in the notice · `(chat)`
 
 ### Next
+- [ ] **T049** — Doctors' grades: the page in the wiki (`msps-data`, T079 there). The choice of grade in the script is done · `(#3)`
 - [ ] **T006** — Compare the 11 other region pages with their source — they are read without failure on the live site, but only Dakhla was checked line by line · `(chat, CONTEXT §6)`
 - [ ] **T031** — Refresh the closing dates when new contests appear — they are written in the script and only cover contests known on 2026-12-26 · `(chat)`
 - [ ] **T034** — Follow the move from the DRH site to the regional health groups: find the missing GST websites, add each new group when it starts · `(#5, #7)`
