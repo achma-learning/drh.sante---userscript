@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DRH Santé – Assistant et statistiques
 // @namespace    drh-concours-stats
-// @version      3.8.1
+// @version      3.9.0
 // @description  Assistant pour les professionnels de santé sur le site de la DRH : ce qui est ouvert en ce moment pour votre métier, statistiques par rubrique, accès rapides et guide.
 // @homepageURL  https://github.com/achma-learning/drh.sante---userscript
 // @updateURL    https://raw.githubusercontent.com/achma-learning/drh.sante---userscript/main/drh-concours-stats.user.js
@@ -1274,7 +1274,7 @@ function startApp() {
   if (document.getElementById('drh-stats-host') || !document.body || document.contentType !== 'text/html') return;
 
   const HERE = location.href.split(/[?#]/)[0];
-  const VERSION = '3.8.1';
+  const VERSION = '3.9.0';
   const P = Core.profileOf(HERE); // null hors des rubriques : l'assistant fonctionne quand même, sans rapport
   const T = P && TEXTS[P.id];
   const CACHE = `drh-concours-stats:v3:${P?.id}`;
@@ -1679,12 +1679,12 @@ function startApp() {
   }
 
   // La couleur suit la profession, jamais le rang ; les autres rubriques n'ont qu'une série par graphique.
-  const color = (key) => (/^medecin/.test(key) ? 'var(--s1)' : /^pharmacien/.test(key) ? 'var(--s2)' : /^dentiste/.test(key) ? 'var(--s3)'
-    : P.posts ? 'var(--s0)' : 'var(--s1)');
+  const color = (key, posts = P.posts) => (/^medecin/.test(key) ? 'var(--s1)' : /^pharmacien/.test(key) ? 'var(--s2)' : /^dentiste/.test(key) ? 'var(--s3)'
+    : posts ? 'var(--s0)' : 'var(--s1)');
 
   /** Sous un graphique : d'où viennent ses postes. */
-  function sourceLine(rows) {
-    if (!P.posts) return null;
+  function sourceLine(rows, posts = P.posts) {
+    if (!posts) return null;
     const { notice, site } = Core.sources(rows);
     return `Source : ${!notice.count ? 'site seul, sans contrôle des avis' : !site.count ? 'avis officiels vérifiés' : `avis officiels vérifiés pour ${plural(notice.posts, 'poste')}, site seul pour ${num(site.posts)}`}.`;
   }
@@ -1705,8 +1705,10 @@ function startApp() {
     const s = rows.length > 1 ? 's' : '';
     return h('p', { class: 'hint moved' }, `Reporté${s} : ${plural(rows.length, T.one, T.many)} (${plural(rows.reduce((n, r) => n + (r.posts || 0), 0), 'poste')}) d'octobre 2022, à ${listOf(days)}. Un second avis officiel les a reportés. Les mêmes postes ont été ouverts début 2023 : ils comptent une seule fois, en 2023.`);
   }
-  /** Un graphique par grade : médecins et pharmaciens n'ont pas la même échelle. */
-  function yearChart(g, years, covered) {
+  /** Un graphique par grade : médecins et pharmaciens n'ont pas la même échelle. `kind` : la rubrique, qui n'est pas toujours celle de la page. */
+  function yearChart(g, years, covered, kind = P.id) {
+    const { posts } = Core.PROFILES.find((p) => p.id === kind);
+    const nb = (n) => plural(n, TEXTS[kind].one, TEXTS[kind].many);
     const W = 460, H = 150, top = 22, base = 122;
     const max = Math.max(1, g.perYear || 0, ...years.map((y) => g.byYear.get(y)?.posts || 0));
     const y = (v) => base - (v / max) * (base - top);
@@ -1724,11 +1726,11 @@ function startApp() {
       const t = y(d.posts);
       const r = Math.min(4, base - t);
       const partial = !covered.includes(yy);
-      const tip = `${yy}${partial && d.count ? ' (incomplète)' : ''} : ${amount(d.posts)}${P.posts ? `, ${count(d.count)}` : ''}`;
+      const tip = `${yy}${partial && d.count ? ' (incomplète)' : ''} : ${posts ? `${plural(d.posts, 'poste')}, ${nb(d.count)}` : nb(d.posts)}`;
       const grp = h('svg:g', { class: 'bar', tabindex: '0', 'data-tip': tip });
       grp.append(h('svg:rect', { x: band * i, y: 0, width: band, height: H, fill: 'transparent' }));
       if (d.posts) {
-        grp.append(h('svg:path', { fill: color(g.key), opacity: partial ? 0.55 : 1,
+        grp.append(h('svg:path', { fill: color(g.key, posts), opacity: partial ? 0.55 : 1,
           d: `M${x},${base}V${t + r}Q${x},${t} ${x + r},${t}H${x + bw - r}Q${x + bw},${t} ${x + bw},${t + r}V${base}Z` }));
       }
       // « – » : le site n'affiche rien cette année-là. « 0 » : d'autres concours ont eu lieu, mais pas pour ce grade.
@@ -1742,7 +1744,7 @@ function startApp() {
         h('svg:text', { x: plot + 6, y: ay + 4, class: 'avgt' }, `moy. ${num(g.perYear)}`));
     }
     svg.append(caps);
-    return h('figure', null, h('figcaption', null, h('span', { class: 'dot', style: `background:${color(g.key)}` }), g.label), svg, g.rows && sourceLine(g.rows) && h('div', { class: 'hint' }, sourceLine(g.rows)));
+    return h('figure', null, h('figcaption', null, h('span', { class: 'dot', style: `background:${color(g.key, posts)}` }), g.label), svg, g.rows && sourceLine(g.rows, posts) && h('div', { class: 'hint' }, sourceLine(g.rows, posts)));
   }
 
   function regionBars(list) {
@@ -1964,7 +1966,7 @@ function startApp() {
 
   /* ---------- assistant : ce qui est d'actualité, toutes rubriques confondues ---------- */
   const NOW_KEY = 'drh-concours-stats:now:v3';
-  const now = { at: 0, rows: [], failed: [], seen: {}, log: {}, busy: false, done: 0, total: 0 };
+  const now = { at: 0, rows: [], past: [], failed: [], seen: {}, log: {}, busy: false, done: 0, total: 0 };
   const recall = () => { try { const c = JSON.parse(localStorage.getItem(NOW_KEY)); if (c && Array.isArray(c.rows) && c.at > now.at) Object.assign(now, c); } catch (_) { /* rien de gardé */ } };
   const itemKey = (r) => [r.kind, r.session, r.publication, r.gradeKey, r.region, r.title, r.posts].join('|');
   const isNew = (r) => Date.now() - (now.seen[itemKey(r)] || 0) < 3 * 86400000;
@@ -1979,12 +1981,12 @@ function startApp() {
     if (!force && Date.now() - now.at < (now.failed.length ? CACHE_MS / 12 : CACHE_MS)) return;
     const queue = Core.PROFILES.flatMap((p) => p.now.map((x, i) => ({ url: pageUrl(x), profile: p, order: i }))).sort((a, b) => a.order - b.order);
     const asked = new Set(queue.map((x) => id(x.url)));
-    const before = { at: now.at, rows: now.rows, failed: now.failed, seen: now.seen };
+    const before = { at: now.at, rows: now.rows, past: now.past, failed: now.failed, seen: now.seen };
     const got = [];
     const failed = [];
     Object.assign(now, { busy: true, done: 0, total: queue.length, log: {} });
-    const show = () => { if (state.tab === 'now') say(nowLine()); };
-    if (state.tab === 'now') render();
+    const show = () => { if (onNow()) say(nowLine()); };
+    if (onNow()) render();
     await crawl(queue, async (x) => {
       try {
         const here = id(x.url) === id(HERE) && !Core.isPaged(document) && Core.parseDoc(document, HERE, x.profile);
@@ -2004,6 +2006,7 @@ function startApp() {
         const last = [...all].sort((a, b) => dated(b).localeCompare(dated(a))).filter((r) => Object.keys(ROLES).filter((role) => Core.forRole(r, role))
           .map((role) => `${r.kind}|${role}|${r.region}`).filter((k) => !known.has(k) && known.add(k)).length);
         now.rows = [...new Set([...all.filter(current), ...last])];
+        now.past = all.filter((r) => /^(concours|eap)$/.test(r.kind) && r.session > Core.SNAPSHOT.read && !current(r)); // absentes de l'instantané : les statistiques en ont besoin
         now.log[fileOf(x.url)] = page.rows.length;
         now.done++;
         if (state.tab === 'now' && page.rows.some((r) => current(r) && mineOnly(r))) render(); else show();
@@ -2015,14 +2018,15 @@ function startApp() {
       // Une page en panne garde ses annonces de la lecture précédente, plutôt que de les faire disparaître.
       const lost = new Set(failed.map((f) => id(f.url)));
       now.rows = Core.dedupe([...now.rows, ...before.rows.filter((r) => lost.has(id(r.page)))]);
+      now.past = Core.dedupe([...now.past, ...before.past.filter((r) => lost.has(id(r.page)))]);
       const missed = new Set(before.failed.map((f) => id(f.url)));
       const stamp = Date.now();
       now.seen = Object.fromEntries(now.rows.filter(current).map((r) => [itemKey(r), before.seen[itemKey(r)] ?? (before.at && !missed.has(id(r.page)) ? stamp : 0)]));
       Object.assign(now, { at: stamp, failed });
-      try { localStorage.setItem(NOW_KEY, JSON.stringify({ at: now.at, rows: now.rows, failed, seen: now.seen, log: now.log })); } catch (_) { /* quota */ }
+      try { localStorage.setItem(NOW_KEY, JSON.stringify({ at: now.at, rows: now.rows, past: now.past, failed, seen: now.seen, log: now.log })); } catch (_) { /* quota */ }
     }
     badge();
-    if (state.tab === 'now') render();
+    if (onNow()) render();
   }
   const clock = (t) => { const d = new Date(t); return `${d.toDateString() === new Date().toDateString() ? "aujourd'hui" : `le ${d.toLocaleDateString('fr-FR')}`} à ${d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`; };
   const nowLine = () => (now.busy ? `Lecture du site : ${now.done} / ${now.total} pages…` : now.at ? `Site lu ${clock(now.at)}` : 'Le site n\'a pas encore été lu');
@@ -2036,8 +2040,9 @@ function startApp() {
   /** Lance la lecture utile à l'onglet affiché, et rien d'autre. */
   function start() {
     if (state.role === null || state.asking) return;
-    if (state.tab === 'now') scan(); else if (onSection()) readLater();
+    if (onNow()) scan(); else if (onSection()) readLater();
   }
+  const onNow = () => state.tab === 'now' || state.tab === 'stats'; // onglets nourris par la même lecture
   const onSection = () => !!P && (state.tab === 'report' || state.tab === 'data');
   const shortRole = () => (state.role ? ROLES[state.role][0].split(/ ou |, /)[0] : 'tous');
 
@@ -2105,6 +2110,62 @@ function startApp() {
       h('p', { class: 'hint' }, 'Chaque carte ouvre la rubrique et ses statistiques : postes par an, année typique, tendance.'),
     ];
   }
+
+  /**
+   * Postes par an, sur toutes les pages du site. L'instantané suffit pour les années passées : rien à lire pour voir les chiffres.
+   * La lecture de « En ce moment » les met à jour. Une rubrique qu'elle n'a pas pu lire garde ce que le site montrait le jour du relevé.
+   */
+  function tabStats() {
+    const failed = now.failed.filter((f) => /^(concours|eap)$/.test(Core.profileOf(f.url)?.id) && needed(Core.historyCorps(f.url)) && Core.inRegions({ region: Core.pageRegion(f.url) }, state.regions));
+    return [
+      h('p', null, 'Métier : ', h('strong', null, state.role ? ROLES[state.role][0] : 'tous'), '. Régions : ', h('strong', null, shortRegions()), '.'),
+      Core.PROFILES.filter((p) => p.posts).map(statsOf),
+      failed.length > 0 && !now.busy && h('p', { class: 'hint' }, `Pages non lues aujourd'hui, annonces récentes peut-être absentes : ${failed.map((f) => fileOf(f.url)).join(', ')}.`),
+      h('p', { class: 'hint' }, "Les mutations, avancements et postes de responsabilité n'indiquent pas de nombre de postes sur le site."),
+    ];
+  }
+  function statsOf(p) {
+    const X = TEXTS[p.id];
+    const live = [...now.rows, ...now.past].filter((r) => r.kind === p.id);
+    const all = Core.merge(live.length ? live : Core.SHOWN.filter((r) => r.kind === p.id))
+      .filter((r) => Core.forRole(r, state.role) && Core.inRegions(r, state.regions, state.central));
+    const rows = all.filter((r) => !Core.postponed(r));
+    const moved = all.filter(Core.postponed).reduce((n, r) => n + (r.posts || 0), 0);
+    const url = `${pageUrl(p.now[0])}#drh-stats`;
+    const more = h('p', null, h('a', { href: url, onclick: (e) => { if (p === P) { e.preventDefault(); goTab('report'); } } }, `Rapport complet : ${X.heading}`));
+    const title = h('h3', null, `${X.heading} : postes par an`);
+    if (!rows.length) return [title, h('p', null, 'Aucun poste connu pour ce choix.'), more];
+
+    const ys = rows.map(Core.yearOf);
+    const from = Math.min(...ys);
+    const years = Array.from({ length: Math.max(...ys) - from + 1 }, (_, i) => from + i);
+    // Complète : année finie, et historique entier pour chaque corps affiché.
+    const starts = [...new Set(rows.map((r) => r.corps))].map((c) => Core.SNAPSHOT.whole[`${p.id}|${c}`] || Infinity);
+    const full = years.filter((y) => y < thisYear && y >= Math.max(...starts));
+    const byYear = (list) => { const m = new Map(); list.forEach((r) => { const d = m.get(Core.yearOf(r)) || { posts: 0, count: 0 }; m.set(Core.yearOf(r), { posts: d.posts + (r.posts || 0), count: d.count + 1 }); }); return m; };
+    const total = byYear(rows);
+    const perYear = full.length ? full.reduce((n, y) => n + (total.get(y)?.posts || 0), 0) / full.length : null;
+    // Un métier : ses grades. Tous les métiers : les trois corps, sinon le tableau serait illisible.
+    const name = (r) => (state.role ? r.gradeLabel : r.corps);
+    const groups = [...new Map(rows.map((r) => [state.role ? r.gradeKey : r.corps, name(r)]))]
+      .map(([k, label]) => [label, byYear(rows.filter((r) => (state.role ? r.gradeKey : r.corps) === k))])
+      .sort((a, b) => sumOf(b[1]) - sumOf(a[1]));
+    const line = (label, m) => h('tr', null, h('th', { scope: 'row' }, label), years.map((y) => h('td', null, num(m.get(y)?.posts))));
+    const unknown = rows.filter((r) => r.posts === null).length;
+    return [title,
+      h('div', { class: 'charts' }, yearChart({ key: 'total', label: 'Total des postes', byYear: total, perYear, rows }, years, full, p.id)),
+      h('div', { class: 'scroll' }, h('table', { class: 'years' },
+        h('thead', null, h('tr', null, [state.role ? X.group : 'Corps', ...years.map((y) => `${y}${full.includes(y) ? '' : '*'}`)].map((t) => h('th', { scope: 'col' }, t)))),
+        h('tbody', null, groups.map(([label, m]) => line(label, m)), groups.length > 1 && line('Total', total)))),
+      h('p', { class: 'hint' }, [p.id === 'eap' ? "Année de publication de l'avis. " : "Année de l'épreuve. ",
+        years.some((y) => !full.includes(y)) && `* Année en cours, à venir, ou peut-être incomplète${perYear === null ? '' : ' : exclue de la moyenne'}. `,
+        '« — » : aucune annonce connue. ',
+        unknown > 0 && `${plural(unknown, X.one, X.many)} sans nombre de postes lisible, non compté${unknown > 1 ? 's' : ''}. `,
+        moved > 0 && `${plural(moved, 'poste')} d'octobre 2022, reportés à début 2023, ${moved > 1 ? 'comptent' : 'compte'} une seule fois, en 2023. `,
+        `Années passées : relevé du ${frDate(Core.SNAPSHOT.read)}.`]),
+      more];
+  }
+  const sumOf = (m) => [...m.values()].reduce((n, d) => n + d.posts, 0);
 
   /** Les liens les plus utiles au métier choisi passent en tête. */
   const sites = () => [...SITES].sort((a, b) => b[3].includes(state.role) - a[3].includes(state.role));
@@ -2263,6 +2324,7 @@ function startApp() {
         ['En ce moment', "Tout ce qui est d'actualité pour votre métier, dans les cinq rubriques et les 12 régions. Le plus proche est en haut."],
         ['Votre grade', "Le bouton « Grade » en haut garde les examens et avancements de l'étape suivante. Dans le rapport, le filtre « Grade » permet d'en voir un autre."],
         ['Vos régions', 'Le bouton « Régions » en haut limite les annonces, le rapport et les données aux régions cochées.'],
+        ['Statistiques', 'Le nombre de postes par an, pour votre métier et vos régions. Cet onglet est sur toutes les pages du site.'],
         ["Ouvrez l'avis", "Conditions, pièces et date limite n'y sont écrites que là."],
         ['Revenez voir', `Le bouton affiche le nombre d'annonces à vérifier. La lecture est gardée ${CACHE_MS / 3600000} heures dans votre navigateur ; « Actualiser » la refait.`],
       ].map(([a, b]) => h('li', null, h('strong', null, a), h('br'), b))),
@@ -2383,7 +2445,7 @@ button:hover:not(:disabled){background:var(--soft)} button:disabled{opacity:.6;c
 [hidden]{display:none!important}
 header{padding:14px 18px 0;border-bottom:1px solid var(--line)}
 .solo{padding-bottom:14px} .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-h2{font-size:18px;margin:0} h3{font-size:15px;margin:26px 0 8px} p{margin:0 0 8px}
+h2{font-size:18px;margin:0} .ver{color:var(--ink2);font-size:14px;font-weight:400} h3{font-size:15px;margin:26px 0 8px} p{margin:0 0 8px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .row select{flex:1 1 190px;min-width:0}
 [role=tablist]{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
@@ -2480,12 +2542,12 @@ details{border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin-
       return;
     }
     head.replaceChildren(
-      h('div', { class: 'top' }, h('h2', null, title), close),
+      h('div', { class: 'top' }, h('h2', null, title, !section && h('span', { class: 'ver' }, ` - ver : ${VERSION.replace(/\.0$/, '')}`)), close),
       h('div', { class: 'acts' },
         h('button', { 'data-id': 'role', title: 'Changer de métier', onclick: () => ask('role') }, `Métier : ${shortRole()}`),
         state.role && h('button', { 'data-id': 'mygrade', title: 'Choisir votre grade actuel', onclick: () => ask('grade') }, `Grade : ${shortGrade()}`),
         h('button', { 'data-id': 'regions', title: 'Choisir les régions', onclick: () => ask('regions') }, `Régions : ${shortRegions()}`)),
-      h('div', { class: 'hint', 'aria-live': 'polite' }, !section ? (state.tab === 'now' ? nowLine() : '') : state.busy || state.note || (all ? `${state.view ? VIEWS[state.view] : 'Toute la rubrique'} : ${plural(state.pages, 'page')} ${state.pages >= 2 ? 'lues' : 'lue'}${isConcours && state.view !== 'central' && state.regionsRead ? `, ${state.regionsRead} régions sur ${Core.REGION_NAMES.length}` : ''}` : `Cette page${isConcours && (Core.pageRegion(HERE) || Core.originOf(HERE, hub)) ? ` : ${Core.pageRegion(HERE) || VIEWS[Core.originOf(HERE, hub)]}` : ' seulement'}${state.pages > 1 ? ', historique compris' : ''}`)),
+      h('div', { class: 'hint', 'aria-live': 'polite' }, !section ? (onNow() ? nowLine() : '') : state.busy || state.note || (all ? `${state.view ? VIEWS[state.view] : 'Toute la rubrique'} : ${plural(state.pages, 'page')} ${state.pages >= 2 ? 'lues' : 'lue'}${isConcours && state.view !== 'central' && state.regionsRead ? `, ${state.regionsRead} régions sur ${Core.REGION_NAMES.length}` : ''}` : `Cette page${isConcours && (Core.pageRegion(HERE) || Core.originOf(HERE, hub)) ? ` : ${Core.pageRegion(HERE) || VIEWS[Core.originOf(HERE, hub)]}` : ' seulement'}${state.pages > 1 ? ', historique compris' : ''}`)),
       section ? h('div', { class: 'row' },
         isConcours && all && pick('view', 'Organisateur', state.view, Object.entries(VIEWS), (v) => {
           if (state.loaded && state.loaded !== v) readAll(false, v); else state.view = v; // autre vue pas encore lue : on la lit
@@ -2494,11 +2556,11 @@ details{border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin-
         regions.length > 1 && pick('region', T.facet, state.region, [['', state.regions.length && regions.some((r) => Core.REGION_NAMES.includes(r)) ? 'Vos régions' : T.allFacets], ...regions.map((r) => [r, r])], (v) => { state.region = v; }),
         (isConcours || SEEDS.length > 1) && h('button', { 'data-id': 'scope', disabled: !!state.busy, onclick: () => readAll(all, all ? state.loaded : '') }, all ? 'Actualiser' : T.readAll),
         all && h('button', { 'data-id': 'page', disabled: !!state.busy, onclick: () => { readPage(); render(); readLater(); } }, 'Cette page')) : '',
-      h('div', { role: 'tablist' }, [['now', 'En ce moment'], P && ['report', 'Rapport'], P && ['data', 'Données'], ['links', 'Liens'], ['guide', 'Guide']].filter(Boolean).map(([k, t]) =>
+      h('div', { role: 'tablist' }, [['now', 'En ce moment'], ['stats', 'Statistiques'], P && ['report', 'Rapport'], P && ['data', 'Données'], ['links', 'Liens'], ['guide', 'Guide']].filter(Boolean).map(([k, t]) =>
         h('button', { role: 'tab', 'data-id': k, 'aria-selected': String(state.tab === k), onclick: () => goTab(k) }, t))));
 
     const rows = section ? visible() : [];
-    const content = state.tab === 'now' ? tabNow() : state.tab === 'links' ? tabLinks() : state.tab === 'guide' ? tabGuide() : !rows.length ? emptyState() : state.tab === 'data' ? tabData(rows) : tabReport(rows);
+    const content = state.tab === 'now' ? tabNow() : state.tab === 'stats' ? tabStats() : state.tab === 'links' ? tabLinks() : state.tab === 'guide' ? tabGuide() : !rows.length ? emptyState() : state.tab === 'data' ? tabData(rows) : tabReport(rows);
     body.replaceChildren(...content.flat(Infinity).filter(Boolean));
     head.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     if (keepFocus) root.querySelector(`[data-id="${keepFocus}"]`)?.focus();
