@@ -226,7 +226,7 @@ test('faits vérifiés : le script dit exactement ce que disent les fichiers de 
     C.FACTS.flatMap((x) => x.parts || [x]).map((x) => [x.kind, x.session, x.gradeKey, x.region, x.closing, x.posts, x.invited, x.admitted, x.announced ? 'oui' : 'non']));
   same(parse(read('snapshot/annonces.csv')).filter(kind).map((r) => [kind(r), r.corps, r.session, r.publication, r.grade, r.region || r.corps, r.postes]),
     C.SHOWN.map((x) => [x.kind, x.corps, x.session, x.publication, x.gradeLabel, x.region, x.posts]));
-  eq.deepEqual([C.EXAMS.length, C.CONTESTS.length, C.SHOWN.length], [60 + 40, 108 + 88, 698]);
+  eq.deepEqual([C.EXAMS.length, C.CONTESTS.length, C.SHOWN.length], [60 + 40, 203 + 88, 698]);
   for (const x of [...C.EXAMS, ...C.CONTESTS]) eq.equal(C.classify(x.gradeLabel).key, x.gradeKey);
   for (const { region } of C.CONTESTS) eq.ok(region === C.CENTRAL || C.REGION_NAMES.includes(region), region);
 });
@@ -254,23 +254,24 @@ test('faits médicaux : dates limites des épreuves passées, dernier résultat,
 
 test('concours médicaux : convoqués par poste et admis, inconnu n’est pas zéro', () => {
   const only = (o) => C.CONTESTS.filter((x) => Object.entries(o).every(([k, v]) => x[k] === v));
-  // Dentistes, additionnés à la main dans findings/medical.md : 21 concours au résultat connu, 78 postes, 977 convoqués, 78 admis.
+  // Dentistes, additionnés à la main dans findings/medical.md : 42 concours au résultat connu, 149 postes, 1 622 convoqués, 144 admis.
   const dent = C.tally(only({ gradeKey: 'dentiste1' }).filter((x) => x.admitted !== null));
-  eq.deepEqual([dent.count, dent.posts, dent.invited, dent.admitted, dent.resultPosts, dent.perPost.toFixed(1), dent.partialInvited], [21, 78, 977, 78, 78, '12.5', false]);
+  eq.deepEqual([dent.count, dent.posts, dent.invited, dent.admitted, dent.resultPosts, dent.perPost.toFixed(1), dent.partialInvited], [42, 149, 1622, 144, 149, '10.9', false]);
   const doctors = C.tally(only({ gradeKey: 'medecin1' }).filter((x) => x.admitted !== null));
-  eq.deepEqual([doctors.count, doctors.posts, doctors.invited, doctors.admitted], [50, 1421, 1677, 703]);
+  eq.deepEqual([doctors.count, doctors.posts, doctors.invited, doctors.admitted], [97, 2751, 3124, 1296]);
   // Mars 2026 à Dakhla : la liste dit « personne » (0), et il n'y a donc pas de résultat (inconnu).
   const [none] = only({ session: '2026-03-08' });
   eq.deepEqual([none.invited, none.admitted], [0, null]);
   eq.deepEqual([C.tally([none]).perPost, C.tally([none]).admitted], [0, null]);
-  // Fès, novembre 2024, médecins : ni liste ni résultat.
-  const [fes] = only({ session: '2024-11-03', gradeKey: 'medecin1' });
-  eq.deepEqual([fes.posts, fes.invited, fes.admitted, fes.announced], [30, null, null, true]);
-  eq.deepEqual([C.tally([fes]).perPost, C.tally([fes]).admitted, C.tally([fes]).resultPosts], [null, null, null]);
-  // Un concours sans chiffre n'entre dans aucun rapport : ses 30 postes ne font pas baisser les convoqués par poste.
-  const mix = C.tally([fes, ...only({ session: '2024-11-03', gradeKey: 'dentiste1' })]);
-  eq.deepEqual([mix.posts, mix.perPost, mix.admitted, mix.resultPosts, mix.partialInvited], [32, 24.5, 2, 2, true]);
-  eq.equal(only({ announced: false }).length, 0, 'les pages de région annoncent tout');
+  // Laâyoune, octobre 2023, dentistes : l'avis seul, sans liste ni résultat publiés.
+  const [laa] = only({ session: '2023-10-08', gradeKey: 'dentiste1' });
+  eq.deepEqual([laa.posts, laa.invited, laa.admitted, laa.announced], [4, null, null, false]);
+  eq.deepEqual([C.tally([laa]).perPost, C.tally([laa]).admitted, C.tally([laa]).resultPosts], [null, null, null]);
+  // Un concours sans chiffre n'entre dans aucun rapport : ses 4 postes ne font pas baisser les convoqués par poste.
+  const mix = C.tally([laa, ...only({ session: '2024-11-03', gradeKey: 'dentiste1' })]);
+  eq.deepEqual([mix.posts, mix.perPost, mix.admitted, mix.resultPosts, mix.partialInvited], [6, 24.5, 2, 2, true]);
+  // Trois métiers que seul l'avis annonce, 52 postes.
+  eq.deepEqual(only({ announced: false }).map((x) => `${x.session} ${x.gradeKey} ${x.posts}`).sort(), ['2023-02-05 medecin1 45', '2023-10-08 dentiste1 4', '2024-02-25 dentiste1 3']);
   const dec = C.EXAMS.filter((x) => x.session === '2022-12-04' && /^medecin/.test(x.gradeKey)).map((x) => x.invited);
   eq.deepEqual(dec.sort(), [312, 501]);
 });
@@ -282,10 +283,10 @@ const siteThen = (kind) => C.SHOWN.filter((r) => r.kind === kind).map((r) => ({ 
 
 test('postes par an : l’avis l’emporte, et rien n’est compté deux fois', () => {
   const contests = C.merge(siteThen('concours'));
-  const sure = medical(contests).filter((r) => !C.doubtful(r));
-  eq.deepEqual(byYear(sure), { 2023: 886, 2024: 679, 2025: 933, 2026: 593, 2027: 112 });
-  eq.deepEqual(byYear(sure.filter((r) => r.source === 'notice')), { 2023: 49, 2024: 102, 2025: 933, 2026: 593, 2027: 112 }, 'relu dans un avis');
-  eq.equal(contests.filter((r) => r.added).length, 0, 'tout est encore sur le site');
+  const sure = medical(contests).filter((r) => !C.postponed(r));
+  eq.deepEqual(byYear(sure), { 2023: 935, 2024: 682, 2025: 933, 2026: 593, 2027: 112 });
+  eq.ok(sure.every((r) => r.source === 'notice'), 'tous relus dans un avis');
+  eq.deepEqual(contests.filter((r) => r.added).map((r) => [r.added, r.posts]).sort((a, b) => a[1] - b[1]), [['notice', 3], ['notice', 4], ['notice', 45]], 'le reste est encore sur le site');
   eq.deepEqual(byYear(contests.filter((r) => r.corps !== 'Médical')), byYear(siteThen('concours').filter((r) => r.corps !== 'Médical')), 'les autres corps ne changent pas');
   // Examens : année de publication ; seul le 20/12/2026 change (550, 30 et 20 sur le site ; 660, 55 et 51 dans l'avis).
   const exams = C.merge(siteThen('eap'));
@@ -393,14 +394,14 @@ test('infirmiers : postes par an des concours et des examens, chaque épreuve un
   eq.deepEqual([C.lastResult(next).session, C.lastResult(next).admitted, C.closingOf(next).date], ['2025-12-14', 1498, '2026-12-15']);
 });
 
-test('concours d’octobre 2022 sans doute annulés : visibles, jamais comptés', () => {
+test('concours d’octobre 2022 reportés : visibles, comptés une seule fois, en 2023', () => {
   const contests = C.merge(siteThen('concours'));
-  const doubts = contests.filter(C.doubtful);
-  eq.deepEqual([doubts.length, new Set(doubts.map((r) => r.region)).size, doubts.reduce((n, r) => n + r.posts, 0)], [11, 4, 183]);
-  eq.ok(doubts.every((r) => r.corps === 'Médical'), 'les infirmiers du même jour, eux, ont eu lieu');
-  // Chacun revient avec les mêmes postes début 2023.
-  for (const d of doubts) eq.ok(contests.some((r) => r.session > '2023-01-01' && r.session < '2023-02-28' && r.region === d.region && r.gradeKey === d.gradeKey && r.posts === d.posts), `${d.region} ${d.gradeKey}`);
+  const moved = contests.filter(C.postponed);
+  eq.deepEqual([moved.length, new Set(moved.map((r) => r.region)).size, moved.reduce((n, r) => n + r.posts, 0)], [11, 4, 183]);
+  eq.ok(moved.every((r) => r.corps === 'Médical'), 'les infirmiers du même jour, eux, ont eu lieu');
+  // Chacun revient avec les mêmes postes, à la date écrite dans POSTPONED.
+  for (const d of moved) eq.ok(contests.some((r) => r.session === C.POSTPONED.find((x) => x[0] === d.session && x[1] === d.region)[2] && r.region === d.region && r.gradeKey === d.gradeKey && r.posts === d.posts), `${d.region} ${d.gradeKey}`);
   const rep = C.report(medical(contests), '2026-12-27', contests);
-  eq.deepEqual([rep.all.total, rep.all.byYear.has(2022), rep.years[0]], [3203, false, 2023]);
-  eq.ok(C.toCsv(doubts, '2026-12-27').includes('À vérifier (sans doute annulé, non compté)'));
+  eq.deepEqual([rep.all.total, rep.all.byYear.has(2022), rep.years[0]], [3255, false, 2023]);
+  eq.ok(C.toCsv(moved, '2026-12-27').includes('Reporté à 2023, non compté ici'));
 });

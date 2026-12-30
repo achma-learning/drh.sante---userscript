@@ -73,6 +73,8 @@ The regional health groups (GST) and university hospitals run contests that are 
 
 ## What's new
 
+**v3.8.0** — every medical contest from January 2023 to January 2027 is now checked in the official notices, lists and results: 203 contests instead of 108. 52 posts that the site leaves out are counted: 935 posts in 2023 (site: 886) and 682 in 2024 (site: 679).
+
 **v3.7.0** — nurses and health technicians now have the same checked numbers as doctors: posts, people invited, people admitted and closing dates, for 88 contests and every promotion exam since 2019.
 
 **v3.6.0** — "Postes par an" and every total now use the numbers checked in the official notices, and the report says when a figure comes from the site alone.
