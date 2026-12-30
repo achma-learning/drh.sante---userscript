@@ -109,7 +109,7 @@ Open `drh-concours-stats.user.js` first. It has two halves:
 ## 7. Current State
 - **Last shipped:** v3.11.0: administrative facts, promotions per year, finished years that never drop, browser memory of finished contests. v3.10.0: "Mettre à jour" button (`UPDATE`, a plain link to `@downloadURL`). v3.9.0: "Statistiques" tab on every page, version next to the name. v3.8.1: the national list no longer takes the region of a page that links to it. v3.8.0 (203 checked medical contests, October 2022 settled) was read on the live site by the owner on 2026-12-30.
 - **Known gap:** the archive misses the older medical and administrative contests of L'Oriental, Souss-Massa, Marrakech-Safi, Guelmim and Laâyoune (site lists cut after 12 rows; the rest is on the next screens of `Concours_Ex_D_Medical_D` and `Concours_Ex_D_Adminstratif_D`). The live report shows them as "Site seul" (504 doctors' posts, 2022 to 2024).
-- **Archive:** in `drh-sante-docs`, with 4,004 listed documents copied. Medical, paramedical and administrative contest facts and promotions are exported. Left: 55 scanned candidate lists and the management posts.
+- **Archive:** in `drh-sante-docs`, with 4,004 listed documents copied. Medical, paramedical and administrative contest facts and promotions are exported. Left: the management posts.
 - **Working on now:** nothing. The hourly review is off; the owner decides what comes next.
 - **Next up:** see `TRAJECTORY.md`.
 
