@@ -27,7 +27,7 @@ _Changes since the last version._
 _Checked on every saved page, not yet on the live site._
 
 ### Fixed
-- Contests of the national list were counted a second time, under L'Oriental: the central contest of 3 January 2027 (74 posts) and Rabat, 26 January 2025 (30 posts). Cause: five region pages link to the same national list, and the list took the region of the first page that linked to it. Only pages of the site's `ConcoursRegion` folder now receive a region. The same rule applies to the reading of "À faire maintenant".
+- Contests of the national list were counted a second time, under L'Oriental: the central contest of 3 January 2027 (74 posts) and Rabat, 26 January 2025 (30 posts). Cause: five region pages link to the same national list, and the list took the region of the first page that linked to it. Only pages of the site's `ConcoursRegion` folder now receive a region. The same rule applies to the "En ce moment" tab.
 - The copies of pages kept by the browser are read again once, because they held the wrong region.
 
 ### Corrected
