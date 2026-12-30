@@ -24,6 +24,20 @@ _Changes since the last version._
 
 ---
 
+## [v3.12.0] — 2026-12-30
+_Checked on saved pages, not yet on the live site._
+
+### Added
+- 98 older contests (1,467 posts: 43 medical, 55 administrative and technical), found by the owner's CSV export and read in their 74 official notices. The site shows them only behind its "next" screens. Medical posts: 140 in 2022, 1,250 in 2023 (was 935), 791 in 2024 (was 682).
+
+### Changed
+- 2023, 2024 and 2025 count as complete years for every contest, so they lose their `*` and enter the yearly average. 2022 is shown but stays out of the average: the site starts during that year.
+
+### Fixed
+- Ministry contests on the national medical list said "Région non précisée" and "Direction régionale". The address of their notice tells them apart.
+
+---
+
 ## [v3.11.0] — 2026-12-30
 _Checked on saved pages, not yet on the live site._
 

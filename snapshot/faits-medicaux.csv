@@ -1,13 +1,23 @@
 rubrique,session,metier,grade,region,date_limite,postes,convoques,admis,annonce_site
+Concours,2022-10-02,Médecin,1er grade,L'Oriental,2022-09-27,25,,,oui
+Concours,2022-10-02,Pharmacien,1er grade,L'Oriental,2022-09-27,3,,,oui
+Concours,2022-12-25,Chirurgien-dentiste,1er grade,Souss-Massa,2022-12-22,2,,,oui
+Concours,2022-12-25,Médecin,1er grade,L'Oriental,2022-12-16,25,,,oui
+Concours,2022-12-25,Médecin,1er grade,Souss-Massa,2022-12-22,80,,,oui
+Concours,2022-12-25,Pharmacien,1er grade,L'Oriental,2022-12-16,3,,,oui
+Concours,2022-12-25,Pharmacien,1er grade,Souss-Massa,2022-12-22,2,,,oui
 Concours,2023-01-08,Médecin,1er grade,Béni Mellal-Khénifra,2022-12-28,25,36,18,oui
 Concours,2023-01-08,Pharmacien,1er grade,Béni Mellal-Khénifra,2022-12-28,5,19,5,oui
 Concours,2023-01-22,Chirurgien-dentiste,1er grade,Casablanca-Settat,2022-12-31,5,82,5,oui
+Concours,2023-01-22,Chirurgien-dentiste,1er grade,Guelmim-Oued Noun,2023-01-13,2,,,oui
 Concours,2023-01-22,Chirurgien-dentiste,1er grade,Tanger-Tétouan-Al Hoceïma,2023-01-06,2,30,2,oui
 Concours,2023-01-22,Médecin,1er grade,Casablanca-Settat,2022-12-31,50,114,48,oui
 Concours,2023-01-22,Médecin,1er grade,Dakhla-Oued Ed-Dahab,2023-01-09,5,14,3,oui
+Concours,2023-01-22,Médecin,1er grade,Guelmim-Oued Noun,2023-01-13,23,,,oui
 Concours,2023-01-22,Médecin,1er grade,Tanger-Tétouan-Al Hoceïma,2023-01-06,50,85,23,oui
 Concours,2023-01-22,Pharmacien,1er grade,Casablanca-Settat,2022-12-31,5,40,5,oui
 Concours,2023-01-22,Pharmacien,1er grade,Dakhla-Oued Ed-Dahab,2023-01-09,2,7,1,oui
+Concours,2023-01-22,Pharmacien,1er grade,Guelmim-Oued Noun,2023-01-13,3,,,oui
 Concours,2023-01-22,Pharmacien,1er grade,Tanger-Tétouan-Al Hoceïma,2023-01-06,3,27,3,oui
 Concours,2023-02-05,Chirurgien-dentiste,1er grade,Drâa-Tafilalet,2023-01-30,5,18,3,oui
 Concours,2023-02-05,Chirurgien-dentiste,1er grade,Fès-Meknès,2023-02-02,4,34,4,oui
@@ -18,18 +28,33 @@ Concours,2023-02-05,Médecin,1er grade,Rabat-Salé-Kénitra,2023-01-20,60,112,54
 Concours,2023-02-05,Pharmacien,1er grade,Drâa-Tafilalet,2023-01-30,10,8,4,oui
 Concours,2023-02-05,Pharmacien,1er grade,Fès-Meknès,2023-02-02,4,15,4,oui
 Concours,2023-02-05,Pharmacien,1er grade,Rabat-Salé-Kénitra,2023-01-20,3,49,3,oui
+Concours,2023-02-12,Chirurgien-dentiste,1er grade,Marrakech-Safi,2023-02-07,3,,,oui
+Concours,2023-02-12,Médecin,1er grade,L'Oriental,2023-02-07,19,,,oui
+Concours,2023-02-12,Médecin,1er grade,Marrakech-Safi,2023-02-07,55,,,oui
+Concours,2023-02-12,Pharmacien,1er grade,L'Oriental,2023-02-07,1,,,oui
+Concours,2023-02-12,Pharmacien,1er grade,Marrakech-Safi,2023-02-07,5,,,oui
+Concours,2023-02-26,Chirurgien-dentiste,1er grade,Laâyoune-Sakia El Hamra,2023-02-13,1,,,oui
+Concours,2023-02-26,Médecin,1er grade,Laâyoune-Sakia El Hamra,2023-02-13,6,,,oui
+Concours,2023-02-26,Pharmacien,1er grade,Laâyoune-Sakia El Hamra,2023-02-13,3,,,oui
 Concours,2023-03-19,Chirurgien-dentiste,1er grade,Drâa-Tafilalet,2023-03-17,2,15,2,oui
 Concours,2023-03-19,Médecin,1er grade,Drâa-Tafilalet,2023-03-17,37,3,0,oui
 Concours,2023-03-19,Pharmacien,1er grade,Drâa-Tafilalet,2023-03-17,6,8,5,oui
 Concours,2023-03-26,Médecin,1er grade,Tanger-Tétouan-Al Hoceïma,2023-03-22,31,29,12,oui
+Concours,2023-04-16,Chirurgien-dentiste,1er grade,Souss-Massa,2023-04-14,1,,,oui
 Concours,2023-04-16,Médecin,1er grade,Dakhla-Oued Ed-Dahab,2023-04-13,3,1,0,oui
+Concours,2023-04-16,Médecin,1er grade,Souss-Massa,2023-04-14,78,,,oui
 Concours,2023-04-16,Médecin,1er grade,Tanger-Tétouan-Al Hoceïma,2023-04-12,19,7,3,oui
 Concours,2023-04-16,Pharmacien,1er grade,Dakhla-Oued Ed-Dahab,2023-04-13,1,0,0,oui
+Concours,2023-04-16,Pharmacien,1er grade,Souss-Massa,2023-04-14,1,,,oui
 Concours,2023-04-30,Médecin,1er grade,Béni Mellal-Khénifra,2023-04-19,20,22,1,oui
 Concours,2023-04-30,Pharmacien,1er grade,Béni Mellal-Khénifra,2023-04-19,3,18,3,oui
 Concours,2023-05-07,Médecin,1er grade,Rabat-Salé-Kénitra,2023-04-30,30,38,21,oui
 Concours,2023-05-07,Médecin,1er grade,Tanger-Tétouan-Al Hoceïma,2023-05-04,24,15,2,oui
 Concours,2023-05-07,Pharmacien,1er grade,Administration centrale,2023-04-28,30,76,30,oui
+Concours,2023-05-14,Médecin,1er grade,L'Oriental,2023-05-02,10,,,oui
+Concours,2023-05-14,Pharmacien,1er grade,L'Oriental,2023-05-02,2,,,oui
+Concours,2023-05-21,Médecin,1er grade,Laâyoune-Sakia El Hamra,2023-05-12,4,,,oui
+Concours,2023-05-21,Pharmacien,1er grade,Laâyoune-Sakia El Hamra,2023-05-12,3,,,oui
 Concours,2023-05-28,Médecin,1er grade,Fès-Meknès,2023-05-25,8,26,8,oui
 Concours,2023-06-11,Chirurgien-dentiste,1er grade,Fès-Meknès,2023-06-05,2,24,2,oui
 Concours,2023-06-11,Médecin,1er grade,Béni Mellal-Khénifra,2023-06-06,18,19,6,oui
@@ -38,18 +63,25 @@ Concours,2023-06-11,Pharmacien,1er grade,Fès-Meknès,2023-06-05,1,9,1,oui
 Concours,2023-06-18,Chirurgien-dentiste,1er grade,Drâa-Tafilalet,2023-06-14,5,14,3,oui
 Concours,2023-06-18,Médecin,1er grade,Drâa-Tafilalet,2023-06-14,45,4,1,oui
 Concours,2023-06-18,Pharmacien,1er grade,Drâa-Tafilalet,2023-06-14,10,9,5,oui
+Concours,2023-07-29,Médecin,1er grade,L'Oriental,2023-07-26,10,,,oui
 Concours,2023-09-10,Chirurgien-dentiste,1er grade,Tanger-Tétouan-Al Hoceïma,2023-09-08,3,51,3,oui
 Concours,2023-09-10,Médecin,1er grade,Tanger-Tétouan-Al Hoceïma,2023-09-08,50,59,17,oui
 Concours,2023-09-10,Pharmacien,1er grade,Tanger-Tétouan-Al Hoceïma,2023-09-08,4,34,4,oui
 Concours,2023-09-24,Chirurgien-dentiste,1er grade,Béni Mellal-Khénifra,2023-08-18,2,15,2,oui
 Concours,2023-09-24,Médecin,1er grade,Béni Mellal-Khénifra,2023-08-18,30,11,4,oui
 Concours,2023-09-24,Pharmacien,1er grade,Béni Mellal-Khénifra,2023-08-18,5,10,3,oui
+Concours,2023-10-01,Chirurgien-dentiste,1er grade,Souss-Massa,2023-09-27,1,,,oui
+Concours,2023-10-01,Médecin,1er grade,Souss-Massa,2023-09-27,36,,,oui
+Concours,2023-10-01,Pharmacien,1er grade,Souss-Massa,2023-09-27,3,,,oui
 Concours,2023-10-08,Chirurgien-dentiste,1er grade,Laâyoune-Sakia El Hamra,2023-09-29,4,,,non
 Concours,2023-10-08,Médecin,1er grade,Laâyoune-Sakia El Hamra,2023-09-29,17,10,4,oui
 Concours,2023-10-08,Pharmacien,1er grade,Laâyoune-Sakia El Hamra,2023-09-29,4,3,0,oui
 Concours,2023-10-22,Chirurgien-dentiste,1er grade,Guelmim-Oued Noun,2023-10-11,2,12,2,oui
 Concours,2023-10-22,Médecin,1er grade,Guelmim-Oued Noun,2023-10-11,20,4,2,oui
 Concours,2023-10-22,Pharmacien,1er grade,Guelmim-Oued Noun,2023-10-11,3,6,2,oui
+Concours,2023-11-12,Chirurgien-dentiste,1er grade,L'Oriental,2023-11-08,1,,,oui
+Concours,2023-11-12,Médecin,1er grade,L'Oriental,2023-11-08,38,,,oui
+Concours,2023-11-12,Pharmacien,1er grade,L'Oriental,2023-11-08,6,,,oui
 Concours,2023-11-19,Médecin,1er grade,Rabat-Salé-Kénitra,2023-11-12,60,105,60,oui
 Concours,2023-12-17,Chirurgien-dentiste,1er grade,Fès-Meknès,2023-12-14,4,30,4,oui
 Concours,2023-12-17,Médecin,1er grade,Béni Mellal-Khénifra,2023-12-04,26,21,6,oui
@@ -60,6 +92,7 @@ Concours,2023-12-24,Chirurgien-dentiste,1er grade,Drâa-Tafilalet,2023-12-20,2,1
 Concours,2023-12-24,Médecin,1er grade,Drâa-Tafilalet,2023-12-20,45,14,3,oui
 Concours,2023-12-24,Pharmacien,1er grade,Drâa-Tafilalet,2023-12-20,5,4,1,oui
 Concours,2024-01-07,Médecin,1er grade,Tanger-Tétouan-Al Hoceïma,2023-12-29,38,63,24,oui
+Concours,2024-01-21,Chirurgien-dentiste,1er grade,L'Oriental,2023-11-30,4,,,oui
 Concours,2024-01-21,Médecin,1er grade,Casablanca-Settat,2023-12-25,50,135,50,oui
 Concours,2024-02-04,Chirurgien-dentiste,1er grade,Tanger-Tétouan-Al Hoceïma,2024-01-26,1,15,1,oui
 Concours,2024-02-04,Pharmacien,1er grade,Tanger-Tétouan-Al Hoceïma,2024-01-26,1,15,1,oui
@@ -68,9 +101,16 @@ Concours,2024-02-18,Pharmacien,1er grade,Drâa-Tafilalet,2024-02-14,5,12,5,oui
 Concours,2024-02-25,Chirurgien-dentiste,1er grade,Marrakech-Safi,2024-02-23,3,33,3,non
 Concours,2024-02-25,Médecin,1er grade,Marrakech-Safi,2024-02-23,30,71,30,oui
 Concours,2024-02-25,Pharmacien,1er grade,Marrakech-Safi,2024-02-23,5,24,5,oui
+Concours,2024-03-03,Médecin,1er grade,Souss-Massa,2024-02-26,30,,,oui
 Concours,2024-03-10,Médecin,1er grade,Béni Mellal-Khénifra,2024-03-07,23,24,14,oui
 Concours,2024-03-17,Médecin,1er grade,Tanger-Tétouan-Al Hoceïma,2024-03-12,31,56,22,oui
+Concours,2024-03-31,Chirurgien-dentiste,1er grade,L'Oriental,2024-03-28,2,,,oui
+Concours,2024-03-31,Médecin,1er grade,L'Oriental,2024-03-28,24,,,oui
+Concours,2024-03-31,Pharmacien,1er grade,L'Oriental,2024-03-28,4,,,oui
+Concours,2024-04-21,Chirurgien-dentiste,1er grade,Souss-Massa,2024-04-16,2,,,oui
 Concours,2024-04-21,Médecin,1er grade,Dakhla-Oued Ed-Dahab,2024-04-15,6,5,2,oui
+Concours,2024-04-21,Médecin,1er grade,Souss-Massa,2024-04-16,21,,,oui
+Concours,2024-04-21,Pharmacien,1er grade,Souss-Massa,2024-04-16,2,,,oui
 Concours,2024-05-12,Chirurgien-dentiste,1er grade,Béni Mellal-Khénifra,2024-05-10,2,20,2,oui
 Concours,2024-05-12,Médecin,1er grade,Béni Mellal-Khénifra,2024-05-10,20,13,4,oui
 Concours,2024-05-12,Médecin,1er grade,Fès-Meknès,2024-05-10,15,13,11,oui
@@ -80,6 +120,7 @@ Concours,2024-05-19,Médecin,1er grade,Laâyoune-Sakia El Hamra,2024-05-14,14,3,
 Concours,2024-05-19,Pharmacien,1er grade,Laâyoune-Sakia El Hamra,2024-05-14,4,9,1,oui
 Concours,2024-06-23,Médecin,1er grade,Drâa-Tafilalet,2024-06-17,30,2,1,oui
 Concours,2024-06-23,Médecin,1er grade,Marrakech-Safi,2024-06-19,8,23,8,oui
+Concours,2024-07-07,Médecin,1er grade,L'Oriental,2024-07-02,13,,,oui
 Concours,2024-07-14,Chirurgien-dentiste,1er grade,Souss-Massa,2024-07-10,4,37,4,oui
 Concours,2024-07-14,Médecin,1er grade,Souss-Massa,2024-07-10,40,13,4,oui
 Concours,2024-07-14,Médecin,1er grade,Tanger-Tétouan-Al Hoceïma,2024-07-10,10,25,10,oui
@@ -91,6 +132,7 @@ Concours,2024-08-04,Médecin,1er grade,Drâa-Tafilalet,2024-07-31,29,5,1,oui
 Concours,2024-08-04,Pharmacien,1er grade,Béni Mellal-Khénifra,2024-08-01,1,5,1,oui
 Concours,2024-08-04,Pharmacien,1er grade,Drâa-Tafilalet,2024-07-31,5,4,2,oui
 Concours,2024-08-11,Médecin,1er grade,Tanger-Tétouan-Al Hoceïma,2024-08-08,20,20,6,oui
+Concours,2024-09-22,Médecin,1er grade,L'Oriental,2024-09-06,7,,,oui
 Concours,2024-09-22,Médecin,1er grade,Laâyoune-Sakia El Hamra,2024-09-06,8,3,0,oui
 Concours,2024-09-29,Chirurgien-dentiste,1er grade,Marrakech-Safi,2024-09-25,7,55,7,oui
 Concours,2024-10-20,Chirurgien-dentiste,1er grade,Dakhla-Oued Ed-Dahab,2024-10-11,1,17,1,oui
@@ -202,6 +244,7 @@ Concours,2027-01-03,Pharmacien,1er grade,Drâa-Tafilalet,2026-12-30,10,,,oui
 Concours,2027-01-10,Chirurgien-dentiste,1er grade,Guelmim-Oued Noun,2027-01-04,6,,,oui
 Concours,2027-01-10,Médecin,1er grade,Guelmim-Oued Noun,2027-01-04,8,,,oui
 Concours,2027-01-10,Pharmacien,1er grade,Guelmim-Oued Noun,2027-01-04,4,,,oui
+Concours,2027-01-24,Médecin,1er grade,Marrakech-Safi,2027-01-21,25,,,oui
 Examens d'aptitude,2020-12-27,Chirurgien-dentiste,grade exceptionnel,,2020-12-23,53,,47,oui
 Examens d'aptitude,2020-12-27,Chirurgien-dentiste,grade principal,,2020-12-23,38,,33,oui
 Examens d'aptitude,2020-12-27,Chirurgien-dentiste,hors grade,,2020-12-23,23,,19,oui

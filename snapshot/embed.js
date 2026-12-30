@@ -14,7 +14,7 @@ const KINDS = { Concours: 'concours', "Examens d'aptitude": 'eap' };
  * Concours paramédicaux : ils commencent le 02/10/2022, donc 2022 n'a que trois mois. Pas les concours médicaux ni les examens administratifs :
  * une de leurs listes est coupée (voir « Not captured » et les années marquées * dans STATS.md).
  */
-const WHOLE = { 'eap|Médical': 2020, 'eap|Paramédical': 2019, 'concours|Paramédical': 2023 };
+const WHOLE = { 'eap|Médical': 2020, 'eap|Paramédical': 2019, 'concours|Paramédical': 2023, 'concours|Médical': 2023, 'concours|Administratif et technique': 2023 };
 
 function parse(text) {
   const [head, ...lines] = text.replace(/^\ufeff/, '').trim().split(/\r?\n/)

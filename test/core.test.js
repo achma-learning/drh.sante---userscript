@@ -226,7 +226,7 @@ test('faits vérifiés : le script dit exactement ce que disent les fichiers de 
     C.FACTS.flatMap((x) => x.parts || [x]).map((x) => [x.kind, x.session, x.gradeKey, x.region, x.closing, x.posts, x.invited, x.admitted, x.announced ? 'oui' : 'non']));
   same(parse(read('snapshot/annonces.csv')).filter(kind).map((r) => [kind(r), r.corps, r.session, r.publication, r.grade.replace(/ Total$/, ''), r.region || r.corps, r.postes]),
     C.SHOWN.map((x) => [x.kind, x.corps, x.session, x.publication, x.gradeLabel, x.region, x.posts]));
-  eq.deepEqual([C.EXAMS.length, C.CONTESTS.length, C.SHOWN.length], [60 + 40, 203 + 88 + 259, 698]);
+  eq.deepEqual([C.EXAMS.length, C.CONTESTS.length, C.SHOWN.length], [60 + 40, 246 + 88 + 314, 796]);
   for (const x of [...C.EXAMS, ...C.CONTESTS]) eq.equal(C.classify(x.gradeLabel).key, x.gradeKey);
   for (const { region } of C.CONTESTS) eq.ok(region === C.CENTRAL || C.REGION_NAMES.includes(region), region);
 });
@@ -260,12 +260,12 @@ test('année finie : son total ne baisse jamais, et ce que le navigateur a lu re
   eq.equal(C.classify('Administrateur 2ème grade Total').key, C.classify('Administrateur 2e grade').key);
 
   // Une ligne que l'instantané n'a pas : gardée une fois finie depuis un mois, puis rendue quand le site l'efface.
-  const extra = { ...site[0], corps: 'Médical', session: '2023-03-12', publication: '2023-02-20', region: 'Souss-Massa', origin: 'regional', gradeKey: 'medecin1', gradeLabel: 'Médecin 1er grade', title: '', posts: 17 };
+  const extra = { ...site[0], corps: 'Médical', session: '2027-01-17', publication: '2026-12-28', region: 'Souss-Massa', origin: 'regional', gradeKey: 'medecin1', gradeLabel: 'Médecin 1er grade', title: '', posts: 17 };
   const later = { ...extra, session: '2027-02-07', publication: '2027-01-10', posts: 5 };
   eq.deepEqual(C.remember([], [...site, later], '2027-02-20'), C.remember([], site, '2027-02-20'), 'trop récent : la date peut encore changer');
   eq.deepEqual(C.remember([], site, '2026-12-30'), [], 'l’instantané a déjà tout');
   const kept = C.remember([], [...site, extra, later], '2027-04-01').filter((r) => r.posts === 17 || r.posts === 5);
-  eq.deepEqual(kept.map((r) => [r.session, r.posts]), [['2023-03-12', 17], ['2027-02-07', 5]]);
+  eq.deepEqual(kept.map((r) => [r.session, r.posts]), [['2027-01-17', 17], ['2027-02-07', 5]]);
   eq.deepEqual(C.remember(kept, [{ ...extra, posts: 9 }], '2027-04-01'), kept, 'ne baisse pas');
   eq.equal(sum(C.remember(kept, [{ ...extra, posts: 20 }], '2027-04-01')), 25);
   const read = C.revive([...JSON.parse(JSON.stringify(kept)), null, { kind: 'x' }]);
@@ -285,7 +285,7 @@ test('faits médicaux : dates limites des épreuves passées, dernier résultat,
   eq.equal(C.closingOf(row(past)).date, '2025-10-06');
   eq.equal(C.closingOf(row({ ...past, gradeKey: 'infirmier-principal' })), null);
   eq.equal(C.closingOf(row({ session: '2024-04-21', region: 'Dakhla-Oued Ed-Dahab' })).date, '2024-04-15');
-  eq.equal(C.closingOf(row({ session: '2024-04-21', region: 'Souss-Massa' })), null, 'un autre avis, une autre date');
+  eq.equal(C.closingOf(row({ session: '2024-04-21', region: 'Fès-Meknès' })), null, 'pas d’avis ce jour-là');
   eq.equal(C.closingOf(row({ kind: 'eap', session: '2027-01-10', gradeKey: 'medecin-hors', posts: 999 })), null, 'épreuve à venir dont les postes ont changé : on ne promet rien');
   const last = C.lastResult({ kind: 'eap', session: '2027-01-10', gradeKey: 'medecin-exceptionnel' });
   eq.deepEqual([last.session, last.admitted, last.posts], ['2025-10-12', 352, 462]);
@@ -333,7 +333,7 @@ const siteThen = (kind) => C.SHOWN.filter((r) => r.kind === kind).map((r) => ({ 
 test('postes par an : l’avis l’emporte, et rien n’est compté deux fois', () => {
   const contests = C.merge(siteThen('concours'));
   const sure = medical(contests).filter((r) => !C.postponed(r));
-  eq.deepEqual(byYear(sure), { 2023: 935, 2024: 682, 2025: 933, 2026: 593, 2027: 112 });
+  eq.deepEqual(byYear(sure), { 2022: 140, 2023: 1250, 2024: 791, 2025: 933, 2026: 593, 2027: 137 });
   eq.ok(sure.every((r) => r.source === 'notice'), 'tous relus dans un avis');
   eq.deepEqual(contests.filter((r) => r.added).map((r) => [r.added, r.posts]).sort((a, b) => a[1] - b[1]), [['notice', 3], ['notice', 4], ['notice', 45]], 'le reste est encore sur le site');
   eq.deepEqual(byYear(contests.filter((r) => r.corps !== 'Médical')), byYear(siteThen('concours').filter((r) => r.corps !== 'Médical')), 'les autres corps ne changent pas');
@@ -451,6 +451,12 @@ test('concours d’octobre 2022 reportés : visibles, comptés une seule fois, e
   // Chacun revient avec les mêmes postes, à la date écrite dans POSTPONED.
   for (const d of moved) eq.ok(contests.some((r) => r.session === C.POSTPONED.find((x) => x[0] === d.session && x[1] === d.region)[2] && r.region === d.region && r.gradeKey === d.gradeKey && r.posts === d.posts), `${d.region} ${d.gradeKey}`);
   const rep = C.report(medical(contests), '2026-12-27', contests);
-  eq.deepEqual([rep.all.total, rep.all.byYear.has(2022), rep.years[0]], [3255, false, 2023]);
+  eq.deepEqual([rep.all.total, rep.all.byYear.get(2022).posts, rep.years[0]], [3844, 140, 2023], '2022 commence en octobre : comptée, mais hors de la moyenne');
   eq.ok(C.toCsv(moved, '2026-12-27').includes('Reporté à 2023, non compté ici'));
+});
+
+test('organisateur : la liste nationale mêle les régions et le ministère, l’adresse de l’avis les sépare', () => {
+  const list = (dir) => C.setOrigins([{ kind: 'concours', region: 'Région non précisée', page: 'https://drh.sante.gov.ma/Pages/Concours_Ex_D_Medical_D.aspx', href: `https://drh.sante.gov.ma/Docs_Concours/M%C3%A9dical/2027/${dir}/avis.pdf` }], null)[0];
+  eq.deepEqual([list('central').origin, list('central').region], ['central', C.CENTRAL]);
+  eq.notEqual(list('rabat').origin, 'central');
 });

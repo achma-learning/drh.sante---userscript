@@ -213,7 +213,7 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       await p.getByRole('button', { name: 'Lire tous les concours' }).click();
       await p.waitForFunction(() => /régions sur 12/.test(document.getElementById('drh-stats-host').shadowRoot.querySelector('[aria-live]').textContent));
       eq.equal(await p.locator('.contests').count(), 2, 'un seul métier : pas de tableau par métier');
-      eq.ok((await grid(0)).includes('2024 | 25 | 607 | 1 | 252 / 607'), (await grid(0)).join('\n'));
+      eq.ok((await grid(0)).includes('2024 | 30 | 702 | 1* | 252 / 607*'), (await grid(0)).join('\n'));
       eq.ok((await grid(1)).includes('Drâa-Tafilalet | 17 | 587 | 0,3 | 50 / 587'), (await grid(1)).join('\n'));
       await long(p, 'concours-medecin');
       await p.locator('details summary', { hasText: 'un par un' }).click();
@@ -261,7 +261,7 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       const m = await read('medecin');
       const note = await flat(m);
       eq.ok(note.includes("Reportés : 4 concours (155 postes) d'octobre 2022") && note.includes('Casablanca-Settat (16/10/2022, tenu le 22/01/2023)') && note.includes('une seule fois, en 2023'), note);
-      eq.ok(!(await m.locator('.contests').first().innerText()).includes('2022'));
+      eq.ok(/2022\s+3\s+130\s/.test((await m.locator('.contests').first().innerText())), 'les reportés n’y sont pas');
       await long(m, 'concours-medecin');
       await m.getByRole('tab', { name: 'Données' }).click();
       eq.equal(await m.locator('.data tbody tr', { hasText: 'Reporté à 2023, non compté ici' }).count(), 4);
@@ -421,8 +421,8 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
         eq.equal(await up.getAttribute('target'), '_blank');
         await p.getByRole('tab', { name: 'Statistiques' }).click();
         if (Object.keys(site).length === 1) await p.getByText("Pages non lues aujourd'hui").waitFor(); else await settled(p);
-        eq.deepEqual(await heads(p, 0), ['Spécialité', '2023*', '2024*', '2025*', '2026*', '2027*'], file);
-        eq.deepEqual((await cells(p, 0, 'Médecin 1er grade')).slice(0, 4), Object.keys(site).length === 1 ? ['778', '607', '824', '556'] : ['778', '662', '824', '548'], file);
+        eq.deepEqual(await heads(p, 0), ['Spécialité', '2022*', '2023', '2024', '2025', '2026*', '2027*'], file);
+        eq.deepEqual((await cells(p, 0, 'Médecin 1er grade')).slice(0, 5), Object.keys(site).length === 1 ? ['130', '1057', '702', '824', '556'] : ['130', '1057', '757', '824', '548'], file);
         eq.deepEqual(await heads(p, 1), ['Grade', '2020', '2021', '2022', '2023', '2024', '2025', '2026*']);
         eq.deepEqual((await cells(p, 1, 'Total')).slice(0, 6), ['2120', '955', '1799', '862', '891', '1960']);
         eq.ok(await fits(p));
@@ -437,7 +437,7 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       await p.getByRole('tab', { name: 'Statistiques' }).click();
       await settled(p);
       const sum = async (i) => (await p.locator('table.years').nth(i).locator('tbody tr').last().locator('td').allTextContents()).map((x) => x.replace(/\s/g, ''));
-      eq.deepEqual((await sum(0)).slice(0, 5), ['3397', '6945', '5669', '6622', '7083'], '426 + 2971 en 2022 ; 935 + 3241 + 2769 en 2023 ; 55 postes FICTIFS en 2024');
+      eq.deepEqual((await sum(0)).slice(0, 5), ['3675', '7935', '5843', '6622', '7083'], '140 + 564 + 2971 en 2022 ; 1250 + 3241 + 3444 en 2023 ; 55 postes FICTIFS en 2024');
       eq.ok(await fits(p));
       await long(p, 'statistiques-tous');
       await p.locator('[data-id=regions]').click();
@@ -445,7 +445,7 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       await p.locator('[data-id=central]').uncheck();
       await p.locator('[data-id=ok]').click();
       eq.equal(await p.getByRole('tab', { name: 'Statistiques' }).getAttribute('aria-selected'), 'true');
-      eq.ok(+(await sum(0))[1] < 6945, 'la région choisie limite les concours');
+      eq.ok(+(await sum(0))[1] < 7935, 'la région choisie limite les concours');
       eq.deepEqual(p.errors, []);
     }),
     t.test('statistiques : avancement au choix, et les années finies gardées par le navigateur', async () => {
