@@ -17,6 +17,7 @@ _Changes since the last version. The script itself has not changed._
 
 ### Changed
 - `CONTEXT.md` describes the script as it is at the baseline (v3.12.0, `8951865`): every weak point is in section 6, and outdated lines are corrected. `CHANGELOG.md` cites the commit of every version, and `TRAJECTORY.md` is up to date.
+- `CONTEXT.md` section 7 says how a number reaches the script and lists the open problems, for the next AI agent. `TRAJECTORY.md` gains the January refresh (T048) and the grades page (T049).
 
 ---
 

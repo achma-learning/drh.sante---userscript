@@ -1,5 +1,5 @@
 # DRH Santé Assistant — AI Context File
-_Last synced: 2026-12-30 @ 8951865 (v3.12.0, the baseline: see §7)_
+_Last synced: 2026-12-30 @ 9750e0f (script unchanged since v3.12.0, the baseline: see §7)_
 
 ## 1. What This Is (Plain English)
 - **In one sentence:** a button added to the HR website of Morocco's Ministry of Health that tells a doctor, pharmacist, nurse or technician which contests and exams are still open for them, and how many posts usually come up each year.
@@ -146,9 +146,25 @@ Documented as it is on 2026-12-30. Nothing below is a to-do: change it only when
 - **Baseline:** v3.12.0, commit `8951865`. ✅ Known good: confirmed on the live site by the owner on 2026-12-30, and 97 of 97 tests pass on saved pages. If something breaks later, compare with this commit first.
 - **Last shipped:** v3.12.0: the 98 older contests of 2022 to 2024 that the site cuts off, all read in their notice; contests count as complete from 2023 (`WHOLE` in `snapshot/embed.js`), 2022 stays out of the averages because it starts in the year. v3.11.0: administrative facts, promotions per year, finished years that never drop, browser memory of finished contests. v3.10.0: "Mettre à jour" button (`UPDATE`, a plain link to `@downloadURL`). v3.9.0: "Statistiques" tab on every page, version next to the name. v3.8.1: the national list no longer takes the region of a page that links to it. v3.8.0 (203 checked medical contests, October 2022 settled) was read on the live site by the owner on 2026-12-30.
 - **Known limits:** people invited and admitted are unknown for those 98 contests. L'Oriental, 2 October and 25 December 2022 (25 doctors, 3 pharmacists each), may be one contest counted twice: no notice proves it, so both are kept.
-- **Archive:** in `drh-sante-docs`, with 4,078 listed documents copied. Medical, paramedical and administrative contest facts and promotions are exported. Left: the transfers of administrative staff.
+- **Archive:** in `drh-sante-docs`, with 4,078 listed documents copied. Every one is read. Medical, paramedical and administrative contest facts and promotions are exported; transfers and management posts are not (T040).
 - **Working on now:** nothing. The hourly review is off; the owner decides what comes next.
 - **Next up:** see `TRAJECTORY.md`.
+
+### How a number gets here
+1. The site's page gives the announcement: date, grade, region, posts. Long lists are cut without a warning.
+2. The official notice is copied from Morocco and read: text layer if it is sound, else OCR, else by eye. OCR is good at words and bad at digits, so every number is compared with the page.
+3. Only checked values, without names, go through `tools/export.js` of the private repo to `snapshot/`, then `node snapshot/embed.js` writes them in the script.
+4. A finished year only goes up, unless a notice proves a double count.
+
+The full account, with the dead ends and the numbers to trust less, is `METHODS.md` in `drh-sante-docs` (private).
+
+### Open problems
+- **January:** 2026 counts as complete on 1 January even if its last contests are missing. Refresh the snapshot (T048).
+- **A cut list looks complete.** 504 doctors' posts of 2022 to 2024 were missing although every test passed. What found them: "Lire tous les concours", then "Exporter en CSV", in the owner's own browser. The site's firewall refuses automated browsers on the "next" screens; don't work around it.
+- **Only contests can be recovered that way.** Exams, transfers, promotions and management posts still stop where the site cuts them.
+- **L'Oriental 2022:** 28 posts may be counted twice (see "Known limits").
+- **Health groups (GST) and hospitals** publish elsewhere, and the script can only link to them (T034, T035).
+- **No development machine reaches the site,** so a new version is tested on saved pages. Only the owner can confirm it on the live site.
 
 ## 8. Update Protocol (Verbatim)
 > **For the AI Assistant:** When asked to "Update CONTEXT.md":
