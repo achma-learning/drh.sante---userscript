@@ -15,7 +15,7 @@ R['ConcoursRegion/Dakhla-Oued-Ed-Dahab'] = read('Dakhla');
 const doc = (b) => `<!DOCTYPE html><meta charset="utf-8"><body>${b}`;
 const table = (head, rows) => `<table><tr>${head.map((x) => `<td>${x}</td>`).join('')}</tr>${rows.map((r) => `<tr>${r.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
 const CAP = doc(table(['Date CAP', 'Date Publication', 'Grade', 'Liste', 'Résultat CAP'], [['20/01/2027', '20/12/2026', 'Technicien 2ème Grade', '<a href="/l.pdf">Liste</a>', '']]));
-const quiet = doc(table(['Date de Session', 'Date de Publication', 'Grade', 'Avis', 'Postes Ouverts', 'Résultat'], [['14/07/2024', '14/06/2024', 'Medecin Premier Grade', '<a href="/a.pdf">Avis</a>', '5', '<a href="/r.pdf">R</a>']]));
+const quiet = doc(table(['Date de Session', 'Date de Publication', 'Grade', 'Avis', 'Postes Ouverts', 'Résultat'], [['16/06/2024', '20/05/2024', 'Medecin Premier Grade', '<a href="/a.pdf">Avis</a>', '5', '<a href="/r.pdf">R</a>']]));
 const REGIONS = ['Tanger-Tétouan-Al-Houceima', 'Oriental', 'Fés-Meknès', 'Rabat-Salé-Kénitra', 'Béni-Mellal-Khenifra', 'Casablanca-Settat', 'Marrakech-Safi', 'Drâa-Tafilalet', 'Souss-Massa', 'Guelmim-Oued-Noun', 'Laâyoune-Saguia-al-Hamra'];
 const SITE = { ...Object.fromEntries(REGIONS.map((x) => [`ConcoursRegion/${x}`, quiet])), ...R, AAC_D: CAP };
 
@@ -213,12 +213,12 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       await p.getByRole('button', { name: 'Lire tous les concours' }).click();
       await p.waitForFunction(() => /régions sur 12/.test(document.getElementById('drh-stats-host').shadowRoot.querySelector('[aria-live]').textContent));
       eq.equal(await p.locator('.contests').count(), 2, 'un seul métier : pas de tableau par métier');
-      eq.ok((await grid(0)).includes('2024 | 4 | 85 | 1* | 23 / 55*'), (await grid(0)).join('\n'));
-      eq.ok((await grid(1)).includes('Drâa-Tafilalet | 9 | 285 | 0,4 | 27 / 285'), (await grid(1)).join('\n'));
+      eq.ok((await grid(0)).includes('2024 | 25 | 607 | 1 | 252 / 607'), (await grid(0)).join('\n'));
+      eq.ok((await grid(1)).includes('Drâa-Tafilalet | 17 | 587 | 0,3 | 50 / 587'), (await grid(1)).join('\n'));
       await long(p, 'concours-medecin');
       await p.locator('details summary', { hasText: 'un par un' }).click();
       const fes = await list.filter({ hasText: '03/11/2024' }).innerText();
-      eq.ok(/30\s+—\s+—\s+01\/11\/2024/.test(fes) && !/Avis seul/.test(fes), fes);
+      eq.ok(/30\s+28\s+15\s+01\/11\/2024/.test(fes) && !/Avis seul/.test(fes), fes);
       eq.ok(/\s0\s+—\s/.test(await list.filter({ hasText: '08/03/2026' }).innerText()), 'personne convoqué = 0, admis = inconnu');
       await long(p, 'concours-liste');
       await p.locator('select[data-id=region]').selectOption('Dakhla-Oued Ed-Dahab');
@@ -241,7 +241,7 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       eq.ok(await fits(mob), 'mobile');
       await long(mob, 'concours-mobile');
     }),
-    t.test('infirmiers : concours et examens vérifiés, octobre 2022 à vérifier pour les médecins', async () => {
+    t.test('infirmiers : concours et examens vérifiés, octobre 2022 reporté pour les médecins', async () => {
       const read = async (role) => {
         const p = await start('Concours_Ex_C', { role, hash: '#drh-stats' });
         await settled(p);
@@ -256,15 +256,15 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
         '2027 | 1 | 439 | 4,9 | —', '2026 | 14 | 5 361 | 4,3 | 5 337 / 5 361', '2025 | 19 | 4 225 | 4,1 | 4 155 / 4 225',
         '2024 | 16 | 3 056 | 1,8 | 2 712 / 3 056', '2023 | 25 | 3 241 | 1,2 | 2 507 / 3 241', '2022 | 13 | 2 971 | 1,2 | 2 355 / 2 971']);
       for (const s of ['19 293', "D'octobre 2022 à janvier 2027", 'Source : avis officiels vérifiés.']) eq.ok(main.includes(s), s);
-      eq.ok(!main.includes('À vérifier :') && !main.includes('à Rabat était'), main);
+      eq.ok(!main.includes('Reportés :') && !main.includes('à Rabat était'), main);
       await long(p, 'concours-infirmier');
       const m = await read('medecin');
       const note = await flat(m);
-      eq.ok(note.includes("À vérifier : 4 concours (155 postes) d'octobre 2022") && note.includes('non comptés dans les totaux'), note);
+      eq.ok(note.includes("Reportés : 4 concours (155 postes) d'octobre 2022") && note.includes('Casablanca-Settat (16/10/2022, tenu le 22/01/2023)') && note.includes('une seule fois, en 2023'), note);
       eq.ok(!(await m.locator('.contests').first().innerText()).includes('2022'));
       await long(m, 'concours-medecin');
       await m.getByRole('tab', { name: 'Données' }).click();
-      eq.equal(await m.locator('.data tbody tr', { hasText: 'sans doute annulé, non compté' }).count(), 4);
+      eq.equal(await m.locator('.data tbody tr', { hasText: 'Reporté à 2023, non compté ici' }).count(), 4);
       eq.deepEqual([...p.errors, ...m.errors], []);
       const mob = await start('EAP_D', { role: 'infirmier', hash: '#drh-stats', opts: { viewport: { width: 375, height: 760 } } });
       await settled(mob);

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DRH Santé – Assistant et statistiques
 // @namespace    drh-concours-stats
-// @version      3.7.0
+// @version      3.8.0
 // @description  Assistant pour les professionnels de santé sur le site de la DRH : ce qui est ouvert en ce moment pour votre métier, statistiques par rubrique, accès rapides et guide.
 // @homepageURL  https://github.com/achma-learning/drh.sante---userscript
 // @updateURL    https://raw.githubusercontent.com/achma-learning/drh.sante---userscript/main/drh-concours-stats.user.js
@@ -52,11 +52,11 @@ const Core = (() => {
    * Épreuve, grade, postes, date limite, puis postes par employeur dans l'ordre de `EAP_SHARES`. Leur somme doit donner les postes du site.
    */
   /**
-   * Concours à contrôler : quatre avis de médecins, pharmaciens et dentistes d'octobre 2022, sans doute annulés d'après le nom des fichiers du site.
-   * Les mêmes postes reviennent en janvier et février 2023. Ils restent visibles dans les données, mais n'entrent dans aucun total.
+   * Concours reportés : quatre avis de médecins, pharmaciens et dentistes d'octobre 2022. Un second avis, des 22 et 23 septembre 2022, reporte chacun d'eux ;
+   * les mêmes postes ont été ouverts à la date de la troisième colonne. Ils restent visibles dans les données, mais ne comptent qu'une fois, en 2023.
    */
-  const DOUBTS = [['2022-10-02', 'Béni Mellal-Khénifra'], ['2022-10-02', 'Fès-Meknès'], ['2022-10-02', 'Tanger-Tétouan-Al Hoceïma'], ['2022-10-16', 'Casablanca-Settat']];
-  const doubtful = (r) => r.kind === 'concours' && r.corps === 'Médical' && DOUBTS.some((x) => x[0] === r.session && (x[1] === r.region || r.region === NO_REGION));
+  const POSTPONED = [['2022-10-02', 'Béni Mellal-Khénifra', '2023-01-08'], ['2022-10-02', 'Fès-Meknès', '2023-02-05'], ['2022-10-02', 'Tanger-Tétouan-Al Hoceïma', '2023-01-22'], ['2022-10-16', 'Casablanca-Settat', '2023-01-22']];
+  const postponed = (r) => r.kind === 'concours' && r.corps === 'Médical' && POSTPONED.some((x) => x[0] === r.session && (x[1] === r.region || r.region === NO_REGION));
   const EAP_SHARES = ['ministère', 'GST Rabat', 'GST Fès', 'GST Laâyoune', 'GST Souss-Massa', 'GST Casablanca'];
   const EAP_NOTICES = [
     ['2027-01-10', 'medecin-exceptionnel', 645, '2027-01-05', [350, 70, 80, 30, 50, 65]],
@@ -221,9 +221,9 @@ const Core = (() => {
     whole: { 'eap|Médical': 2020, 'eap|Paramédical': 2019, 'concours|Paramédical': 2023 }, // historiques entiers : première année complète
     // Relu dans les avis, listes et résultats : épreuve, date limite, postes, convoqués, admis, région, « x » si le site ne l'annonçait pas.
     checked: [
-      ['concours', 'Médical', 'Pharmacien', '1er grade', '2027-01-10 2027-01-04 4 - - 9 -, 2027-01-03 2026-12-30 10 - - 7 -, 2027-01-03 2026-12-18 4 18 - C -, 2026-12-20 2026-12-16 1 12 1 11 -, 2026-07-19 2026-07-15 4 17 4 8 -, 2026-07-12 2026-07-08 4 17 4 2 -, 2026-06-21 2026-06-19 4 28 4 4 -, 2026-04-05 2026-03-17 2 10 2 10 -, 2026-03-01 2026-02-23 2 11 2 7 -, 2026-01-18 2026-01-07 5 11 3 7 -, 2025-12-14 2025-12-05 4 17 4 9 -, 2025-10-19 2025-09-30 3 8 3 1 -, 2025-10-12 2025-10-09 2 11 2 2 -, 2025-10-12 2025-10-08 5 27 5 6 -, 2025-10-12 2025-09-29 10 18 10 8 -, 2025-10-05 2025-09-16 3 12 2 10 -, 2025-07-27 2025-07-22 10 10 5 7 -, 2025-06-15 2025-06-10 4 21 4 4 -, 2025-05-11 2025-05-06 2 4 1 1 -, 2025-04-20 2025-04-16 1 12 1 2 -, 2025-04-20 2025-04-14 2 4 2 11 -, 2025-04-13 2025-03-28 4 5 2 9 -, 2025-02-16 2025-02-12 1 4 0 11 -, 2025-02-02 2025-01-21 3 9 1 1 -, 2024-11-24 2024-11-15 6 33 6 0 -, 2024-11-03 2024-11-01 2 16 2 2 -, 2024-10-20 2024-10-11 1 3 1 11 -, 2023-06-11 2023-06-06 1 - - 4 -, 2023-05-07 2023-04-28 30 76 30 C -'],
-      ['concours', 'Médical', 'Médecin', '1er grade', '2027-01-10 2027-01-04 8 - - 9 -, 2027-01-03 2026-12-18 74 115 - C -, 2026-12-27 2026-12-24 8 18 - 4 -, 2026-12-20 2026-12-16 4 7 1 11 -, 2026-12-13 2026-12-10 10 16 4 7 -, 2026-07-26 2026-07-23 10 47 10 6 -, 2026-07-26 2026-07-21 30 22 5 7 -, 2026-07-19 2026-07-15 22 26 8 8 -, 2026-07-12 2026-07-08 24 65 24 2 -, 2026-06-21 2026-06-19 24 37 24 4 -, 2026-06-21 2026-06-17 5 21 2 6 -, 2026-05-24 2026-05-21 60 38 24 1 -, 2026-04-12 2026-04-10 39 51 24 6 -, 2026-04-05 2026-03-17 5 9 4 10 -, 2026-03-15 2026-03-09 76 43 22 1 -, 2026-03-08 2026-03-05 6 0 - 11 -, 2026-03-01 2026-02-23 41 18 3 7 -, 2026-02-22 2026-02-16 38 86 38 3 -, 2026-01-18 2026-01-16 20 24 13 2 -, 2026-01-18 2026-01-09 91 32 23 1 -, 2026-01-18 2026-01-07 43 12 2 7 -, 2025-12-14 2025-12-05 2 10 2 9 -, 2025-11-16 2025-11-10 65 105 65 5 -, 2025-11-16 2025-11-05 30 20 6 4 -, 2025-10-26 2025-10-17 43 92 43 3 -, 2025-10-19 2025-09-30 30 8 3 1 -, 2025-10-12 2025-10-09 25 24 11 2 -, 2025-10-12 2025-10-08 30 47 27 6 -, 2025-10-12 2025-10-06 45 6 4 7 -, 2025-10-12 2025-09-29 40 13 5 8 -, 2025-10-05 2025-10-03 28 12 6 4 -, 2025-10-05 2025-09-16 10 9 1 10 -, 2025-07-27 2025-07-22 45 8 1 7 -, 2025-06-15 2025-06-10 30 33 13 4 -, 2025-06-15 2025-06-10 21 2 0 7 -, 2025-05-11 2025-05-06 23 38 23 1 -, 2025-05-11 2025-05-05 24 12 3 7 -, 2025-04-20 2025-04-16 26 63 26 2 -, 2025-04-20 2025-04-14 4 7 2 11 -, 2025-04-13 2025-04-11 20 34 20 6 -, 2025-04-13 2025-04-07 31 26 8 8 -, 2025-04-13 2025-04-04 36 86 36 0 -, 2025-04-13 2025-03-28 10 10 1 9 -, 2025-02-23 2025-02-20 8 64 8 6 -, 2025-02-16 2025-02-12 4 12 4 11 -, 2025-02-16 2025-02-07 55 142 55 5 -, 2025-02-09 2025-01-31 8 9 1 10 -, 2025-02-02 2025-01-24 26 16 5 7 -, 2025-02-02 2025-01-21 38 55 34 1 -, 2025-01-26 2024-09-20 30 89 30 3 -, 2025-01-05 2024-12-30 37 16 6 8 -, 2024-11-24 2024-11-15 45 45 20 0 -, 2024-11-03 2024-11-01 30 - - 2 -, 2024-10-20 2024-10-11 4 5 1 11 -, 2024-04-21 2024-04-15 6 5 2 11 -, 2023-06-11 2023-06-06 18 - - 4 -'],
-      ['concours', 'Médical', 'Chirurgien-dentiste', '1er grade', '2027-01-10 2027-01-04 6 - - 9 -, 2027-01-03 2026-12-30 6 - - 7 -, 2026-07-19 2026-07-15 4 58 4 8 -, 2026-07-12 2026-07-08 2 46 2 2 -, 2026-06-21 2026-06-19 2 58 2 4 -, 2026-04-05 2026-03-17 3 51 3 10 -, 2026-03-01 2026-02-23 3 35 3 7 -, 2026-01-18 2026-01-07 1 28 1 7 -, 2025-12-14 2025-12-05 2 29 2 9 -, 2025-10-19 2025-10-06 10 120 10 C -, 2025-10-19 2025-09-30 3 44 3 1 -, 2025-10-12 2025-10-09 2 36 2 2 -, 2025-10-12 2025-10-08 3 63 3 6 -, 2025-10-12 2025-09-29 10 72 10 8 -, 2025-07-27 2025-07-22 7 36 7 7 -, 2025-06-15 2025-06-10 6 60 6 4 -, 2025-04-20 2025-04-16 1 28 1 2 -, 2025-04-20 2025-04-14 4 23 4 11 -, 2025-04-13 2025-03-28 4 25 4 9 -, 2025-02-02 2025-01-21 3 20 3 1 -, 2024-11-24 2024-11-15 5 79 5 0 -, 2024-11-03 2024-11-01 2 49 2 2 -, 2024-10-20 2024-10-11 1 17 1 11 -'],
+      ['concours', 'Médical', 'Médecin', '1er grade', '2027-01-10 2027-01-04 8 - - 9 -, 2027-01-03 2026-12-18 74 115 - C -, 2026-12-27 2026-12-24 8 18 - 4 -, 2026-12-20 2026-12-16 4 7 1 11 -, 2026-12-13 2026-12-10 10 16 4 7 -, 2026-07-26 2026-07-23 10 47 10 6 -, 2026-07-26 2026-07-21 30 22 5 7 -, 2026-07-19 2026-07-15 22 26 8 8 -, 2026-07-12 2026-07-08 24 65 24 2 -, 2026-06-21 2026-06-19 24 37 24 4 -, 2026-06-21 2026-06-17 5 21 2 6 -, 2026-05-24 2026-05-21 60 38 24 1 -, 2026-04-12 2026-04-10 39 51 24 6 -, 2026-04-05 2026-03-17 5 9 4 10 -, 2026-03-15 2026-03-09 76 43 22 1 -, 2026-03-08 2026-03-05 6 0 - 11 -, 2026-03-01 2026-02-23 41 18 3 7 -, 2026-02-22 2026-02-16 38 86 38 3 -, 2026-01-18 2026-01-16 20 24 13 2 -, 2026-01-18 2026-01-09 91 32 23 1 -, 2026-01-18 2026-01-07 43 12 2 7 -, 2025-12-14 2025-12-05 2 10 2 9 -, 2025-11-16 2025-11-10 65 105 65 5 -, 2025-11-16 2025-11-05 30 20 6 4 -, 2025-10-26 2025-10-17 43 92 43 3 -, 2025-10-19 2025-09-30 30 8 3 1 -, 2025-10-12 2025-10-09 25 24 11 2 -, 2025-10-12 2025-10-08 30 47 27 6 -, 2025-10-12 2025-10-06 45 6 4 7 -, 2025-10-12 2025-09-29 40 13 5 8 -, 2025-10-05 2025-10-03 28 12 6 4 -, 2025-10-05 2025-09-16 10 9 1 10 -, 2025-07-27 2025-07-22 45 8 1 7 -, 2025-06-15 2025-06-10 30 33 13 4 -, 2025-06-15 2025-06-10 21 2 0 7 -, 2025-05-11 2025-05-06 23 38 23 1 -, 2025-05-11 2025-05-05 24 12 3 7 -, 2025-04-20 2025-04-16 26 63 26 2 -, 2025-04-20 2025-04-14 4 7 2 11 -, 2025-04-13 2025-04-11 20 34 20 6 -, 2025-04-13 2025-04-07 31 26 8 8 -, 2025-04-13 2025-04-04 36 86 36 0 -, 2025-04-13 2025-03-28 10 10 1 9 -, 2025-02-23 2025-02-20 8 64 8 6 -, 2025-02-16 2025-02-12 4 12 4 11 -, 2025-02-16 2025-02-07 55 142 55 5 -, 2025-02-09 2025-01-31 8 9 1 10 -, 2025-02-02 2025-01-24 26 16 5 7 -, 2025-02-02 2025-01-21 38 55 34 1 -, 2025-01-26 2024-09-20 30 89 30 3 -, 2025-01-05 2024-12-30 37 16 6 8 -, 2024-11-24 2024-11-15 45 45 20 0 -, 2024-11-03 2024-11-01 30 28 15 2 -, 2024-10-27 2024-10-20 29 9 3 7 -, 2024-10-27 2024-10-17 7 12 6 1 -, 2024-10-20 2024-10-17 9 6 1 4 -, 2024-10-20 2024-10-14 38 8 4 8 -, 2024-10-20 2024-10-11 4 5 1 11 -, 2024-09-22 2024-09-06 8 3 0 10 -, 2024-08-11 2024-08-08 20 20 6 0 -, 2024-08-04 2024-08-01 31 14 8 4 -, 2024-08-04 2024-07-31 29 5 1 7 -, 2024-07-14 2024-07-10 40 13 4 8 -, 2024-07-14 2024-07-10 10 25 10 0 -, 2024-06-23 2024-06-19 8 23 8 6 -, 2024-06-23 2024-06-17 30 2 1 7 -, 2024-05-19 2024-05-14 14 3 1 10 -, 2024-05-12 2024-05-10 20 13 4 4 -, 2024-05-12 2024-05-10 15 13 11 2 -, 2024-04-21 2024-04-15 6 5 2 11 -, 2024-03-17 2024-03-12 31 56 22 0 -, 2024-03-10 2024-03-07 23 24 14 4 -, 2024-02-25 2024-02-23 30 71 30 6 -, 2024-02-18 2024-02-14 42 17 6 7 -, 2024-01-21 2023-12-25 50 135 50 5 -, 2024-01-07 2023-12-29 38 63 24 0 -, 2023-12-24 2023-12-20 45 14 3 7 -, 2023-12-17 2023-12-14 30 62 30 2 -, 2023-12-17 2023-12-04 26 21 6 4 -, 2023-11-19 2023-11-12 60 105 60 3 -, 2023-10-22 2023-10-11 20 4 2 9 -, 2023-10-08 2023-09-29 17 10 4 10 -, 2023-09-24 2023-08-18 30 11 4 4 -, 2023-09-10 2023-09-08 50 59 17 0 -, 2023-06-18 2023-06-14 45 4 1 7 -, 2023-06-11 2023-06-06 18 19 6 4 -, 2023-05-28 2023-05-25 8 26 8 2 -, 2023-05-07 2023-05-04 24 15 2 0 -, 2023-05-07 2023-04-30 30 38 21 3 -, 2023-04-30 2023-04-19 20 22 1 4 -, 2023-04-16 2023-04-13 3 1 0 11 -, 2023-04-16 2023-04-12 19 7 3 0 -, 2023-03-26 2023-03-22 31 29 12 0 -, 2023-03-19 2023-03-17 37 3 0 7 -, 2023-02-05 2023-02-02 30 55 30 2 -, 2023-02-05 2023-01-30 45 18 8 7 x, 2023-02-05 2023-01-20 60 112 54 3 -, 2023-01-22 2023-01-09 5 14 3 11 -, 2023-01-22 2023-01-06 50 85 23 0 -, 2023-01-22 2022-12-31 50 114 48 5 -, 2023-01-08 2022-12-28 25 36 18 4 -'],
+      ['concours', 'Médical', 'Pharmacien', '1er grade', '2027-01-10 2027-01-04 4 - - 9 -, 2027-01-03 2026-12-30 10 - - 7 -, 2027-01-03 2026-12-18 4 18 - C -, 2026-12-20 2026-12-16 1 12 1 11 -, 2026-07-19 2026-07-15 4 17 4 8 -, 2026-07-12 2026-07-08 4 17 4 2 -, 2026-06-21 2026-06-19 4 28 4 4 -, 2026-04-05 2026-03-17 2 10 2 10 -, 2026-03-01 2026-02-23 2 11 2 7 -, 2026-01-18 2026-01-07 5 11 3 7 -, 2025-12-14 2025-12-05 4 17 4 9 -, 2025-10-19 2025-09-30 3 8 3 1 -, 2025-10-12 2025-10-09 2 11 2 2 -, 2025-10-12 2025-10-08 5 27 5 6 -, 2025-10-12 2025-09-29 10 18 10 8 -, 2025-10-05 2025-09-16 3 12 2 10 -, 2025-07-27 2025-07-22 10 10 5 7 -, 2025-06-15 2025-06-10 4 21 4 4 -, 2025-05-11 2025-05-06 2 4 1 1 -, 2025-04-20 2025-04-16 1 12 1 2 -, 2025-04-20 2025-04-14 2 4 2 11 -, 2025-04-13 2025-03-28 4 5 2 9 -, 2025-02-16 2025-02-12 1 4 0 11 -, 2025-02-02 2025-01-21 3 9 1 1 -, 2024-11-24 2024-11-15 6 33 6 0 -, 2024-11-03 2024-11-01 2 16 2 2 -, 2024-10-27 2024-10-20 3 4 3 7 -, 2024-10-20 2024-10-11 1 3 1 11 -, 2024-08-04 2024-08-01 1 5 1 4 -, 2024-08-04 2024-07-31 5 4 2 7 -, 2024-07-14 2024-07-10 4 20 4 8 -, 2024-05-19 2024-05-14 4 9 1 10 -, 2024-05-12 2024-05-10 2 11 2 4 -, 2024-02-25 2024-02-23 5 24 5 6 -, 2024-02-18 2024-02-14 5 12 5 7 -, 2024-02-04 2024-01-26 1 15 1 0 -, 2023-12-24 2023-12-20 5 4 1 7 -, 2023-12-17 2023-12-14 3 12 3 2 -, 2023-12-17 2023-12-04 2 17 2 4 -, 2023-10-22 2023-10-11 3 6 2 9 -, 2023-10-08 2023-09-29 4 3 0 10 -, 2023-09-24 2023-08-18 5 10 3 4 -, 2023-09-10 2023-09-08 4 34 4 0 -, 2023-06-18 2023-06-14 10 9 5 7 -, 2023-06-11 2023-06-06 1 6 1 4 -, 2023-06-11 2023-06-05 1 9 1 2 -, 2023-05-07 2023-04-28 30 76 30 C -, 2023-04-30 2023-04-19 3 18 3 4 -, 2023-04-16 2023-04-13 1 0 0 11 -, 2023-03-19 2023-03-17 6 8 5 7 -, 2023-02-05 2023-02-02 4 15 4 2 -, 2023-02-05 2023-01-30 10 8 4 7 -, 2023-02-05 2023-01-20 3 49 3 3 -, 2023-01-22 2023-01-09 2 7 1 11 -, 2023-01-22 2023-01-06 3 27 3 0 -, 2023-01-22 2022-12-31 5 40 5 5 -, 2023-01-08 2022-12-28 5 19 5 4 -'],
+      ['concours', 'Médical', 'Chirurgien-dentiste', '1er grade', '2027-01-10 2027-01-04 6 - - 9 -, 2027-01-03 2026-12-30 6 - - 7 -, 2026-07-19 2026-07-15 4 58 4 8 -, 2026-07-12 2026-07-08 2 46 2 2 -, 2026-06-21 2026-06-19 2 58 2 4 -, 2026-04-05 2026-03-17 3 51 3 10 -, 2026-03-01 2026-02-23 3 35 3 7 -, 2026-01-18 2026-01-07 1 28 1 7 -, 2025-12-14 2025-12-05 2 29 2 9 -, 2025-10-19 2025-10-06 10 120 10 C -, 2025-10-19 2025-09-30 3 44 3 1 -, 2025-10-12 2025-10-09 2 36 2 2 -, 2025-10-12 2025-10-08 3 63 3 6 -, 2025-10-12 2025-09-29 10 72 10 8 -, 2025-07-27 2025-07-22 7 36 7 7 -, 2025-06-15 2025-06-10 6 60 6 4 -, 2025-04-20 2025-04-16 1 28 1 2 -, 2025-04-20 2025-04-14 4 23 4 11 -, 2025-04-13 2025-03-28 4 25 4 9 -, 2025-02-02 2025-01-21 3 20 3 1 -, 2024-11-24 2024-11-15 5 79 5 0 -, 2024-11-03 2024-11-01 2 49 2 2 -, 2024-10-20 2024-10-11 1 17 1 11 -, 2024-09-29 2024-09-25 7 55 7 6 -, 2024-08-04 2024-08-01 5 33 5 4 -, 2024-08-04 2024-07-31 5 17 5 7 -, 2024-07-14 2024-07-10 4 37 4 8 -, 2024-05-19 2024-05-14 1 7 0 10 -, 2024-05-12 2024-05-10 2 20 2 4 -, 2024-02-25 2024-02-23 3 33 3 6 x, 2024-02-04 2024-01-26 1 15 1 0 -, 2023-12-24 2023-12-20 2 11 2 7 -, 2023-12-17 2023-12-14 4 30 4 2 -, 2023-10-22 2023-10-11 2 12 2 9 -, 2023-10-08 2023-09-29 4 - - 10 x, 2023-09-24 2023-08-18 2 15 2 4 -, 2023-09-10 2023-09-08 3 51 3 0 -, 2023-06-18 2023-06-14 5 14 3 7 -, 2023-06-11 2023-06-05 2 24 2 2 -, 2023-03-19 2023-03-17 2 15 2 7 -, 2023-02-05 2023-02-02 4 34 4 2 -, 2023-02-05 2023-01-30 5 18 3 7 -, 2023-02-05 2023-01-20 5 92 5 3 -, 2023-01-22 2023-01-06 2 30 2 0 -, 2023-01-22 2022-12-31 5 82 5 5 -'],
       ['eap', 'Médical', 'Chirurgien-dentiste', 'grade exceptionnel', '2027-01-10 2027-01-05 60 - - - -, 2025-10-12 2025-10-06 40 19 19 - -, 2024-10-27 2024-10-18 17 9 9 - -, 2023-10-22 2023-10-13 25 17 17 - -, 2022-12-04 2022-11-29 44 31 31 - -, 2021-12-26 2021-12-20 6 2 2 - -, 2020-12-27 2020-12-23 53 - 47 - -'],
       ['eap', 'Médical', 'Chirurgien-dentiste', 'grade principal', '2026-12-20 2026-12-15 51 24 - - -, 2025-12-21 2025-12-16 60 45 44 - -, 2024-12-29 2024-12-23 20 12 11 - -, 2023-10-22 2023-10-13 22 19 18 - -, 2022-12-04 2022-11-29 31 26 26 - -, 2021-12-26 2021-12-20 15 9 9 - -, 2020-12-27 2020-12-23 38 - 33 - -'],
       ['eap', 'Médical', 'Chirurgien-dentiste', 'hors grade', '2027-01-10 2027-01-05 80 - - - -, 2025-10-12 2025-10-06 55 42 42 - -, 2024-10-27 2024-10-18 11 5 3 - -, 2023-01-22 2023-01-17 97 82 81 - -, 2021-12-26 2021-12-20 35 22 22 - -, 2020-12-27 2020-12-23 23 - 19 - -'],
@@ -1064,7 +1064,7 @@ const Core = (() => {
   const bySession = (a, b) => (a.session || '9').localeCompare(b.session || '9');
   /** `coverage` : toutes les lignes lues, tous grades confondus. La moyenne d'un grade ne dépend donc pas du filtre. */
   function report(all, today, seen = all, posts = true, cuts = new Set()) {
-    const [rows, coverage] = [all, seen].map((l) => l.filter((r) => !doubtful(r))); // jamais dans un total, ni dans le compte des années
+    const [rows, coverage] = [all, seen].map((l) => l.filter((r) => !postponed(r))); // jamais dans un total, ni dans le compte des années
     const amount = posts ? (r) => r.posts : () => 1;
     const closed = yearIsClosed(coverage, today);
     const years = yearsFor(rows, coverage, today, cuts, closed);
@@ -1107,11 +1107,11 @@ const Core = (() => {
     const head = ['Session', 'Publication', 'Grade', 'Région', 'Postes', 'Statut', 'Avis', 'Titre', 'Organisateur', 'Date limite', 'Source', 'Postes sur le site'];
     const body = rows.map((r) => [r.session, r.publication, r.gradeLabel, r.region, r.posts,
       STATUS[statusOf(r, today)].label, r.href, r.title, { central: CENTRAL, regional: 'Direction régionale' }[r.origin], closingOf(r)?.date,
-      doubtful(r) ? 'À vérifier (sans doute annulé, non compté)' : r.source && `${r.source === 'notice' ? 'Avis vérifié' : 'Site seul'}${r.added === 'snapshot' ? ` (relevé du ${SNAPSHOT.read})` : r.added ? ' (non annoncé sur les pages lues)' : ''}`, r.sitePosts]);
+      postponed(r) ? 'Reporté à 2023, non compté ici' : r.source && `${r.source === 'notice' ? 'Avis vérifié' : 'Site seul'}${r.added === 'snapshot' ? ` (relevé du ${SNAPSHOT.read})` : r.added ? ' (non annoncé sur les pages lues)' : ''}`, r.sitePosts]);
     return '\ufeff' + [head, ...body].map((l) => l.map(esc).join(';')).join('\r\n');
   }
 
-  return { GAP_MAX, CLOSING, CLOSING_READ, closingOf, EAP_NOTICES, sharesOf, EXAMS, CONTESTS, lastResult, admission, tally, SNAPSHOT, SHOWN, FACTS, merge, openCuts, doubtful, sources, RECENT, PROFILES, NO_CORPS, CENTRAL, LINKS, REGION_NAMES: REGIONS.map((x) => x[0]), ROLE_CORPS, nextScreen, related, fullPage, historyCorps, shortTables, fullYears, yearIsClosed, detailOf, hubLinks, originOf, pageKey, fileName, setOrigins, forRole, LADDERS, ladderOf, stepOf, forGrade, inRegions, trend, yearStats, reliability, profileOf, corpsOf, decode, STATUS, NO_REGION, MONTHS, clean, norm, textOf, parseDate, parsePosts,
+  return { GAP_MAX, CLOSING, CLOSING_READ, closingOf, EAP_NOTICES, sharesOf, EXAMS, CONTESTS, lastResult, admission, tally, SNAPSHOT, SHOWN, FACTS, merge, openCuts, POSTPONED, postponed, sources, RECENT, PROFILES, NO_CORPS, CENTRAL, LINKS, REGION_NAMES: REGIONS.map((x) => x[0]), ROLE_CORPS, nextScreen, related, fullPage, historyCorps, shortTables, fullYears, yearIsClosed, detailOf, hubLinks, originOf, pageKey, fileName, setOrigins, forRole, LADDERS, ladderOf, stepOf, forGrade, inRegions, trend, yearStats, reliability, profileOf, corpsOf, decode, STATUS, NO_REGION, MONTHS, clean, norm, textOf, parseDate, parsePosts,
     findRegion, pageRegion, classify, parseDoc, isPaged, dedupe, statusOf, daysBetween, todayMorocco,
     yearOf, report, toCsv, safeUrl };
 })();
@@ -1269,7 +1269,7 @@ function startApp() {
   if (document.getElementById('drh-stats-host') || !document.body || document.contentType !== 'text/html') return;
 
   const HERE = location.href.split(/[?#]/)[0];
-  const VERSION = '3.7.0';
+  const VERSION = '3.8.0';
   const P = Core.profileOf(HERE); // null hors des rubriques : l'assistant fonctionne quand même, sans rapport
   const T = P && TEXTS[P.id];
   const CACHE = `drh-concours-stats:v3:${P?.id}`;
@@ -1692,11 +1692,13 @@ function startApp() {
       unlisted.count > 0 && `${plural(unlisted.count, T.one, T.many)} (${plural(unlisted.posts, 'poste')}) ${unlisted.count > 1 ? 'figurent' : 'figure'} seulement dans un avis. `].filter(Boolean);
     return parts.length > 0 && h('p', { class: 'hint' }, parts);
   }
-  /** Concours sans doute annulés puis refaits : montrés, jamais comptés. */
-  function doubtNote(rows) {
+  /** Concours reportés, puis ouverts à une autre date : montrés, comptés une seule fois. */
+  function postponedNote(rows) {
     if (!rows.length) return null;
-    const days = [...new Set(rows.map((r) => `${r.region} (${frDate(r.session)})`))];
-    return h('p', { class: 'hint doubt' }, `À vérifier : ${plural(rows.length, T.one, T.many)} (${plural(rows.reduce((n, r) => n + (r.posts || 0), 0), 'poste')}) d'octobre 2022, à ${listOf(days)}. Sans doute annulé${rows.length > 1 ? 's' : ''}, puis refait${rows.length > 1 ? 's' : ''} début 2023 : non compté${rows.length > 1 ? 's' : ''} dans les totaux.`);
+    const held = Object.fromEntries(Core.POSTPONED.map((x) => [x[0] + x[1], x[2]]));
+    const days = [...new Set(rows.map((r) => { const to = held[r.session + r.region]; return `${r.region} (${frDate(r.session)}${to ? `, tenu le ${frDate(to)}` : ''})`; }))];
+    const s = rows.length > 1 ? 's' : '';
+    return h('p', { class: 'hint moved' }, `Reporté${s} : ${plural(rows.length, T.one, T.many)} (${plural(rows.reduce((n, r) => n + (r.posts || 0), 0), 'poste')}) d'octobre 2022, à ${listOf(days)}. Un second avis officiel les a reportés. Les mêmes postes ont été ouverts début 2023 : ils comptent une seule fois, en 2023.`);
   }
   /** Un graphique par grade : médecins et pharmaciens n'ont pas la même échelle. */
   function yearChart(g, years, covered) {
@@ -2127,9 +2129,9 @@ function startApp() {
 
   /* ---------- onglets ---------- */
   function tabReport(every) {
-    const doubts = every.filter(Core.doubtful);
-    const rows = every.filter((r) => !Core.doubtful(r));
-    if (!rows.length) return [doubtNote(doubts), emptyState()];
+    const moved = every.filter(Core.postponed);
+    const rows = every.filter((r) => !Core.postponed(r));
+    if (!rows.length) return [postponedNote(moved), emptyState()];
     const cut = cuts();
     const rep = Core.report(rows, today, merge().filter(inScope), !!P.posts, cut);
     const same = new Set(rows.map((x) => x.corps)); // fraîcheur jugée sur les tableaux du même corps
@@ -2188,7 +2190,7 @@ function startApp() {
         shown.some((g) => allYears.some((y) => g.byYear.get(y)?.count && !(g.years || rep.years).includes(y))) && '* Année incomplète, exclue de la moyenne. ',
         rep.closed && rep.years.includes(thisYear) && `${thisYear} est comptée : il reste moins de jours que le plus court délai entre publication et épreuve.`]),
       sourceNote(rows),
-      doubtNote(doubts),
+      postponedNote(moved),
 
       monthChart(rows),
       rep.origins.size > 1 && [h('h3', null, 'Postes par organisateur'), regionBars(['central', 'regional'].map((o) => [VIEWS[o], rep.origins.get(o)]))],
@@ -2212,7 +2214,7 @@ function startApp() {
         h('tbody', null, list.map((r) => h('tr', null, h('td', null, frDate(r.session), Core.closingOf(r) && h('div', { class: 'hint' }, `dépôt jusqu'au ${frDate(Core.closingOf(r).date)}`)),
           h('td', null, r.href ? h('a', { href: r.href, target: '_blank', rel: 'noopener' }, r.gradeLabel) : r.gradeLabel,
             r.title && h('div', { class: 'hint' }, r.title)),
-          h('td', null, r.region), P.posts && h('td', null, num(r.posts), onSite(r) && h('div', { class: 'hint' }, `site : ${onSite(r)}`)), h('td', null, chip(r), P.posts && h('div', { class: 'hint' }, Core.doubtful(r) ? 'À vérifier : sans doute annulé, non compté' : r.source === 'notice' ? 'Avis vérifié' : 'Site seul'))))))),
+          h('td', null, r.region), P.posts && h('td', null, num(r.posts), onSite(r) && h('div', { class: 'hint' }, `site : ${onSite(r)}`)), h('td', null, chip(r), P.posts && h('div', { class: 'hint' }, Core.postponed(r) ? 'Reporté à 2023, non compté ici' : r.source === 'notice' ? 'Avis vérifié' : 'Site seul'))))))),
     ];
   }
 

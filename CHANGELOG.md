@@ -23,6 +23,19 @@ _Changes since the last version._
 
 ---
 
+## [v3.8.0] — 2026-12-30
+_Checked on saved pages, not yet on the live site._
+
+### Added
+- 95 older medical contests, January 2023 to October 2024, checked in the official notices, lists and results: 203 medical contests in all. Posts per year: 935 in 2023, 682 in 2024, 933 in 2025, 593 in 2026, 112 in January 2027.
+- Three professions that only a notice announces, 52 posts: 45 doctors (Drâa-Tafilalet, 5 February 2023), 4 dentists (Laâyoune, 8 October 2023), 3 dentists (Marrakech-Safi, 25 February 2024).
+
+### Changed
+- The four medical contests of October 2022 (183 posts) are no longer "À vérifier". A second official notice postponed each one, and the same posts opened in January and February 2023. The report says so, with the new date, and counts them once, in 2023.
+- Fès, 3 November 2024, doctors: 28 invited, 15 admitted (unknown before).
+
+---
+
 ## [v3.7.0] — 2026-12-27
 _Checked on saved pages, not yet on the live site._
 
