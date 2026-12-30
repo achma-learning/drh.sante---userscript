@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 _Changes since the last version._
 
 ### Added
+- A GitHub Release for each new version, with the script attached, published by `.github/workflows/release.yml` when the version reaches `main`.
 - `snapshot/`: the announcements and yearly statistics of 2026-12-26, without names or links, written by the private repo's export. `(386c913)`
 
 ### Removed

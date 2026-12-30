@@ -70,7 +70,7 @@ Open `drh-concours-stats.user.js` first. It has two halves:
 - **Don't trust file names on the site.** `EAP_D_D` is the administrative page, `AC_D_Medical` is a promotion page although `AC_D` is about management posts, and "Adminstratif" is misspelled in the address. Trust column titles, block titles and button texts.
 - **Never show a guess as a fact.** Unknown post count = `null`, not 0. A year the site has cut is not a zero.
 - **Be gentle with the server:** two requests at a time at most (`slot`), a pause between pages, nothing read before the user opens the panel.
-- **Bump `@version`** for every change users should receive.
+- **Bump `@version`** for every change users should receive, and give that version its own `## [vX.Y.Z]` section in CHANGELOG. On `main`, `.github/workflows/release.yml` then publishes the release `vX.Y.Z` with the script attached and that section as notes. It fails if the script changed but `@version` did not.
 - **A new page from the site = a new fixture + a test with values counted by hand.** Remove form tokens (`__VIEWSTATE`, digests) before saving it.
 - **No personal data** in fixtures, demo or docs.
 - **Nothing from the archive is committed here by hand:** no document, no list of people, no link to a list. A fact read by OCR arrives only through the export, once checked.
