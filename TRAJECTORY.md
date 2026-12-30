@@ -30,6 +30,7 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 - [ ] **T007** — Add the medical council (`cnom.ma`) to the useful websites — its hosting was suspended on 2026-12-26 · start when: the site works again · `(chat, 4f3ad05)`
 
 ## ✔️ Done (latest 10)
+- [x] **T044** — Update button in the panel, next to "Fermer" · v3.10.0 `(chat)`
 - [x] **T043** — Posts per year on every page of the site, and the version next to the name · v3.9.0 `(chat)`
 - [x] **T042** — The four medical contests of October 2022 were postponed to early 2023, counted once; 95 older medical contests checked · v3.8.0
 - [x] **T041** — Nurses and technicians: checked posts, invited, admitted and closing dates, by year, grade and region · v3.7.0
@@ -39,7 +40,6 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 - [x] **T029** — Real closing dates, posts and admitted per medical exam, from the checked facts of the archive · v3.4.0
 - [x] **T001** — The script works on the live site: 17 pages read, no failure · v3.3.0
 - [x] **T033** — The 12 regional health groups (GST) with their links · v3.3.0
-- [x] **T032** — Choose the current grade, with its step n/total, and see what leads to the next one · v3.3.0 `(#3)`
 
 ## ❌ Won't Do
 - **T018, T019, T022, T023** — Copying documents, saving missing pages, OCR and its database: moved to the private repo `drh-sante-docs`, as D001 to D008.

@@ -416,6 +416,9 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
         const p = await start(file, { role: 'medecin', site });
         await fab(p).click();
         eq.equal(await text(p, 'h2'), `Assistant DRH - ver : ${version}`);
+        const up = p.getByRole('link', { name: 'Mettre à jour' });
+        eq.equal(await up.getAttribute('href'), fs.readFileSync(SRC, 'utf8').match(/@downloadURL\s+(\S+)/)[1], 'le bouton suit @downloadURL');
+        eq.equal(await up.getAttribute('target'), '_blank');
         await p.getByRole('tab', { name: 'Statistiques' }).click();
         if (Object.keys(site).length === 1) await p.getByText("Pages non lues aujourd'hui").waitFor(); else await settled(p);
         eq.deepEqual(await heads(p, 0), ['Spécialité', '2023*', '2024*', '2025*', '2026*', '2027*'], file);

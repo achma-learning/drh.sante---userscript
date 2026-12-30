@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DRH Santé – Assistant et statistiques
 // @namespace    drh-concours-stats
-// @version      3.9.0
+// @version      3.10.0
 // @description  Assistant pour les professionnels de santé sur le site de la DRH : ce qui est ouvert en ce moment pour votre métier, statistiques par rubrique, accès rapides et guide.
 // @homepageURL  https://github.com/achma-learning/drh.sante---userscript
 // @updateURL    https://raw.githubusercontent.com/achma-learning/drh.sante---userscript/main/drh-concours-stats.user.js
@@ -1274,7 +1274,8 @@ function startApp() {
   if (document.getElementById('drh-stats-host') || !document.body || document.contentType !== 'text/html') return;
 
   const HERE = location.href.split(/[?#]/)[0];
-  const VERSION = '3.9.0';
+  const VERSION = '3.10.0';
+  const UPDATE = 'https://raw.githubusercontent.com/achma-learning/drh.sante---userscript/main/drh-concours-stats.user.js'; // comme @downloadURL
   const P = Core.profileOf(HERE); // null hors des rubriques : l'assistant fonctionne quand même, sans rapport
   const T = P && TEXTS[P.id];
   const CACHE = `drh-concours-stats:v3:${P?.id}`;
@@ -2162,7 +2163,8 @@ function startApp() {
         '« — » : aucune annonce connue. ',
         unknown > 0 && `${plural(unknown, X.one, X.many)} sans nombre de postes lisible, non compté${unknown > 1 ? 's' : ''}. `,
         moved > 0 && `${plural(moved, 'poste')} d'octobre 2022, reportés à début 2023, ${moved > 1 ? 'comptent' : 'compte'} une seule fois, en 2023. `,
-        `Années passées : relevé du ${frDate(Core.SNAPSHOT.read)}.`]),
+        `Années passées : relevé du ${frDate(Core.SNAPSHOT.read)}. `,
+        p.id === 'concours' && starts.includes(Infinity) && "Des concours médicaux et administratifs de 2022 à 2024 manquent dans ce relevé, pour cinq régions : le rapport complet, qui lit plus de pages, donne des totaux plus élevés."]),
       more];
   }
   const sumOf = (m) => [...m.values()].reduce((n, d) => n + d.posts, 0);
@@ -2326,6 +2328,7 @@ function startApp() {
         ['Vos régions', 'Le bouton « Régions » en haut limite les annonces, le rapport et les données aux régions cochées.'],
         ['Statistiques', 'Le nombre de postes par an, pour votre métier et vos régions. Cet onglet est sur toutes les pages du site.'],
         ["Ouvrez l'avis", "Conditions, pièces et date limite n'y sont écrites que là."],
+        ['Mettre à jour', "Le bouton en haut ouvre la dernière version du script dans votre extension (Tampermonkey ou Violentmonkey). Confirmez, puis rechargez la page du site."],
         ['Revenez voir', `Le bouton affiche le nombre d'annonces à vérifier. La lecture est gardée ${CACHE_MS / 3600000} heures dans votre navigateur ; « Actualiser » la refait.`],
       ].map(([a, b]) => h('li', null, h('strong', null, a), h('br'), b))),
       P && [h('h3', null, `${T.heading} : que faire, dans l’ordre`),
@@ -2444,8 +2447,8 @@ button:hover:not(:disabled){background:var(--soft)} button:disabled{opacity:.6;c
 .panel{position:fixed;inset:0 0 0 auto;z-index:2147483001;width:min(600px,100vw);background:var(--bg);border-left:1px solid var(--line);box-shadow:-6px 0 24px #0003;display:flex;flex-direction:column}
 [hidden]{display:none!important}
 header{padding:14px 18px 0;border-bottom:1px solid var(--line)}
-.solo{padding-bottom:14px} .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-h2{font-size:18px;margin:0} .ver{color:var(--ink2);font-size:14px;font-weight:400} h3{font-size:15px;margin:26px 0 8px} p{margin:0 0 8px}
+.solo{padding-bottom:14px} .top{display:flex;justify-content:space-between;align-items:center;gap:12px} .tools{display:flex;gap:8px;flex:none}
+h2{font-size:18px;margin:0} .ver{white-space:nowrap;color:var(--ink2);font-size:14px;font-weight:400} h3{font-size:15px;margin:26px 0 8px} p{margin:0 0 8px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .row select{flex:1 1 190px;min-width:0}
 [role=tablist]{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
@@ -2491,7 +2494,7 @@ svg text{font:12px system-ui,sans-serif;fill:var(--ink2);text-anchor:middle} svg
 .steps li{margin:0 0 10px} dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 14px;margin:0;font-size:14px} dd{margin:0}
 details{border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin-top:8px} summary{cursor:pointer} details p{margin:8px 0 0}
 .tip{position:fixed;z-index:2147483002;background:var(--ink);color:var(--bg);font-size:13px;padding:5px 9px;border-radius:6px;pointer-events:none;max-width:280px}
-@media (max-width:480px){header{padding:12px 12px 0}main{padding:14px 12px 40px}h2{font-size:16px}.top button{padding:6px 9px;min-height:36px;font-size:14px}[role=tab]{padding:7px 6px;font-size:14px}.tiles{gap:6px}.tile{padding:9px}.val{font-size:21px}.hb{grid-template-columns:120px 1fr}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}
+@media (max-width:480px){header{padding:12px 12px 0}main{padding:14px 12px 40px}h2{font-size:16px}.top :is(button,.btn){padding:6px 9px;min-height:36px;font-size:14px}[role=tab]{padding:7px 6px;font-size:14px}.tiles{gap:6px}.tile{padding:9px}.val{font-size:21px}.hb{grid-template-columns:120px 1fr}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}
 @media print{:host{display:none}}`;
 
   const host = h('div', { id: 'drh-stats-host' });
@@ -2536,13 +2539,15 @@ details{border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin-
 
     const asking = state.role === null || state.asking;
     const close = h('button', { 'data-id': 'close', onclick: () => toggle(false) }, 'Fermer');
+    // Un simple lien : l'extension reconnaît un fichier .user.js et ouvre sa propre page de mise à jour. Le script ne se connecte à rien.
+    const tools = h('div', { class: 'tools' }, h('a', { class: 'btn', 'data-id': 'update', href: UPDATE, target: '_blank', rel: 'noopener noreferrer', title: `Version installée : ${VERSION}. Ouvre la dernière version dans votre extension.` }, 'Mettre à jour'), close);
     if (asking) {
-      head.replaceChildren(h('div', { class: 'top solo' }, h('h2', null, title), close));
+      head.replaceChildren(h('div', { class: 'top solo' }, h('h2', null, title), tools));
       body.replaceChildren(...(state.role === null || state.asking === 'role' ? roleChooser() : state.asking === 'grade' ? gradeChooser() : regionChooser()).filter(Boolean));
       return;
     }
     head.replaceChildren(
-      h('div', { class: 'top' }, h('h2', null, title, !section && h('span', { class: 'ver' }, ` - ver : ${VERSION.replace(/\.0$/, '')}`)), close),
+      h('div', { class: 'top' }, h('h2', null, title, !section && h('span', { class: 'ver' }, ` - ver : ${VERSION.replace(/\.0$/, '')}`)), tools),
       h('div', { class: 'acts' },
         h('button', { 'data-id': 'role', title: 'Changer de métier', onclick: () => ask('role') }, `Métier : ${shortRole()}`),
         state.role && h('button', { 'data-id': 'mygrade', title: 'Choisir votre grade actuel', onclick: () => ask('grade') }, `Grade : ${shortGrade()}`),

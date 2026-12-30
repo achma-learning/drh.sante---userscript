@@ -23,12 +23,27 @@ _Changes since the last version._
 
 ---
 
+## [v3.10.0] — 2026-12-30
+_Checked on saved pages. The update page of the browser extension was not tried._
+
+### Added
+- "Mettre à jour" button next to "Fermer". It opens the script's file on `main`; Tampermonkey or Violentmonkey then shows its own update page. It is a plain link, so the script still connects to nothing outside the DRH site.
+- The "Statistiques" tab says that older medical and administrative contests of five regions are missing from the snapshot, and that the full report is higher.
+
+### Fixed
+- Leftovers of merging 3.8.1 and 3.9.0: v3.8.0 was described twice in the README, and "Last shipped" twice in CONTEXT. The code itself had merged cleanly.
+
+---
+
 ## [v3.9.0] — 2026-12-30
 _Checked on saved pages, not yet on the live site._
 
 ### Added
 - "Statistiques" tab on every page of the DRH site: posts per year for contests and promotion exams, as a chart and a table, for the chosen profession and regions. Past years come from the snapshot, so the tab also works when the site doesn't answer. Before, the chart existed only on the section pages.
 - The version is written next to the name: "Assistant DRH - ver : 3.9". A final `.0` is left out.
+
+---
+
 ## [v3.8.1] — 2026-12-30
 _Checked on every saved page, not yet on the live site._
 
