@@ -13,19 +13,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ---
 
 ## [Unreleased]
-_Changes since the last version._
+_Changes since the last version. The script itself has not changed._
 
-### Added
-- A GitHub Release for each new version, with the script attached, published by `.github/workflows/release.yml` when the version reaches `main`.
-- `snapshot/`: the announcements and yearly statistics of 2026-12-26, without names or links, written by the private repo's export. `(386c913)`
-
-### Removed
-- `docs/`, `tools/` and `index.html` moved to the private repository `drh-sante-docs`, because the archive will hold lists of people. `(386c913)`
+### Changed
+- `CONTEXT.md` describes the script as it is at the baseline (v3.12.0, `8951865`): every weak point is in section 6, and outdated lines are corrected. `CHANGELOG.md` cites the commit of every version, and `TRAJECTORY.md` is up to date.
 
 ---
 
 ## [v3.12.0] — 2026-12-30
-_Checked on saved pages, not yet on the live site._
+_Commit `caab2fc`, merged in `8951865`: the baseline. Checked on saved pages (97 of 97 tests), not yet on the live site._
 
 ### Added
 - 98 older contests (1,467 posts: 43 medical, 55 administrative and technical), found by the owner's CSV export and read in their 74 official notices. The site shows them only behind its "next" screens. Medical posts: 140 in 2022, 1,250 in 2023 (was 935), 791 in 2024 (was 682).
@@ -39,9 +35,11 @@ _Checked on saved pages, not yet on the live site._
 ---
 
 ## [v3.11.0] — 2026-12-30
-_Checked on saved pages, not yet on the live site._
+_Commits `9d5ae89`, `e19f0ab`, `bd50587`. Used on the live site on 2026-12-30: the owner read every contest and exported 669 of them._
 
 ### Added
+- A GitHub Release for each new version, with the script attached, published by `.github/workflows/release.yml` when the version reaches `main`. This is the first one. `(bd50587)`
+- People invited to 46 more administrative contests. `(e19f0ab)`
 - 259 administrative and technical contests, checked in the notices, candidate lists and results: closing date, posts, people invited and admitted. The "Administratif" and "Technicien" choices now show "avis officiels vérifiés".
 - "Statistiques" shows the promotions by selection ("avancement au choix"): people promoted per year and per grade, 2017 to 2024, out of how many eligible. It names the next step of the grade you chose. "—" means not published. Nothing was found for doctors.
 - Finished contests and exams the snapshot lacks are kept in the browser once read, 30 days after the exam, so they stay when the site removes them. Date, grade, region and posts only.
@@ -57,7 +55,7 @@ _Checked on saved pages, not yet on the live site._
 ---
 
 ## [v3.10.0] — 2026-12-30
-_Checked on saved pages. The update page of the browser extension was not tried._
+_Commit `aaee3a7`. Reached `main` inside v3.11.0, so it has no release. Checked on saved pages. The update page of the browser extension was not tried._
 
 ### Added
 - "Mettre à jour" button next to "Fermer". It opens the script's file on `main`; Tampermonkey or Violentmonkey then shows its own update page. It is a plain link, so the script still connects to nothing outside the DRH site.
@@ -69,7 +67,7 @@ _Checked on saved pages. The update page of the browser extension was not tried.
 ---
 
 ## [v3.9.0] — 2026-12-30
-_Checked on saved pages, not yet on the live site._
+_Commit `18b48f1`. Checked on saved pages, not yet on the live site._
 
 ### Added
 - "Statistiques" tab on every page of the DRH site: posts per year for contests and promotion exams, as a chart and a table, for the chosen profession and regions. Past years come from the snapshot, so the tab also works when the site doesn't answer. Before, the chart existed only on the section pages.
@@ -78,7 +76,7 @@ _Checked on saved pages, not yet on the live site._
 ---
 
 ## [v3.8.1] — 2026-12-30
-_Checked on every saved page, not yet on the live site._
+_Commits `44d4805`, `04b64e7`. Checked on every saved page, not yet on the live site._
 
 ### Fixed
 - Contests of the national list were counted a second time, under L'Oriental: the central contest of 3 January 2027 (74 posts) and Rabat, 26 January 2025 (30 posts). Cause: five region pages link to the same national list, and the list took the region of the first page that linked to it. Only pages of the site's `ConcoursRegion` folder now receive a region. The same rule applies to the "En ce moment" tab.
@@ -90,7 +88,7 @@ _Checked on every saved page, not yet on the live site._
 ---
 
 ## [v3.8.0] — 2026-12-30
-_Checked on saved pages, not yet on the live site._
+_Commit `e6e8965`. Read on the live site by the owner on 2026-12-30, which showed the double count fixed in v3.8.1._
 
 ### Added
 - 95 older medical contests, January 2023 to October 2024, checked in the official notices, lists and results: 203 medical contests in all. Posts per year: 935 in 2023, 682 in 2024, 933 in 2025, 593 in 2026, 112 in January 2027.
@@ -103,7 +101,7 @@ _Checked on saved pages, not yet on the live site._
 ---
 
 ## [v3.7.0] — 2026-12-27
-_Checked on saved pages, not yet on the live site._
+_Commit `3e23565`. Checked on saved pages, not yet on the live site._
 
 ### Added
 - Nurses and health technicians: 88 contests and 72 exam results checked in the official documents, shown like the medical ones: posts, people invited, people admitted and closing dates, by year, grade and region.
@@ -123,7 +121,7 @@ _Checked on saved pages, not yet on the live site._
 ---
 
 ## [v3.6.0] — 2026-12-26
-_Checked on saved pages, not yet on the live site._
+_Commit `75f87d3`. Checked on saved pages, not yet on the live site._
 
 ### Added
 - Under each "Postes par an" chart, where the numbers come from: official notices checked, or the site alone. The data table and the CSV say it row by row.
@@ -142,7 +140,7 @@ _Checked on saved pages, not yet on the live site._
 ---
 
 ## [v3.5.0] — 2026-12-26
-_Checked on saved pages, not yet on the live site._
+_Commit `a846f9c`. Checked on saved pages, not yet on the live site._
 
 ### Added
 - Contest report, for doctors, pharmacists and dentists: posts, people invited per post and people admitted, by year, region and profession, since May 2023. The full list opens below, 106 contests one by one.
@@ -157,7 +155,7 @@ _Checked on saved pages, not yet on the live site._
 ---
 
 ## [v3.4.0] — 2026-12-26
-_Checked on saved pages, not yet on the live site._
+_Commit `37ecdd7`. Checked on saved pages, not yet on the live site._
 
 ### Added
 - Exam report, for doctors, pharmacists and dentists: people admitted and posts for each exam since December 2020, with the closing date and the approximate number of people invited. It follows the chosen profession and grade.
@@ -171,7 +169,7 @@ _Checked on saved pages, not yet on the live site._
 ---
 
 ## [v3.3.1] — 2026-12-26
-_✅ v3.3.0 checked on the live site: all 17 pages read, no failure. v3.3.1 itself checked on saved pages._
+_Commit `c50fcae`. ✅ v3.3.0 checked on the live site: all 17 pages read, no failure. v3.3.1 itself checked on saved pages._
 
 ### Added
 - Closing date (5 January 2027) for the doctors', pharmacists' and dentists' promotion exams of 10 January 2027, read by eye in the official notice. They showed only "À vérifier vite".
@@ -180,7 +178,7 @@ _✅ v3.3.0 checked on the live site: all 17 pages read, no failure. v3.3.1 itse
 ---
 
 ## [v3.3.0] — 2026-12-26
-_Checked on saved pages, not yet on the live site._
+_Commit `832ebd7`. ✅ Checked on the live site: all 17 pages read, no failure._
 
 ### Added
 - Your current grade, asked after the profession and changeable at the top. Each grade shows its place in the staff group: "étape 2/4". The panel then keeps the exams and promotions for the next grade, and says how many notices it leaves out. (#3, part 2)
@@ -194,7 +192,7 @@ _Checked on saved pages, not yet on the live site._
 ---
 
 ## [v3.2.0] — 2026-12-26
-_Checked on saved pages, not yet on the live site._
+_Commit `8e0c1c3`. Checked on saved pages, not yet on the live site._
 
 ### Added
 - Real closing dates for the 16 coming ministry contests, copied from emploi-public.ma on 2026-12-26, with a link to the official page of those still open. They are used only when exam date, grade and number of posts all match.
@@ -205,6 +203,16 @@ _Checked on saved pages, not yet on the live site._
 ### Fixed
 - A closed contest could show as "Probablement ouvert" — caused by assuming at most 16 days between closing and exam. Over 260 ministry contests the real gap goes from 2 to 38 days, and 43 exceed 16. The limit is now 38.
 - A contest whose closing date had passed disappeared instead of moving to "Dépôt clos, épreuve à venir".
+
+---
+
+## 2026-12-26 — two repositories
+
+### Added
+- `snapshot/`: the announcements and yearly statistics of 2026-12-26, without names or links, written by the private repo's export. `(386c913)`
+
+### Removed
+- `docs/`, `tools/` and `index.html` moved to the private repository `drh-sante-docs`, because the archive will hold lists of people. `(386c913)`
 
 ---
 
@@ -277,4 +285,6 @@ _First version stored in this repository; no tag yet. "Changed" and "Fixed" comp
 
 ---
 
-[Unreleased]: https://github.com/achma-learning/drh.sante---userscript/compare/50616dc...HEAD
+[Unreleased]: https://github.com/achma-learning/drh.sante---userscript/compare/v3.12.0...HEAD
+[v3.12.0]: https://github.com/achma-learning/drh.sante---userscript/releases/tag/v3.12.0
+[v3.11.0]: https://github.com/achma-learning/drh.sante---userscript/releases/tag/v3.11.0
