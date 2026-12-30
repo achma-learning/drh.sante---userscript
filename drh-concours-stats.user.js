@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DRH Santé – Assistant et statistiques
 // @namespace    drh-concours-stats
-// @version      3.9.0
+// @version      3.11.0
 // @description  Assistant pour les professionnels de santé sur le site de la DRH : ce qui est ouvert en ce moment pour votre métier, statistiques par rubrique, accès rapides et guide.
 // @homepageURL  https://github.com/achma-learning/drh.sante---userscript
 // @updateURL    https://raw.githubusercontent.com/achma-learning/drh.sante---userscript/main/drh-concours-stats.user.js
@@ -57,6 +57,11 @@ const Core = (() => {
    */
   const POSTPONED = [['2022-10-02', 'Béni Mellal-Khénifra', '2023-01-08'], ['2022-10-02', 'Fès-Meknès', '2023-02-05'], ['2022-10-02', 'Tanger-Tétouan-Al Hoceïma', '2023-01-22'], ['2022-10-16', 'Casablanca-Settat', '2023-01-22']];
   const postponed = (r) => r.kind === 'concours' && r.corps === 'Médical' && POSTPONED.some((x) => x[0] === r.session && (x[1] === r.region || r.region === NO_REGION));
+  /**
+   * Reportés par un second avis qui ne fixe aucune date. Rien ne prouve que ces postes ont été rouverts plus tard : ils restent comptés l'année annoncée, et on le dit.
+   */
+  const UNDATED = [['2024-10-27', "Laâyoune-Sakia El Hamra", 'adjoint technique 2eme grade']];
+  const undated = (r) => r.kind === 'concours' && UNDATED.some((x) => x[0] === r.session && x[1] === r.region && x[2] === gradeId(r.gradeKey));
   const EAP_SHARES = ['ministère', 'GST Rabat', 'GST Fès', 'GST Laâyoune', 'GST Souss-Massa', 'GST Casablanca'];
   const EAP_NOTICES = [
     ['2027-01-10', 'medecin-exceptionnel', 645, '2027-01-05', [350, 70, 80, 30, 50, 65]],
@@ -244,6 +249,15 @@ const Core = (() => {
       ['eap', 'Paramédical', 'Rééducateur', 'grade principal', '2026-12-20 2026-12-15 84 461 - - -, 2025-12-14 2025-12-09 78 437 78 - -, 2024-12-22 2024-12-16 92 570 92 - -, 2023-12-31 2023-12-25 85 550 85 - -, 2022-11-13 2022-11-07 22 127 22 - -, 2021-12-12 2021-12-06 27 170 27 - -, 2020-12-27 2020-12-23 25 146 25 - -, 2019-12-29 2019-12-24 17 119 17 - -'],
       ['eap', 'Paramédical', 'Sage-femme', 'grade principal', '2026-12-20 2026-12-15 261 1413 - - -, 2025-12-14 2025-12-09 278 1560 278 - -, 2024-12-22 2024-12-16 316 1948 316 - -, 2023-12-31 2023-12-25 343 2188 343 - -, 2022-11-13 2022-11-07 105 619 105 - -, 2021-12-12 2021-12-06 126 813 126 - -, 2020-12-27 2020-12-23 137 864 137 - -, 2019-12-29 2019-12-24 110 780 110 - -'],
       ['eap', 'Paramédical', 'Technicien de santé', 'grade principal', '2026-12-20 2026-12-15 177 1021 - - -, 2025-12-14 2025-12-09 201 1211 201 - -, 2024-12-22 2024-12-16 231 1458 231 - -, 2023-12-31 2023-12-25 194 1240 194 - -, 2022-11-13 2022-11-07 66 337 66 - -, 2021-12-12 2021-12-06 76 457 76 - -, 2020-12-27 2020-12-23 84 444 84 - -, 2019-12-29 2019-12-24 72 487 72 - -'],
+      ['concours', 'Administratif et technique', 'Professeurs assistants', '', '2025-11-14 2025-10-27 200 - - C -, 2024-10-25 2024-10-21 20 - 18 C -, 2024-02-26 - 200 - - C -, 2023-09-20 2023-09-13 200 - - C -, 2023-03-20 2023-03-13 150 - - C -, 2022-09-01 2022-08-19 20 - 20 C -, 2022-04-25 2022-04-11 10 - - C -'],
+      ['concours', 'Administratif et technique', 'Administrateur', '2ème grade', '2027-01-17 2026-12-31 100 - - C -, 2026-07-05 2026-06-23 60 2765 - C -, 2025-10-26 2025-10-20 4 118 4 4 -, 2025-10-26 2025-10-13 25 458 25 7 -, 2025-09-28 2025-09-15 100 5931 100 C -, 2024-11-03 2024-10-29 15 844 15 2 -, 2024-09-29 2024-09-16 192 - 192 C -, 2024-05-05 2024-03-29 8 - 8 9 -, 2024-02-04 2023-12-28 7 500 7 8 -, 2024-02-04 2023-12-27 300 - - C -, 2023-12-17 2023-12-04 3 85 3 4 -, 2023-11-26 2023-11-10 21 - 21 7 -, 2023-11-12 2023-11-03 3 6 3 10 -, 2023-10-29 2023-10-13 14 515 14 0 -, 2023-07-23 2023-06-29 10 1433 10 6 -, 2023-07-16 2023-07-01 4 90 4 7 -, 2023-07-09 2023-06-30 100 8501 100 C -, 2023-03-26 2023-03-15 30 - 30 C -, 2023-03-26 2023-03-10 25 1210 25 6 -, 2023-02-12 2022-12-31 8 423 8 5 -, 2023-01-22 2023-01-03 11 622 11 4 -, 2023-01-15 2022-12-30 20 - 20 C -, 2022-12-25 2022-12-22 14 316 14 2 -, 2022-12-18 2022-12-09 12 304 12 0 -, 2022-12-11 2022-11-28 30 511 30 7 -, 2022-12-11 2022-11-24 2 14 2 10 -, 2022-09-04 2022-08-05 40 - 40 C -'],
+      ['concours', 'Administratif et technique', 'Technicien', '3ème grade', '2027-03-07 2027-02-19 120 - - C -, 2026-07-19 2026-07-14 60 4065 60 C -, 2026-01-25 2026-01-12 6 158 6 7 -, 2025-11-30 2025-10-31 20 416 14 7 -, 2025-10-26 2025-10-20 5 321 5 4 -, 2025-10-26 2025-10-15 15 1458 15 2 -, 2025-10-26 2025-10-13 15 - 15 1 -, 2025-09-14 2025-08-27 100 24024 100 C -, 2024-11-10 2024-10-28 230 - 230 C -, 2024-02-25 2024-02-19 8 - 8 11 -, 2024-02-25 2024-02-14 21 - 21 9 -, 2024-01-28 2023-12-25 7 282 7 5 -, 2024-01-21 2024-01-15 12 441 12 8 -, 2024-01-21 2024-01-03 100 17587 100 C -, 2023-12-24 2023-12-11 6 112 6 0 -, 2023-11-19 2023-11-05 10 762 10 7 -, 2023-10-29 2023-08-18 10 1075 10 4 -, 2023-10-15 2023-08-27 100 - 100 C -, 2023-09-10 2023-08-27 20 690 14 0 -, 2023-07-16 2023-06-29 30 3279 30 6 -, 2023-06-11 2023-06-05 16 601 16 2 -, 2023-04-02 2023-03-22 80 - 80 C -, 2023-04-02 2023-03-10 20 1997 20 6 -, 2023-03-12 2023-03-08 2 55 2 7 -, 2023-02-19 2022-12-31 8 177 8 5 -, 2023-01-29 2023-01-11 10 - 10 C -, 2023-01-22 2023-01-09 10 490 10 11 -, 2022-12-18 2022-12-14 16 867 16 2 -, 2022-12-18 2022-12-09 20 603 20 0 -, 2022-12-18 2022-11-21 35 2228 33 7 -, 2022-12-11 2022-11-29 15 1647 15 4 -, 2022-11-27 2022-11-11 10 - 10 C -, 2022-09-18 2022-08-19 70 - 70 C -'],
+      ['concours', 'Administratif et technique', 'Technicien', '4ème grade', '2027-03-28 2027-03-12 70 - - C -, 2027-02-14 2027-01-28 120 - - C -, 2026-07-19 2026-07-14 20 2711 20 C -, 2026-07-05 2026-06-23 100 178 100 C -, 2026-06-21 2026-06-05 200 314 200 C -, 2026-03-15 2026-03-04 30 92 30 3 -, 2026-02-15 2026-02-12 35 274 35 2 -, 2026-02-01 2026-01-13 36 222 36 1 -, 2026-01-25 2026-01-12 1 2 1 7 -, 2026-01-18 2026-01-12 30 72 30 5 -, 2025-11-30 2025-10-31 30 575 29 7 -, 2025-11-16 2025-11-12 5 - 5 1 -, 2025-10-26 2025-10-20 5 236 5 4 -, 2025-10-26 2025-10-15 5 231 5 2 -, 2025-10-26 2025-10-13 15 - 10 1 -, 2025-09-07 2025-08-22 6 79 - 9 -, 2025-09-07 2025-08-19 10 79 10 6 -, 2025-09-07 2025-08-15 15 111 15 7 -, 2025-09-07 2025-08-15 10 102 10 3 -, 2025-09-07 2025-08-15 10 101 10 8 -, 2025-09-07 2025-08-13 10 103 10 4 -, 2025-09-07 2025-08-11 5 57 5 1 -, 2025-07-20 2025-07-09 45 234 45 C -, 2025-02-16 2025-02-09 8 131 8 3 -, 2025-02-16 2025-02-07 8 138 8 8 -, 2025-02-16 2025-02-07 5 142 5 9 -, 2025-02-16 2025-02-07 5 139 5 7 -, 2025-02-16 2025-02-07 5 130 5 4 -, 2025-02-16 2025-02-07 5 123 5 6 -, 2025-02-16 2025-02-07 22 196 22 0 -, 2025-02-16 2025-02-04 5 99 5 2 -, 2025-02-16 2025-02-04 20 173 20 1 -, 2024-11-24 2024-11-10 180 - - C -, 2024-02-25 2024-02-14 10 446 10 9 -, 2024-01-28 2023-12-25 7 34 7 5 -, 2024-01-21 2024-01-15 9 127 9 8 -, 2023-12-31 2023-12-25 20 143 20 5 -, 2023-12-31 2023-12-15 6 - 6 10 -, 2023-12-24 2023-12-11 10 124 10 0 -, 2023-12-17 2023-12-07 2 54 2 2 -, 2023-12-17 2023-12-04 10 137 10 4 -, 2023-12-17 2023-11-24 15 344 15 7 -, 2023-12-03 2023-11-23 4 67 4 9 -, 2023-10-29 2023-09-03 100 - 100 C -, 2023-10-15 2023-08-18 4 143 4 4 -, 2023-09-10 2023-09-03 20 232 20 0 -, 2023-07-09 2023-06-23 10 1165 10 6 -, 2023-04-30 2023-04-19 6 27 6 4 -, 2023-04-30 2023-04-19 3 27 3 0 -, 2023-04-09 2023-03-29 50 - - C -, 2023-02-26 2023-02-13 5 66 5 10 -, 2023-02-26 2023-02-13 23 626 23 3 -, 2023-02-19 2022-12-31 8 528 8 5 -, 2023-02-05 2023-01-26 15 62 9 4 -, 2023-02-05 2023-01-24 15 61 12 0 -, 2023-02-05 2023-01-16 11 31 11 2 -, 2023-02-05 2023-01-13 25 60 24 5 -, 2023-02-05 2023-01-09 8 72 8 7 -, 2023-01-22 2023-01-09 4 42 4 11 -, 2022-12-18 2022-12-14 10 767 10 2 -, 2022-12-18 2022-12-09 20 374 20 0 -, 2022-12-11 2022-11-29 9 412 9 4 -, 2022-12-11 2022-11-28 15 549 15 7 -, 2022-09-25 2022-08-26 39 - 39 C -'],
+      ['concours', 'Administratif et technique', 'Administrateur', '3ème grade', '2027-01-31 2027-01-13 70 - - C -, 2025-12-07 2025-11-21 10 506 10 C -, 2024-10-13 2024-09-30 160 - 160 C -, 2024-05-05 2024-03-29 20 3617 20 9 -, 2024-03-03 2024-02-28 9 4059 9 2 -, 2024-02-18 2023-12-28 3 1383 3 8 -, 2024-02-11 2023-11-28 60 - 60 6 -, 2024-01-28 2023-12-15 100 - 100 C -, 2023-12-24 2023-12-21 6 295 6 2 -, 2023-12-10 2023-11-10 25 - 25 7 -, 2023-07-29 2023-06-29 30 7460 30 6 -, 2023-07-23 2023-07-14 5 913 5 0 -, 2023-07-23 2023-07-14 150 - 150 C -, 2023-03-19 2023-03-10 20 3710 20 6 -, 2023-03-19 2023-03-09 70 - 70 C -, 2023-02-12 2023-01-15 6 1997 6 3 -, 2023-02-12 2022-12-31 4 1182 4 5 -, 2023-01-22 2023-01-03 4 306 4 4 -, 2023-01-08 2022-12-28 8 - 8 0 -, 2023-01-08 2022-12-27 30 - 30 C -, 2023-01-08 2022-12-22 5 661 5 10 -, 2023-01-08 2022-12-22 10 1980 10 2 -, 2022-11-20 2022-11-15 5 57 5 7 -'],
+      ['concours', 'Administratif et technique', 'Architecte', '1er grade', '2025-10-12 2025-10-02 2 28 2 7 -, 2024-10-27 2024-10-14 6 107 6 C -, 2024-02-25 2024-02-19 1 - 0 11 -, 2024-01-07 2024-01-02 2 - 2 7 -, 2023-12-17 2023-12-14 2 26 2 2 -, 2023-11-26 2023-11-16 2 12 2 8 -, 2023-11-12 2023-11-03 1 13 1 0 -, 2023-10-22 2023-10-11 2 3 0 9 -, 2023-10-08 2023-09-29 1 - 0 10 -, 2023-06-11 2023-06-05 1 6 0 2 -, 2023-04-16 2023-04-13 1 2 0 11 -, 2023-01-22 2023-01-09 1 8 0 11 -, 2022-11-20 2022-11-15 1 3 1 7 -'],
+      ['concours', 'Administratif et technique', "Ingénieur d'État", '1er grade', '2027-01-10 2026-12-28 20 - - C -, 2025-10-19 2025-10-14 2 - 2 1 -, 2025-07-27 2025-07-15 10 554 10 C -, 2025-02-02 2025-01-24 4 133 4 7 -, 2024-10-27 2024-10-14 25 698 25 C -, 2024-06-02 2024-05-28 10 241 10 C -, 2024-05-12 2024-05-10 1 21 1 4 -, 2024-03-10 2024-03-07 1 2 1 4 -, 2024-02-25 2024-02-19 2 - 2 11 -, 2024-01-07 2024-01-02 3 - 0 7 -, 2023-12-17 2023-12-14 2 82 2 2 -, 2023-12-17 2023-12-04 1 10 0 4 -, 2023-11-26 2023-11-16 2 46 2 8 -, 2023-11-12 2023-11-03 2 133 2 0 -, 2023-10-08 2023-09-29 1 - 1 10 -, 2023-06-18 2023-06-15 3 13 - 7 -, 2023-04-16 2023-04-12 1 33 1 0 -, 2023-01-29 2023-01-11 5 83 5 C -, 2023-01-22 2022-12-31 2 31 2 5 -, 2022-12-25 2022-12-22 3 37 3 2 -, 2022-12-04 2022-11-29 1 35 1 4 -, 2022-11-20 2022-11-15 6 174 6 7 -'],
+      ['concours', 'Administratif et technique', 'Adjoint technique', '3ème grade', '2023-04-16 2023-04-12 4 24 4 0 -, 2023-02-26 2023-02-13 85 1147 85 3 -, 2023-02-26 2023-02-13 37 422 37 10 -, 2023-02-05 2023-01-26 78 613 78 4 -, 2023-02-05 2023-01-24 96 600 92 0 -, 2023-02-05 2023-01-13 80 596 80 5 -, 2023-02-05 2023-01-09 15 53 15 7 -, 2023-01-22 2023-01-09 19 354 19 11 -, 2023-01-15 2022-12-30 5 - 5 C -, 2022-12-18 2022-12-14 18 79 18 2 -, 2022-12-04 2022-11-29 5 98 5 4 -'],
+      ['concours', 'Administratif et technique', 'Adjoint technique', '2ème grade', '2027-02-14 2027-01-28 160 - - C -, 2026-06-21 2026-06-15 400 6068 400 C -, 2026-05-10 2026-04-29 15 342 15 7 -, 2026-03-29 2026-03-23 10 201 10 1 -, 2026-03-15 2026-03-09 7 58 7 1 -, 2026-03-08 2026-02-26 45 1730 45 3 -, 2026-02-15 2026-02-12 42 1910 42 2 -, 2026-01-18 2026-01-14 20 801 13 1 -, 2026-01-18 2025-12-31 20 149 20 7 -, 2025-11-16 2025-11-05 15 1023 15 4 -, 2025-10-26 2025-10-20 7 48 7 4 -, 2025-09-21 2025-09-12 50 1845 - C -, 2025-09-07 2025-08-22 20 592 19 9 -, 2025-09-07 2025-08-19 25 700 25 6 -, 2025-09-07 2025-08-15 50 808 49 5 -, 2025-09-07 2025-08-15 50 1481 50 7 -, 2025-09-07 2025-08-15 40 801 40 8 -, 2025-09-07 2025-08-15 30 825 30 3 -, 2025-09-07 2025-08-15 20 619 20 2 -, 2025-09-07 2025-08-15 18 - 8 11 -, 2025-09-07 2025-08-13 20 867 20 4 -, 2025-09-07 2025-08-13 12 37 10 10 -, 2025-09-07 2025-08-11 10 397 10 1 -, 2025-07-27 2025-07-15 35 3158 35 C -, 2025-02-16 2025-02-10 6 - 6 11 -, 2025-02-16 2025-02-09 40 1237 40 3 -, 2025-02-16 2025-02-07 60 1098 60 5 -, 2025-02-16 2025-02-07 40 983 40 8 -, 2025-02-16 2025-02-07 30 1513 30 4 -, 2025-02-16 2025-02-07 30 1229 30 0 -, 2025-02-16 2025-02-07 30 1214 30 6 -, 2025-02-16 2025-02-07 20 912 20 9 -, 2025-02-16 2025-02-04 25 1221 25 1 -, 2025-02-16 2025-02-04 15 1083 15 2 -, 2024-12-08 2024-11-25 55 - 55 C -, 2024-10-27 2024-10-18 20 767 20 7 -, 2024-09-29 2024-08-30 20 766 20 7 -, 2024-03-10 2024-03-04 10 507 10 3 -, 2024-02-25 2024-02-19 2 - 2 11 -, 2023-12-31 2023-12-25 40 701 40 5 -, 2023-12-24 2023-12-18 30 368 30 8 -, 2023-12-24 2023-12-11 30 341 30 0 -, 2023-12-24 2023-12-08 20 678 20 3 -, 2023-12-24 2023-12-08 100 - 100 C -, 2023-12-17 2023-12-07 25 511 25 2 -, 2023-12-17 2023-12-04 119 1258 119 4 -, 2023-12-03 2023-11-23 13 279 13 9 -, 2023-11-26 2023-11-16 2 38 2 8 -, 2023-11-12 2023-11-03 14 256 14 10 -, 2023-11-05 2023-10-25 20 479 20 7 -, 2023-10-15 2023-08-24 15 223 15 4 -, 2023-10-08 2023-09-08 8 52 8 0 -, 2023-07-16 2023-07-01 20 334 20 7 -, 2023-06-18 2023-06-14 5 32 5 7 -, 2023-06-11 2023-06-06 49 701 49 4 -, 2023-04-16 2023-04-05 50 - 50 C -, 2023-02-05 2023-01-16 30 448 30 2 -, 2023-02-05 2023-01-09 55 572 55 7 -, 2023-01-22 2022-12-31 7 63 6 5 -'],
     ],
     // Affiché par le site ce jour-là : épreuve, publication, postes, région.
     shown: [
@@ -290,6 +304,38 @@ const Core = (() => {
       ['eap', 'Paramédical', 'Infirmier auxiliare de deuxieme grade', '2023-11-12 2023-10-18 1 -, 2022-11-20 2022-10-27 1 -, 2021-11-28 2021-11-04 1 -, 2020-12-06 2020-11-13 1 -, 2019-12-08 2019-11-15 2 -'],
       ['eap', 'Paramédical', 'Infirmier(e) et technicien(e) de santé 1er grade', '2021-12-12 2021-11-19 1 -, 2020-12-27 2020-12-07 2 -, 2019-12-29 2019-12-09 5 -'],
     ],
+    // Avancements au choix : année, retenus au quota, hors quota, proposables, « p » si la liste est provisoire.
+    steps: [
+      ['Assistant médical', 'grade principal', '2021 - - 144 p, 2020 - - 79 -, 2017 23 1 - -'],
+      ['Assistant médico-social', 'grade exceptionnel', '2023 - - 24 p, 2022 4 - 12 -, 2021 1 - - -, 2020 1 - - -, 2019 2 - - -, 2018 3 - 1 -, 2017 1 1 - -'],
+      ['Infirmier auxiliaire', '2ème grade', '2021 1 - 1 -, 2020 1 - 3 -, 2019 1 9 - -, 2018 3 - - -, 2017 3 6 - -'],
+      ["Infirmier diplômé d'État", '1er grade', '2017 171 50 - -'],
+      ["Infirmier diplômé d'État", 'grade principal', '2017 41 20 - -'],
+      ['Infirmier', 'grade exceptionnel', '2023 - - 693 p, 2022 108 60 388 -, 2021 83 16 - -, 2020 132 - - -, 2019 200 - - -, 2018 245 - 463 -, 2017 274 714 - -'],
+      ['Rééducateur', 'grade exceptionnel', '2023 - - 61 p, 2022 12 - 35 -, 2021 10 - - -, 2020 15 - - -, 2019 21 - - -, 2018 19 - 27 -, 2017 21 27 - -'],
+      ['Sage-femme', 'grade exceptionnel', '2023 - - 361 p, 2022 57 - 172 -, 2021 39 - - -, 2020 59 - - -, 2019 87 - - -, 2018 80 - 131 -, 2017 79 80 - -'],
+      ['Technicien de santé', 'grade exceptionnel', '2023 - - 239 p, 2022 37 10 121 -, 2021 36 - - -, 2020 54 - - -, 2019 80 - - -, 2018 86 - 187 -, 2017 96 269 - -'],
+      ['Assistant médico-social', 'grade principal', '2025 - - 38 p, 2024 5 - 25 -, 2023 6 - 26 -, 2022 6 - - -, 2021 6 - - -, 2020 5 3 16 -, 2019 4 2 16 -, 2018 5 3 16 -'],
+      ['Infirmier auxiliaire', '1er grade', '2025 - - 57 p, 2021 11 - 54 -, 2020 9 5 51 -, 2019 8 48 - -, 2018 21 - - -'],
+      ['Infirmier auxiliaire', 'grade exceptionnel', '2025 - - 293 p, 2021 17 - 87 -, 2020 19 - 97 -, 2019 19 18 - -, 2018 16 - - -'],
+      ['Infirmier auxiliaire', 'grade principal', '2025 - - 385 p, 2021 59 - 296 -, 2020 53 - 266 -, 2019 47 - - -, 2018 31 - - -'],
+      ['Infirmier', 'grade principal', '2025 - - 1581 p, 2024 143 14 664 -, 2023 165 134 887 -, 2022 193 - - -, 2021 194 - - -, 2020 193 - 621 -, 2019 213 38 435 -, 2018 171 261 461 -'],
+      ['Rééducateur', 'grade principal', '2025 - - 109 p, 2024 15 - 70 -, 2023 17 - 79 -, 2022 16 3 - -, 2021 14 - - -, 2020 12 9 45 -, 2019 12 1 43 -, 2018 16 16 43 -'],
+      ['Sage-femme', 'grade principal', '2025 - - 579 p, 2024 79 - 361 -, 2023 95 - 430 -, 2022 95 10 - -, 2021 90 - - -, 2020 86 - 305 -, 2019 78 - 311 -, 2018 90 80 209 -'],
+      ['Technicien de santé', 'grade principal', '2025 - - 275 p, 2024 35 1 163 -, 2023 45 13 216 -, 2022 54 27 - -, 2021 56 2 - -, 2020 57 - 192 -, 2019 60 14 153 -, 2018 61 87 132 -'],
+      ['Architecte', 'grade principal', '2022 - - 2 p'],
+      ['Rédacteur', '1er grade', '2023 1 - - -'],
+      ['Adjoint administratif', '1er grade', '2025 - - 49 p, 2024 - - 89 -'],
+      ['Adjoint technique', '1er grade', '2025 - - 670 p, 2024 - - 970 -'],
+      ['Adjoint technique', 'grade principal', '2025 - - 22 p, 2024 - - 29 -'],
+      ['Administrateur', '1er grade', '2025 - - 584 p, 2024 220 - 611 -'],
+      ['Administrateur', '2ème grade', '2025 - - 11 p, 2024 4 81 98 -'],
+      ['Technicien', '1er grade', '2025 - - 90 p, 2024 17 - 76 -'],
+      ['Technicien', '2ème grade', '2025 - - 183 p, 2024 45 - 205 -'],
+      ['Technicien', '3ème grade', '2025 - - 58 p, 2024 13 - 59 -'],
+      ["Ingénieur d'État", 'grade principal', '2025 - - 42 p'],
+      ['Ingénieur en chef', '1er grade', '2025 - - 47 p'],
+    ],
   };
   /* <<< instantané */
   /** Lignes d'une table de l'instantané. « - » = inconnu, donc null, jamais 0. */
@@ -322,12 +368,29 @@ const Core = (() => {
   const [EXAMS, CONTESTS] = ['eap', 'concours'].map((k) => FACTS.filter((x) => x.kind === k));
   /** Ce que le site affichait le jour de l'instantané. */
   const SHOWN = records(SNAPSHOT.shown, ['session', 'publication', 'posts', 'place']);
+  /**
+   * Avancements au choix comptés dans les listes officielles, par grade d'accès. `promoted` : retenus, quota et hors quota ; `waiting` : proposables ; null : non publié.
+   * Les cinq métiers infirmiers n'ont qu'une échelle : une seule ligne, comme pour les examens.
+   */
+  const STEPS = [...(SNAPSHOT.steps || []).reduce((m, [job, grade, cells]) => {
+    const { key, label } = classify(`${SPLIT.test(job) ? JOINED : job} ${grade}`);
+    const g = m.get(key) || { kind: 'avancement', gradeKey: key, gradeLabel: label, title: '', years: new Map() };
+    for (const line of cells.split(', ')) {
+      const [year, quota, extra, waiting, draft] = line.split(' ').map((v) => (v === '-' ? null : +v || v));
+      const promoted = quota === null && extra === null ? null : (quota || 0) + (extra || 0);
+      const old = g.years.get(year);
+      const plus = (a, b) => (a === null || b === null ? null : a + b); // un total est inconnu si l'un des nombres l'est
+      g.years.set(year, old ? { promoted: plus(old.promoted, promoted), waiting: plus(old.waiting, waiting), draft: old.draft || !!draft } : { promoted, waiting, draft: !!draft });
+    }
+    return m.set(key, g);
+  }, new Map()).values()];
   /** Regroupe les variantes d'écriture d'un même grade. */
   function classify(rawGrade, rawSpec) {
     // « (N.S) » distingue deux écritures du même grade : on l'ignore. Les libellés tout en capitales sont adoucis.
     let label = clean(clean([rawGrade, rawSpec].filter(Boolean).join(' – ')).replace(/\(\s*N\.?\s*S\.?\s*\)/gi, ' '));
     if (label.length > 6 && label === label.toUpperCase()) label = label[0] + label.slice(1).toLowerCase();
-    label = label.replace(/\b(\d)\s?[eè]me\b/gi, '$1e').replace(/\b1\s?er\b/gi, '1er').replace(/\bgrade\b/gi, 'grade');
+    // « Administrateur 2e grade Total » : le site laisse parfois le mot de sa ligne d'addition.
+    label = label.replace(/\s+total$/i, '').replace(/\b(\d)\s?[eè]me\b/gi, '$1e').replace(/\b1\s?er\b/gi, '1er').replace(/\bgrade\b/gi, 'grade');
     const s = norm(label)
       .replace(/\b(premiere?|1\s?ere?)\b/g, '1er')
       .replace(/\b(deuxieme|seconde?|2\s?(eme|e|nd))\b/g, '2eme')
@@ -859,9 +922,11 @@ const Core = (() => {
    *  2. l'instantané (SHOWN) : les épreuves passées que le site ne montre plus ;
    *  3. les avis relus (FACTS) : leurs postes l'emportent, et ils ajoutent les épreuves que le site n'annonce pas.
    * `keep(ligne)` dit quelles lignes peuvent être ajoutées (page d'une seule région ou d'un seul corps) ; null : corriger sans rien ajouter.
-   * Chaque ligne reçoit `source` ('notice' ou 'site'), `fact` (l'avis relu), `sitePosts` (ce que le site affiche, si différent) et `added` ('snapshot' ou 'notice').
+   * Épreuve finie : ses postes ne baissent plus. Si le site efface ou diminue un nombre après coup, le plus grand connu reste ; seul un avis relu peut le corriger.
+   * `kept` : épreuves finies lues auparavant par ce navigateur (`remember`), absentes de l'instantané.
+   * Chaque ligne reçoit `source` ('notice' ou 'site'), `fact` (l'avis relu), `sitePosts` (ce que le site affiche, si différent) et `added` ('snapshot', 'notice' ou 'memory').
    */
-  function merge(live, keep = () => true, { shown = SHOWN, facts = FACTS, read = SNAPSHOT.read } = {}) {
+  function merge(live, keep = () => true, { shown = SHOWN, facts = FACTS, read = SNAPSHOT.read, kept = [] } = {}) {
     if (!live.length) return [];
     const kinds = new Set(live.map((r) => r.kind));
     const vague = (r) => r.kind === 'concours' && (r.region === NO_REGION || r.region === CENTRAL); // une page nationale ne dit pas la région
@@ -871,12 +936,15 @@ const Core = (() => {
     const same = (a, b) => a.region === b.region || (vague(a) && vague(b));
     const index = (list, key = exam) => { const m = new Map(); for (const r of list) m.set(key(r), [...(m.get(key(r)) || []), r]); return m; };
     // À venir le jour du relevé : l'épreuve a pu être reportée ou annulée. Seul le site dit si elle a toujours lieu.
-    const old = (r) => keep && kinds.has(r.kind) && r.session <= read && keep(r);
+    const memory = new Set(missing(kept, [...shown, ...facts]));
+    const over = (r) => r.session <= read || memory.has(r);
+    const old = (r) => keep && kinds.has(r.kind) && over(r) && keep(r);
+    const fixed = new Set(); // lignes d'épreuves finies, déjà connues
     const out = live.map((r) => ({ ...r, source: 'site' }));
 
     let byExam = index(out);
     const taken = new Set();
-    const olds = shown.filter((a) => kinds.has(a.kind));
+    const olds = [...shown, ...memory].filter((a) => kinds.has(a.kind));
     const byDay = index(out, day);
     // Du plus sûr au moins sûr : même région et mêmes postes ; même région ; région non précisée d'un côté mais mêmes postes ;
     // enfin même jour, même région et mêmes postes sous un grade écrit autrement (jamais pour médecin, pharmacien ou dentiste, toujours reconnus).
@@ -888,11 +956,12 @@ const Core = (() => {
         if (!r) continue;
         taken.add(a).add(r);
         r.before = a.posts;
+        if (over(a)) fixed.add(r);
         r.sameAs = a.gradeKey; // écrit autrement, il doit encore retrouver son avis
         if (!r.publication) r.publication = a.publication;
       }
     }
-    for (const a of olds) if (!taken.has(a) && old(a)) out.push({ ...a, page: '', href: null, processed: true, source: 'site', added: 'snapshot', before: a.posts });
+    for (const a of olds) if (!taken.has(a) && old(a)) out.push({ ...a, page: '', href: null, processed: true, source: 'site', added: memory.has(a) ? 'memory' : 'snapshot', before: a.posts });
 
     byExam = index(out);
     const factsOf = index(facts);
@@ -915,7 +984,8 @@ const Core = (() => {
       if (vague(own[0]) && !vague(f)) Object.assign(own[0], { region: f.region, origin: f.origin });
       const site = own.every((r) => r.posts === null) ? null : sum(own.map((r) => r.posts || 0));
       const before = own.every((r) => r.before === undefined || r.before === null) ? null : sum(own.map((r) => r.before || 0));
-      if (site !== null && before !== null && site !== before && site !== f.posts) continue; // le site a changé depuis la relecture : son nombre est plus récent que l'avis
+      // Le site a changé depuis la relecture : son nombre est plus récent que l'avis. Sauf s'il a baissé alors que l'épreuve est finie.
+      if (site !== null && before !== null && site !== before && site !== f.posts && !(own.every((r) => fixed.has(r)) && site < f.posts)) continue;
       if (site !== f.posts) { // les lignes d'une épreuve partagée n'en font plus qu'une, au nombre de l'avis
         own[0].sitePosts = site;
         own[0].posts = f.posts;
@@ -923,8 +993,35 @@ const Core = (() => {
       }
       own.forEach((r) => { r.source = 'notice'; });
     }
+    for (const r of fixed) if (r.source === 'site' && r.before !== null && (r.posts === null || r.posts < r.before)) Object.assign(r, { sitePosts: r.posts, posts: r.before });
     return out.filter((r) => !drop.has(r));
   }
+  const placeOf = (r) => `${r.kind}|${r.session}|${gradeId(r.gradeKey)}|${r.region}`;
+  /** Lignes gardées que `known` ne contient pas : une nouvelle version de l'instantané remplace la mémoire du navigateur. */
+  function missing(kept, known) {
+    if (!kept.length) return [];
+    const at = new Set(known.map(placeOf));
+    const loose = new Set(known.filter((r) => r.region === NO_REGION).map((r) => `${placeOf(r)}|${r.posts}`));
+    return kept.filter((r) => !at.has(placeOf(r)) && !loose.has(`${placeOf({ ...r, region: NO_REGION })}|${r.posts}`));
+  }
+  const SETTLED = 30; // jours après l'épreuve : avant, le site peut encore en changer la date
+  /**
+   * Mémoire du navigateur : les épreuves finies que l'instantané n'a pas. Elle ne fait que grandir, et ne garde ni lien ni titre.
+   * `live` : lignes lues sur le site. Une ligne sans région n'est pas gardée : elle doublerait celle de la page régionale.
+   */
+  function remember(kept, live, today) {
+    const fresh = live.filter((r) => r.session && r.posts && r.gradeLabel && r.region !== NO_REGION && !(r.region === CENTRAL && !r.origin) && daysBetween(r.session, today) >= SETTLED);
+    if (!fresh.length) return kept;
+    const news = merge(fresh, null).filter((r) => r.before === undefined && !r.fact && !(SNAPSHOT.whole[`${r.kind}|${r.corps}`] && r.session <= SNAPSHOT.read))
+      .map((r) => ({ kind: r.kind, corps: r.corps, session: r.session, publication: r.publication, posts: r.posts, region: r.region, origin: r.origin, title: '', gradeKey: r.gradeKey, gradeLabel: r.gradeLabel }));
+    const group = (list) => list.reduce((m, r) => m.set(placeOf(r), [...(m.get(placeOf(r)) || []), r]), new Map());
+    const out = group(kept);
+    for (const [k, l] of group(news)) if (sum(l.map((r) => r.posts)) > sum((out.get(k) || []).map((r) => r.posts))) out.set(k, l);
+    return [...out.values()].flat();
+  }
+  /** Mémoire relue du navigateur : une ligne abîmée est ignorée, et le grade est reconnu avec les règles d'aujourd'hui. */
+  const revive = (list) => (Array.isArray(list) ? list : []).filter((r) => r && /^(eap|concours)$/.test(r.kind) && /^\d{4}-\d\d-\d\d$/.test(r.session) && r.posts > 0 && typeof r.gradeLabel === 'string' && typeof r.region === 'string')
+    .map((r) => { const { key, label } = classify(r.gradeLabel); return { ...r, gradeKey: key, gradeLabel: label }; });
   /** Tableaux coupés dont l'instantané contient tout le début : l'historique n'y manque plus. */
   function openCuts(cuts, live) {
     return new Set([...cuts].filter((unit) => {
@@ -936,8 +1033,8 @@ const Core = (() => {
   /** D'où viennent les postes d'une liste de lignes. `fixed` : le site et l'avis diffèrent, l'avis est retenu. */
   function sources(rows) {
     const of = (f) => { const l = rows.filter(f); return { count: l.length, posts: sum(l.map((r) => r.posts || 0)) }; };
-    return { notice: of((r) => r.source === 'notice'), site: of((r) => r.source !== 'notice'), snapshot: of((r) => r.added === 'snapshot'), unlisted: of((r) => r.added === 'notice'),
-      fixed: rows.filter((r) => r.sitePosts !== undefined && r.sitePosts !== null) };
+    return { notice: of((r) => r.source === 'notice'), site: of((r) => r.source !== 'notice'), snapshot: of((r) => r.added === 'snapshot'), unlisted: of((r) => r.added === 'notice'), memory: of((r) => r.added === 'memory'),
+      fixed: rows.filter((r) => r.source === 'notice' && r.sitePosts !== undefined && r.sitePosts !== null) };
   }
   const yearOf = (r) => +((r.kind === 'eap' && r.publication) || r.session || r.publication).slice(0, 4);
   const sum = (a) => a.reduce((x, y) => x + y, 0);
@@ -1112,11 +1209,11 @@ const Core = (() => {
     const head = ['Session', 'Publication', 'Grade', 'Région', 'Postes', 'Statut', 'Avis', 'Titre', 'Organisateur', 'Date limite', 'Source', 'Postes sur le site'];
     const body = rows.map((r) => [r.session, r.publication, r.gradeLabel, r.region, r.posts,
       STATUS[statusOf(r, today)].label, r.href, r.title, { central: CENTRAL, regional: 'Direction régionale' }[r.origin], closingOf(r)?.date,
-      postponed(r) ? 'Reporté à 2023, non compté ici' : r.source && `${r.source === 'notice' ? 'Avis vérifié' : 'Site seul'}${r.added === 'snapshot' ? ` (relevé du ${SNAPSHOT.read})` : r.added ? ' (non annoncé sur les pages lues)' : ''}`, r.sitePosts]);
+      postponed(r) ? 'Reporté à 2023, non compté ici' : undated(r) ? 'Reporté sans nouvelle date, compté ici' : r.source && `${r.source === 'notice' ? 'Avis vérifié' : 'Site seul'}${r.added === 'snapshot' ? ` (relevé du ${SNAPSHOT.read})` : r.added === 'memory' ? ' (lu auparavant)' : r.added ? ' (non annoncé sur les pages lues)' : ''}`, r.sitePosts]);
     return '\ufeff' + [head, ...body].map((l) => l.map(esc).join(';')).join('\r\n');
   }
 
-  return { GAP_MAX, CLOSING, CLOSING_READ, closingOf, EAP_NOTICES, sharesOf, EXAMS, CONTESTS, lastResult, admission, tally, SNAPSHOT, SHOWN, FACTS, merge, openCuts, POSTPONED, postponed, sources, RECENT, PROFILES, NO_CORPS, CENTRAL, LINKS, REGION_NAMES: REGIONS.map((x) => x[0]), ROLE_CORPS, nextScreen, related, fullPage, historyCorps, shortTables, fullYears, yearIsClosed, detailOf, hubLinks, originOf, pageKey, fileName, setOrigins, forRole, LADDERS, ladderOf, stepOf, forGrade, inRegions, trend, yearStats, reliability, profileOf, corpsOf, decode, STATUS, NO_REGION, MONTHS, clean, norm, textOf, parseDate, parsePosts,
+  return { GAP_MAX, CLOSING, CLOSING_READ, closingOf, EAP_NOTICES, sharesOf, EXAMS, CONTESTS, lastResult, admission, tally, SNAPSHOT, SHOWN, FACTS, STEPS, merge, remember, revive, openCuts, POSTPONED, postponed, undated, sources, RECENT, PROFILES, NO_CORPS, CENTRAL, LINKS, REGION_NAMES: REGIONS.map((x) => x[0]), ROLE_CORPS, nextScreen, related, fullPage, historyCorps, shortTables, fullYears, yearIsClosed, detailOf, hubLinks, originOf, pageKey, fileName, setOrigins, forRole, LADDERS, ladderOf, stepOf, forGrade, inRegions, trend, yearStats, reliability, profileOf, corpsOf, decode, STATUS, NO_REGION, MONTHS, clean, norm, textOf, parseDate, parsePosts,
     findRegion, pageRegion, regionFrom, classify, parseDoc, isPaged, dedupe, statusOf, daysBetween, todayMorocco,
     yearOf, report, toCsv, safeUrl };
 })();
@@ -1274,7 +1371,8 @@ function startApp() {
   if (document.getElementById('drh-stats-host') || !document.body || document.contentType !== 'text/html') return;
 
   const HERE = location.href.split(/[?#]/)[0];
-  const VERSION = '3.9.0';
+  const VERSION = '3.11.0';
+  const UPDATE = 'https://raw.githubusercontent.com/achma-learning/drh.sante---userscript/main/drh-concours-stats.user.js'; // comme @downloadURL
   const P = Core.profileOf(HERE); // null hors des rubriques : l'assistant fonctionne quand même, sans rapport
   const T = P && TEXTS[P.id];
   const CACHE = `drh-concours-stats:v3:${P?.id}`;
@@ -1648,14 +1746,26 @@ function startApp() {
    * Une page de région, du niveau central ou d'un seul corps n'est complétée que pour elle-même.
    */
   let merged = { from: null };
+  /** Épreuves finies déjà lues par ce navigateur : le site efface ses anciennes lignes, pas cette mémoire. */
+  const PAST_KEY = 'drh-concours-stats:past:v1';
+  let kept = null;
+  const past = () => { if (!kept) { try { kept = Core.revive(JSON.parse(localStorage.getItem(PAST_KEY))); } catch (_) { kept = []; } } return kept; };
+  function keepPast(rows) {
+    const next = Core.remember(past(), rows.filter((r) => /^(eap|concours)$/.test(r.kind)), today);
+    if (JSON.stringify(next) === JSON.stringify(kept)) return;
+    kept = next;
+    merged = { from: null };
+    try { localStorage.setItem(PAST_KEY, JSON.stringify(kept)); } catch (_) { /* quota : gardé jusqu'à la fermeture de la page */ }
+  }
   function merge() {
     if (merged.from === state.rows && merged.scope === state.scope) return merged.rows;
+    keepPast(state.rows);
     const page = state.scope === 'page' && P;
     const corps = page && Core.historyCorps(HERE);
     const region = page && isConcours && Core.pageRegion(HERE);
     const origin = page && isConcours && Core.originOf(HERE, hub);
     const keep = (r) => (!corps || r.corps === corps) && (region ? r.region === region : !origin || r.origin === origin);
-    merged = { from: state.rows, scope: state.scope, rows: Core.merge(state.rows, keep) };
+    merged = { from: state.rows, scope: state.scope, rows: Core.merge(state.rows, keep, { kept: past() }) };
     return merged.rows;
   }
 
@@ -1691,9 +1801,10 @@ function startApp() {
   /** Ce que l'instantané et les avis changent par rapport à la page du site. */
   function sourceNote(rows) {
     if (!P.posts) return null;
-    const { snapshot, unlisted, fixed } = Core.sources(rows);
+    const { snapshot, unlisted, memory, fixed } = Core.sources(rows);
     const parts = [fixed.length > 0 && `Quand l'avis et le site diffèrent, l'avis est retenu : ${fixed.slice(0, 3).map((r) => `${r.gradeLabel} du ${frDate(r.session)}, ${num(r.posts)} et non ${num(r.sitePosts)}`).join(' ; ')}${fixed.length > 3 ? ` ; et ${fixed.length - 3} autres` : ''}. `,
       snapshot.count > 0 && `${plural(snapshot.count, T.one, T.many)} de plus (${plural(snapshot.posts, 'poste')}) ${snapshot.count > 1 ? 'viennent' : 'vient'} du relevé du ${frDate(Core.SNAPSHOT.read)}, car les pages lues ne ${snapshot.count > 1 ? 'les' : 'le'} montrent pas. `,
+      memory.count > 0 && `${plural(memory.count, T.one, T.many)} (${plural(memory.posts, 'poste')}) déjà lu${memory.count > 1 ? 's' : ''} par ce navigateur, que les pages lues aujourd'hui ne montrent pas. `,
       unlisted.count > 0 && `${plural(unlisted.count, T.one, T.many)} (${plural(unlisted.posts, 'poste')}) ${unlisted.count > 1 ? 'figurent' : 'figure'} seulement dans un avis. `].filter(Boolean);
     return parts.length > 0 && h('p', { class: 'hint' }, parts);
   }
@@ -2023,6 +2134,7 @@ function startApp() {
       const stamp = Date.now();
       now.seen = Object.fromEntries(now.rows.filter(current).map((r) => [itemKey(r), before.seen[itemKey(r)] ?? (before.at && !missed.has(id(r.page)) ? stamp : 0)]));
       Object.assign(now, { at: stamp, failed });
+      keepPast(Core.dedupe(Core.setOrigins(got.map((r) => ({ ...r })), null)));
       try { localStorage.setItem(NOW_KEY, JSON.stringify({ at: now.at, rows: now.rows, past: now.past, failed, seen: now.seen, log: now.log })); } catch (_) { /* quota */ }
     }
     badge();
@@ -2120,17 +2232,47 @@ function startApp() {
     return [
       h('p', null, 'Métier : ', h('strong', null, state.role ? ROLES[state.role][0] : 'tous'), '. Régions : ', h('strong', null, shortRegions()), '.'),
       Core.PROFILES.filter((p) => p.posts).map(statsOf),
+      stepsTable(),
       failed.length > 0 && !now.busy && h('p', { class: 'hint' }, `Pages non lues aujourd'hui, annonces récentes peut-être absentes : ${failed.map((f) => fileOf(f.url)).join(', ')}.`),
-      h('p', { class: 'hint' }, "Les mutations, avancements et postes de responsabilité n'indiquent pas de nombre de postes sur le site."),
+      h('p', { class: 'hint' }, "Les mutations et postes de responsabilité n'indiquent pas de nombre de postes sur le site."),
     ];
+  }
+  /** Avancement au choix : personnes retenues par an et par grade d'accès, comptées dans les listes. National : le choix des régions n'y change rien. */
+  function stepsTable() {
+    const all = Core.STEPS.filter((g) => Core.forRole(g, state.role));
+    const corps = (g) => Core.stepOf(g)?.id || '';
+    const size = (g) => all.filter((x) => corps(x) === corps(g)).reduce((n, x) => n + [...x.years.values()].reduce((t, d) => t + (d.promoted || 0) + (d.waiting || 0), 0), 0);
+    // Le corps du grade choisi, puis les plus grands ; dans un corps, du premier au dernier grade.
+    const list = all.sort((a, b) => (corps(b) === state.mine?.id) - (corps(a) === state.mine?.id) || size(b) - size(a) || corps(a).localeCompare(corps(b)) || (Core.stepOf(a)?.n || 9) - (Core.stepOf(b)?.n || 9));
+    const url = `${pageUrl(Core.PROFILES.find((p) => p.id === 'avancement').now[0])}#drh-stats`;
+    const title = h('h3', null, 'Avancement au choix : personnes retenues par an');
+    const more = h('p', null, h('a', { href: url }, 'Listes officielles : Avancement au choix'));
+    if (!list.length) return [title, h('p', null, 'Aucun nombre relevé pour ce métier dans les listes de la DRH.'), more];
+    const known = list.flatMap((g) => [...g.years.keys()]);
+    const from = Math.min(...known);
+    const years = Array.from({ length: Math.max(...known) - from + 1 }, (_, i) => from + i);
+    const own = state.mine?.n ? list.filter((g) => { const x = Core.stepOf(g); return x && x.id === state.mine.id && x.n === state.mine.n + 1; }) : [];
+    const last = own.flatMap((g) => [...g.years]).filter(([, d]) => d.promoted !== null).sort((a, b) => b[0] - a[0])[0]; // l'ancien corps des infirmiers diplômés d'État s'arrête en 2017
+    const cell = (d) => h('td', null, num(d?.promoted), d && d.waiting !== null && h('div', { class: 'hint' }, `sur ${num(d.waiting)}${d.draft ? '*' : ''}`));
+    const table = h('div', { class: 'scroll' }, h('table', { class: 'years steps' },
+      h('thead', null, h('tr', null, ["Grade d'accès", ...years].map((t) => h('th', { scope: 'col' }, String(t))))),
+      h('tbody', null, list.map((g) => h('tr', null, h('th', { scope: 'row' }, g.gradeLabel, Core.stepOf(g) && h('div', { class: 'hint' }, stepText(Core.stepOf(g)))), years.map((y) => cell(g.years.get(y))))))));
+    return [title,
+      last && h('p', null, 'Votre prochaine étape, ', h('strong', null, `${stepName(state.mine.id, state.mine.n + 1)}, étape ${state.mine.n + 1}/${Core.ladderOf(state.mine.id).steps.length}`),
+        ` : ${plural(last[1].promoted, 'personne retenue', 'personnes retenues')} en ${last[0]}${last[1].waiting ? `, sur ${num(last[1].waiting)} proposables` : ''}.`),
+      state.role ? table : h('details', null, h('summary', null, `Voir les ${list.length} grades`), table),
+      h('p', { class: 'hint' }, "Année au titre de laquelle l'avancement compte. Retenus : quota et hors quota. « sur » : personnes proposables, * si la liste est provisoire. « — » : nombre non publié, ce n'est pas zéro. ",
+        `Compté dans les listes officielles, relevé du ${frDate(Core.SNAPSHOT.read)}. Ne comprend pas l'examen d'aptitude.`),
+      more];
   }
   function statsOf(p) {
     const X = TEXTS[p.id];
     const live = [...now.rows, ...now.past].filter((r) => r.kind === p.id);
-    const all = Core.merge(live.length ? live : Core.SHOWN.filter((r) => r.kind === p.id))
+    const all = Core.merge(live.length ? live : Core.SHOWN.filter((r) => r.kind === p.id), undefined, { kept: past() })
       .filter((r) => Core.forRole(r, state.role) && Core.inRegions(r, state.regions, state.central));
     const rows = all.filter((r) => !Core.postponed(r));
     const moved = all.filter(Core.postponed).reduce((n, r) => n + (r.posts || 0), 0);
+    const late = rows.filter(Core.undated).reduce((n, r) => n + (r.posts || 0), 0);
     const url = `${pageUrl(p.now[0])}#drh-stats`;
     const more = h('p', null, h('a', { href: url, onclick: (e) => { if (p === P) { e.preventDefault(); goTab('report'); } } }, `Rapport complet : ${X.heading}`));
     const title = h('h3', null, `${X.heading} : postes par an`);
@@ -2162,7 +2304,9 @@ function startApp() {
         '« — » : aucune annonce connue. ',
         unknown > 0 && `${plural(unknown, X.one, X.many)} sans nombre de postes lisible, non compté${unknown > 1 ? 's' : ''}. `,
         moved > 0 && `${plural(moved, 'poste')} d'octobre 2022, reportés à début 2023, ${moved > 1 ? 'comptent' : 'compte'} une seule fois, en 2023. `,
-        `Années passées : relevé du ${frDate(Core.SNAPSHOT.read)}.`]),
+        `Années passées : relevé du ${frDate(Core.SNAPSHOT.read)}. `,
+        p.id === 'concours' && starts.includes(Infinity) && "Des concours médicaux et administratifs de 2022 à 2024 manquent dans ce relevé, pour cinq régions. Ouvrez une fois le rapport complet : ce qu'il lit reste gardé ici, dans ce navigateur. ",
+        late > 0 && `${plural(late, 'poste')} de Laâyoune du 27/10/2024, reporté${late > 1 ? 's' : ''} sans nouvelle date, ${late > 1 ? 'restent comptés' : 'reste compté'} en 2024.`]),
       more];
   }
   const sumOf = (m) => [...m.values()].reduce((n, d) => n + d.posts, 0);
@@ -2280,7 +2424,7 @@ function startApp() {
         h('tbody', null, list.map((r) => h('tr', null, h('td', null, frDate(r.session), Core.closingOf(r) && h('div', { class: 'hint' }, `dépôt jusqu'au ${frDate(Core.closingOf(r).date)}`)),
           h('td', null, r.href ? h('a', { href: r.href, target: '_blank', rel: 'noopener' }, r.gradeLabel) : r.gradeLabel,
             r.title && h('div', { class: 'hint' }, r.title)),
-          h('td', null, r.region), P.posts && h('td', null, num(r.posts), onSite(r) && h('div', { class: 'hint' }, `site : ${onSite(r)}`)), h('td', null, chip(r), P.posts && h('div', { class: 'hint' }, Core.postponed(r) ? 'Reporté à 2023, non compté ici' : r.source === 'notice' ? 'Avis vérifié' : 'Site seul'))))))),
+          h('td', null, r.region), P.posts && h('td', null, num(r.posts), onSite(r) && h('div', { class: 'hint' }, `site : ${onSite(r)}`)), h('td', null, chip(r), P.posts && h('div', { class: 'hint' }, Core.postponed(r) ? 'Reporté à 2023, non compté ici' : Core.undated(r) ? 'Reporté sans nouvelle date, compté ici' : r.source === 'notice' ? 'Avis vérifié' : 'Site seul'))))))),
     ];
   }
 
@@ -2326,6 +2470,7 @@ function startApp() {
         ['Vos régions', 'Le bouton « Régions » en haut limite les annonces, le rapport et les données aux régions cochées.'],
         ['Statistiques', 'Le nombre de postes par an, pour votre métier et vos régions. Cet onglet est sur toutes les pages du site.'],
         ["Ouvrez l'avis", "Conditions, pièces et date limite n'y sont écrites que là."],
+        ['Mettre à jour', "Le bouton en haut ouvre la dernière version du script dans votre extension (Tampermonkey ou Violentmonkey). Confirmez, puis rechargez la page du site."],
         ['Revenez voir', `Le bouton affiche le nombre d'annonces à vérifier. La lecture est gardée ${CACHE_MS / 3600000} heures dans votre navigateur ; « Actualiser » la refait.`],
       ].map(([a, b]) => h('li', null, h('strong', null, a), h('br'), b))),
       P && [h('h3', null, `${T.heading} : que faire, dans l’ordre`),
@@ -2444,8 +2589,8 @@ button:hover:not(:disabled){background:var(--soft)} button:disabled{opacity:.6;c
 .panel{position:fixed;inset:0 0 0 auto;z-index:2147483001;width:min(600px,100vw);background:var(--bg);border-left:1px solid var(--line);box-shadow:-6px 0 24px #0003;display:flex;flex-direction:column}
 [hidden]{display:none!important}
 header{padding:14px 18px 0;border-bottom:1px solid var(--line)}
-.solo{padding-bottom:14px} .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-h2{font-size:18px;margin:0} .ver{color:var(--ink2);font-size:14px;font-weight:400} h3{font-size:15px;margin:26px 0 8px} p{margin:0 0 8px}
+.solo{padding-bottom:14px} .top{display:flex;justify-content:space-between;align-items:center;gap:12px} .tools{display:flex;gap:8px;flex:none}
+h2{font-size:18px;margin:0} .ver{white-space:nowrap;color:var(--ink2);font-size:14px;font-weight:400} h3{font-size:15px;margin:26px 0 8px} p{margin:0 0 8px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .row select{flex:1 1 190px;min-width:0}
 [role=tablist]{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
@@ -2491,7 +2636,7 @@ svg text{font:12px system-ui,sans-serif;fill:var(--ink2);text-anchor:middle} svg
 .steps li{margin:0 0 10px} dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 14px;margin:0;font-size:14px} dd{margin:0}
 details{border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin-top:8px} summary{cursor:pointer} details p{margin:8px 0 0}
 .tip{position:fixed;z-index:2147483002;background:var(--ink);color:var(--bg);font-size:13px;padding:5px 9px;border-radius:6px;pointer-events:none;max-width:280px}
-@media (max-width:480px){header{padding:12px 12px 0}main{padding:14px 12px 40px}h2{font-size:16px}.top button{padding:6px 9px;min-height:36px;font-size:14px}[role=tab]{padding:7px 6px;font-size:14px}.tiles{gap:6px}.tile{padding:9px}.val{font-size:21px}.hb{grid-template-columns:120px 1fr}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}
+@media (max-width:480px){header{padding:12px 12px 0}main{padding:14px 12px 40px}h2{font-size:16px}.top :is(button,.btn){padding:6px 9px;min-height:36px;font-size:14px}[role=tab]{padding:7px 6px;font-size:14px}.tiles{gap:6px}.tile{padding:9px}.val{font-size:21px}.hb{grid-template-columns:120px 1fr}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}
 @media print{:host{display:none}}`;
 
   const host = h('div', { id: 'drh-stats-host' });
@@ -2536,13 +2681,15 @@ details{border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin-
 
     const asking = state.role === null || state.asking;
     const close = h('button', { 'data-id': 'close', onclick: () => toggle(false) }, 'Fermer');
+    // Un simple lien : l'extension reconnaît un fichier .user.js et ouvre sa propre page de mise à jour. Le script ne se connecte à rien.
+    const tools = h('div', { class: 'tools' }, h('a', { class: 'btn', 'data-id': 'update', href: UPDATE, target: '_blank', rel: 'noopener noreferrer', title: `Version installée : ${VERSION}. Ouvre la dernière version dans votre extension.` }, 'Mettre à jour'), close);
     if (asking) {
-      head.replaceChildren(h('div', { class: 'top solo' }, h('h2', null, title), close));
+      head.replaceChildren(h('div', { class: 'top solo' }, h('h2', null, title), tools));
       body.replaceChildren(...(state.role === null || state.asking === 'role' ? roleChooser() : state.asking === 'grade' ? gradeChooser() : regionChooser()).filter(Boolean));
       return;
     }
     head.replaceChildren(
-      h('div', { class: 'top' }, h('h2', null, title, !section && h('span', { class: 'ver' }, ` - ver : ${VERSION.replace(/\.0$/, '')}`)), close),
+      h('div', { class: 'top' }, h('h2', null, title, !section && h('span', { class: 'ver' }, ` - ver : ${VERSION.replace(/\.0$/, '')}`)), tools),
       h('div', { class: 'acts' },
         h('button', { 'data-id': 'role', title: 'Changer de métier', onclick: () => ask('role') }, `Métier : ${shortRole()}`),
         state.role && h('button', { 'data-id': 'mygrade', title: 'Choisir votre grade actuel', onclick: () => ask('grade') }, `Grade : ${shortGrade()}`),

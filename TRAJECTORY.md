@@ -23,13 +23,15 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 - [ ] **T002** — Tag the versions — `main` has the script, but there is no tag to go back to · `(chat)`
 
 ### Later
-- [ ] **T037** — Show the exam and contest facts for administrative staff: the script is ready, only the data is missing · start when: I ask, and the archive exports them (D019) · `(chat)`
-- [ ] **T040** — Past years of mutations, promotions and management posts from the snapshot — it counts announcements there, not posts · start when: the archive has the post counts · `(chat)`
+- [ ] **T040** — Past years of mutations and management posts from the snapshot — it counts announcements there, not posts · start when: the archive has the post counts · `(chat)`
 - [ ] **T025** — Read `Concours_Ex_D` instead of 13 pages for the current contests — fewer requests on a fragile server · start when: T001 shows it lists the same contests · `(chat)`
 - [ ] **T035** — Read the GST pages inside the panel, next to the DRH rows — needs a new browser permission and one reader per website · start when: several GST publish mostly on their own site · `(#5)`
 - [ ] **T007** — Add the medical council (`cnom.ma`) to the useful websites — its hosting was suspended on 2026-12-26 · start when: the site works again · `(chat, 4f3ad05)`
 
 ## ✔️ Done (latest 10)
+- [x] **T045** — Finished years never lose posts, and promotions by selection per year and grade · v3.11.0 `(chat)`
+- [x] **T037** — Administrative and technical contests: checked posts, invited and admitted · v3.11.0 `(chat)`
+- [x] **T044** — Update button in the panel, next to "Fermer" · v3.10.0 `(chat)`
 - [x] **T043** — Posts per year on every page of the site, and the version next to the name · v3.9.0 `(chat)`
 - [x] **T042** — The four medical contests of October 2022 were postponed to early 2023, counted once; 95 older medical contests checked · v3.8.0
 - [x] **T041** — Nurses and technicians: checked posts, invited, admitted and closing dates, by year, grade and region · v3.7.0
@@ -37,9 +39,6 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 - [x] **T028** — Past contests and exams the site no longer shows come from `snapshot/` · v3.6.0
 - [x] **T038** — Medical contests by year, region and profession: posts, invited per post, admitted; December 2022 corrected · v3.5.0
 - [x] **T029** — Real closing dates, posts and admitted per medical exam, from the checked facts of the archive · v3.4.0
-- [x] **T001** — The script works on the live site: 17 pages read, no failure · v3.3.0
-- [x] **T033** — The 12 regional health groups (GST) with their links · v3.3.0
-- [x] **T032** — Choose the current grade, with its step n/total, and see what leads to the next one · v3.3.0 `(#3)`
 
 ## ❌ Won't Do
 - **T018, T019, T022, T023** — Copying documents, saving missing pages, OCR and its database: moved to the private repo `drh-sante-docs`, as D001 to D008.

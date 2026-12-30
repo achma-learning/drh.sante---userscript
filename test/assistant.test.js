@@ -416,6 +416,9 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
         const p = await start(file, { role: 'medecin', site });
         await fab(p).click();
         eq.equal(await text(p, 'h2'), `Assistant DRH - ver : ${version}`);
+        const up = p.getByRole('link', { name: 'Mettre à jour' });
+        eq.equal(await up.getAttribute('href'), fs.readFileSync(SRC, 'utf8').match(/@downloadURL\s+(\S+)/)[1], 'le bouton suit @downloadURL');
+        eq.equal(await up.getAttribute('target'), '_blank');
         await p.getByRole('tab', { name: 'Statistiques' }).click();
         if (Object.keys(site).length === 1) await p.getByText("Pages non lues aujourd'hui").waitFor(); else await settled(p);
         eq.deepEqual(await heads(p, 0), ['Spécialité', '2023*', '2024*', '2025*', '2026*', '2027*'], file);
@@ -443,6 +446,52 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       await p.locator('[data-id=ok]').click();
       eq.equal(await p.getByRole('tab', { name: 'Statistiques' }).getAttribute('aria-selected'), 'true');
       eq.ok(+(await sum(0))[1] < 6945, 'la région choisie limite les concours');
+      eq.deepEqual(p.errors, []);
+    }),
+    t.test('statistiques : avancement au choix, et les années finies gardées par le navigateur', async () => {
+      const p = await start('Accueil', { role: 'infirmier', site: { Accueil: doc('x') }, opts: { viewport: { width: 390, height: 800 } } });
+      const old = { kind: 'concours', corps: 'Paramédical', session: '2023-03-12', publication: '2023-02-20', posts: 1000, region: 'Souss-Massa', origin: 'regional', title: '', gradeLabel: 'Infirmier 1er grade' };
+      await p.evaluate(() => localStorage.setItem('drh-concours-stats:grade', 'infirmier:1'));
+      const open = async () => {
+        await p.addScriptTag({ path: SRC });
+        await fab(p).click();
+        await p.getByRole('tab', { name: 'Statistiques' }).click();
+        await p.getByText("Pages non lues aujourd'hui").waitFor();
+      };
+      const year = async () => (await p.locator('table.years').first().locator('tbody tr').last().locator('td').allTextContents())[1].replace(/\s/g, '');
+      await p.reload();
+      await open();
+      eq.equal(await year(), '3241');
+      const main = (await p.locator('main').innerText()).replace(/[\u202f\u00a0]/g, ' ');
+      eq.ok(main.includes('Votre prochaine étape, grade principal, étape 2/3 : 292 personnes retenues en 2024, sur 1 283 proposables.'), main);
+      const row = (await p.locator('table.steps tbody tr', { hasText: 'Infirmier et technicien de santé grade principal' }).locator('td').allInnerTexts()).map((x) => x.replace(/\s+/g, ' ').trim());
+      eq.deepEqual(row, ['—', '790 sur 861', '422 sur 958', '365 sur 1 179', '362', '404', '475 sur 1 638', '292 sur 1 283', '— sur 2 582*']);
+      eq.ok(await fits(p), 'mobile');
+      await long(p, 'statistiques-infirmier');
+      // Le site a effacé la ligne ; ce navigateur l'avait lue.
+      await p.evaluate((r) => localStorage.setItem('drh-concours-stats:past:v1', JSON.stringify([r, { kind: 'abîmé' }])), old);
+      await p.reload();
+      await open();
+      eq.equal(await year(), '4241');
+      eq.deepEqual(p.errors, []);
+      // Médecins : aucune liste relevée, on le dit.
+      const m = await start('Accueil', { role: 'medecin', site: { Accueil: doc('x') } });
+      await fab(m).click();
+      await m.getByRole('tab', { name: 'Statistiques' }).click();
+      eq.ok((await text(m, 'main')).includes('Aucun nombre relevé pour ce métier'));
+      eq.deepEqual(m.errors, []);
+    }),
+    t.test('techniciens : concours administratifs vérifiés, convoqués et admis', async () => {
+      const p = await start('Concours_Ex_C', { role: 'technicien', hash: '#drh-stats' });
+      await settled(p);
+      await p.getByRole('button', { name: 'Lire tous les concours' }).click();
+      await p.waitForFunction(() => /régions sur 12/.test(document.getElementById('drh-stats-host').shadowRoot.querySelector('[aria-live]').textContent));
+      const main = (await p.locator('main').innerText()).replace(/[\u202f\u00a0]/g, ' ');
+      eq.ok(main.includes('avis officiels vérifiés'), main);
+      eq.ok(await p.locator('.contests tbody tr').count() >= 5, main);
+      const kept = await p.evaluate(() => localStorage.getItem('drh-concours-stats:past:v1'));
+      eq.ok(!/href|http/.test(kept || ''), 'aucun lien gardé');
+      await long(p, 'concours-technicien');
       eq.deepEqual(p.errors, []);
     }),
     t.test('carte de rubrique → rapport ouvert sur la page', async () => {

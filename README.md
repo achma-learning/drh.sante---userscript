@@ -14,7 +14,7 @@ The official site announces contests, promotion exams, transfers and management 
 
 It runs in your browser, on that site only. It has no account, no server and no dependency, and it sends nothing anywhere. Your profession, grade and regions stay in your browser.
 
-[`snapshot/`](./snapshot/STATS.md) keeps the figures the site showed on 26 December 2026: 872 announcements, the posts per year, and the checked results of the medical and paramedical exams and contests, without any name. Old pages disappear, so this is the memory.
+[`snapshot/`](./snapshot/STATS.md) keeps the figures the site showed on 26 December 2026: 872 announcements, the posts per year, and the checked results of the medical, paramedical and administrative contests, and the promotions per year, without any name. Old pages disappear, so this is the memory.
 
 It is an independent project, not an official ministry tool. **Only the official notice is authoritative.**
 
@@ -62,7 +62,7 @@ So two exams need a quick look at their notice, and one contest no longer takes 
 
 The other tabs:
 
-- **Statistiques** — posts per year for contests and promotion exams, for your profession and regions. On every page of the site.
+- **Statistiques** — posts per year for contests and promotion exams, for your profession and regions, and the people promoted by selection each year. On every page of the site.
 - **Rapport** — posts per year and per grade, a typical year, a trend when there is one, and how far to trust the numbers. Only on contest, exam, transfer, promotion and management pages.
 - **Données** — every row it read, with an Excel export.
 - **Liens** — the pages for your staff group, and official websites worth knowing.
@@ -74,9 +74,12 @@ The regional health groups (GST) and university hospitals run contests that are 
 
 ## What's new
 
+**v3.11.0** — administrative and technical contests are checked too (259 contests), "Statistiques" shows the promotions by selection per year, and the total of a finished year can no longer go down, even when the site removes its old rows.
+
+**v3.10.0** — a "Mettre à jour" button, next to "Fermer", opens the latest version in your browser extension.
+
 **v3.9.0** — a "Statistiques" tab on every page of the site shows the posts per year, and the version is written next to the name.
 
-**v3.8.0** — every medical contest from January 2023 to January 2027 is now checked in the official notices, lists and results: 203 contests instead of 108. 52 posts that the site leaves out are counted: 935 posts in 2023 (site: 886) and 682 in 2024 (site: 679).
 **v3.8.1** — a contest of the national list is no longer counted a second time under L'Oriental.
 
 **v3.8.0** — 203 medical contests, January 2023 to January 2027, are now checked in the official notices, lists and results, instead of 108. 52 posts that the site leaves out are counted. Older contests of five regions are not in the archive yet: they show as "Site seul".

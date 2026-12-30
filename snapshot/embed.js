@@ -42,6 +42,7 @@ function block(regions) {
   const checked = Object.keys(CHECKED).filter((f) => fs.existsSync(path.join(__dirname, f))).flatMap((f) => parse(read(f)).map((r) =>
     [[KINDS[r.rubrique], CHECKED[f], r.metier, r.grade], r.session, r.date_limite, r.postes, r.convoques, r.admis, place(r.region), r.annonce_site === 'non' ? 'x' : '-']));
   const shown = parse(read('annonces.csv')).filter((r) => KINDS[r.rubrique]).map((r) => [[KINDS[r.rubrique], r.corps, r.grade], r.session, r.publication, r.postes, place(r.region)]);
+  const steps = parse(read('avancements.csv')).map((r) => [[r.metier, r.grade], r.annee, r.quota, r.hors_quota, r.proposables, r.provisoire === 'oui' ? 'p' : '-']);
   return `${START}  const SNAPSHOT = {
     read: '${day}',
     whole: { ${Object.entries(WHOLE).map(([k, y]) => `'${k}': ${y}`).join(', ')} }, // historiques entiers : première année complète
@@ -51,15 +52,39 @@ ${table(checked)}    ],
     // Affiché par le site ce jour-là : épreuve, publication, postes, région.
     shown: [
 ${table(shown)}    ],
+    // Avancements au choix : année, retenus au quota, hors quota, proposables, « p » si la liste est provisoire.
+    steps: [
+${table(steps)}    ],
   };
 ${END}`;
 }
 const current = (source) => source.slice(source.indexOf(START), source.indexOf(END) + END.length);
 
-module.exports = { block, current, parse, CHECKED };
+/** Postes par rubrique, corps et année finie, comme le script les affiche sans rien lire sur le site. */
+function totals(C) {
+  const out = {};
+  for (const kind of Object.values(KINDS)) for (const r of C.merge(C.SHOWN.filter((x) => x.kind === kind))) {
+    if (C.postponed(r) || C.yearOf(r) >= +C.SNAPSHOT.read.slice(0, 4)) continue;
+    const k = `${kind}, ${r.corps}, ${C.yearOf(r)}`;
+    out[k] = (out[k] || 0) + (r.posts || 0);
+  }
+  return out;
+}
+/** Années finies dont le total baisserait : une année finie ne peut que rester pareille ou se compléter. */
+const drops = (before, after) => Object.keys(before).filter((k) => (after[k] || 0) < before[k]).map((k) => `${k} : ${before[k]} → ${after[k] || 0}`);
+
+module.exports = { block, current, parse, totals, drops, CHECKED };
 if (require.main === module) {
   const source = fs.readFileSync(SCRIPT, 'utf8');
-  const { REGION_NAMES } = require(SCRIPT);
-  fs.writeFileSync(SCRIPT, source.replace(current(source), () => block(REGION_NAMES)));
+  const C = require(SCRIPT);
+  const next = source.replace(current(source), () => block(C.REGION_NAMES));
+  const m = new module.constructor(SCRIPT); // le nouveau script, essayé avant d'être écrit
+  m._compile(next, SCRIPT);
+  const lost = drops(totals(C), totals(m.exports));
+  if (lost.length && !process.argv.includes('--baisse-verifiee')) {
+    console.error(`Rien n'est écrit : ces années finies perdraient des postes.\n${lost.join('\n')}\nSi un avis relu prouve l'erreur (postes comptés deux fois), relancez avec --baisse-verifiee.`);
+    process.exit(1);
+  }
+  fs.writeFileSync(SCRIPT, next);
   console.log('Script à jour. Augmentez @version, puis lancez les tests.');
 }
