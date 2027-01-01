@@ -109,6 +109,7 @@ _No license chosen yet._
 ## See also
 
 - [`AGENTS.md`](./AGENTS.md) — the rules for AI assistants
+- [Map of the four repositories](https://github.com/achma-learning/msps-data/blob/main/REPOSITORIES.md) — what each one is for
 - [`CONTEXT.md`](./CONTEXT.md) — for AI assistants joining the project
 - [`CHANGELOG.md`](./CHANGELOG.md) — what shipped when
 - [`TRAJECTORY.md`](./TRAJECTORY.md) — the final goal and the to-do list

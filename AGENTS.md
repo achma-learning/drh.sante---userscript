@@ -2,6 +2,8 @@
 
 The rules for every AI assistant working here, whatever its brand. Antigravity, Codex and others load this file by themselves; `CLAUDE.md` only points to it. Write rules here, never in `CLAUDE.md`. No chat history is needed: what matters is in the files. Learned something that the next assistant would have to ask again? Write it in the right file in the same change.
 
+**One of four repositories.** What each is for, which are private, how they feed each other, where to start: [`REPOSITORIES.md`](https://github.com/achma-learning/msps-data/blob/main/REPOSITORIES.md) in `msps-data`.
+
 > **Project context lives in [`CONTEXT.md`](./CONTEXT.md).** Read it before any work, and update it (at least §7 "Current State") when you finish a change.
 
 - Something broke, or "it worked before": stop editing and follow [`RESCUE.md`](./RESCUE.md).

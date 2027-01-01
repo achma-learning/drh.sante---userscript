@@ -1,11 +1,11 @@
 # DRH Santé Assistant — AI Context File
-_Last synced: 2027-01-01 @ e2a76f9 (script unchanged since v3.12.0, the baseline: see §7)_
+_Last synced: 2027-01-01 @ cc38242 (script unchanged since v3.12.0, the baseline: see §7)_
 
 ## 1. What This Is (Plain English)
 - **In one sentence:** a button added to the HR website of Morocco's Ministry of Health that tells a doctor, pharmacist, nurse or technician which contests and exams are still open for them, and how many posts usually come up each year.
 - **Why it exists:** the official site (`drh.sante.gov.ma`) dates from 2013. Announcements are spread over about 70 pages, never say when applications close, and give no overview.
 - **Who uses it:** the author first, and any Moroccan health professional who installs it. The repo is public. People may make career decisions from these numbers, so a wrong number is worse than a missing one.
-- **Two repositories:**
+- **Two repositories for the HR site** (of four in all: [map](https://github.com/achma-learning/msps-data/blob/main/REPOSITORIES.md)):
   - `drh.sante---userscript` (this one, **public**): the script, its tests and demo, and `snapshot/`, a small dated copy of the figures without any name.
   - `drh-sante-docs` (**private**): the archive. Every page and document saved from the site, OCR in Arabic and French, and the lists of people. It has its own `CONTEXT.md`.
   - The path is one-way: documents → OCR → checked facts → `snapshot/`, written only by `tools/export.js` of the private repo.
