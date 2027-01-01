@@ -13,7 +13,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ---
 
 ## [Unreleased]
-_Changes since the last version. The script itself has not changed._
+
+---
+
+## [v3.13.0] — 2027-01-01
+_Tested on saved pages only; the owner has not confirmed it on the live site yet. Known good: v3.12.0._
+
+### Added (script)
+- "L'essentiel à connaître", a folded list in the "Liens" tab: the basic texts of the chosen profession, each with a simple name in French and Arabic. 11 for a doctor, 10 for a nurse or health technician; the other professions see the 7 common ones, and "Tout voir" all 13. Nothing else in the panel changes. They open in the wiki `msps-data`. Asked by the owner: new recruits had no short list of what to read first. `(T051)`
+
+_The entries below changed the project's files, not the script._
 
 ### Added
 - `RESCUE.md`: how to get back to the known-good version, tell a fault of the script from a change of the site, and find the commit that broke it.
@@ -292,6 +301,7 @@ _First version stored in this repository; no tag yet. "Changed" and "Fixed" comp
 
 ---
 
-[Unreleased]: https://github.com/achma-learning/drh.sante---userscript/compare/v3.12.0...HEAD
+[Unreleased]: https://github.com/achma-learning/drh.sante---userscript/compare/v3.13.0...HEAD
+[v3.13.0]: https://github.com/achma-learning/drh.sante---userscript/releases/tag/v3.13.0
 [v3.12.0]: https://github.com/achma-learning/drh.sante---userscript/releases/tag/v3.12.0
 [v3.11.0]: https://github.com/achma-learning/drh.sante---userscript/releases/tag/v3.11.0
