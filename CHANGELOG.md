@@ -15,6 +15,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 _Changes since the last version. The script itself has not changed._
 
+### Added
+- `RESCUE.md`: how to get back to the known-good version, tell a fault of the script from a change of the site, and find the commit that broke it.
+- `CLAUDE.md`: sends every new Claude Code session to `CONTEXT.md` first. Nothing did before.
+
 ### Changed
 - `CONTEXT.md` describes the script as it is at the baseline (v3.12.0, `8951865`): every weak point is in section 6, and outdated lines are corrected. `CHANGELOG.md` cites the commit of every version, and `TRAJECTORY.md` is up to date.
 - `CONTEXT.md` section 7 says how a number reaches the script and lists the open problems, for the next AI agent. `TRAJECTORY.md` gains the January refresh (T048) and the grades page (T049).
