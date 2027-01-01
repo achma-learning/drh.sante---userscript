@@ -55,7 +55,7 @@ test('vues', { concurrency: true }, async (t) => {
     return p;
   };
   const total = async (p) => (await p.locator('.tile .val').allTextContents())[0];
-  const ready = (p) => p.getByRole('button', { name: 'Actualiser' }).waitFor({ timeout: 15000 });
+  const ready = (p) => p.getByRole('button', { name: 'Actualiser la rubrique' }).waitFor({ timeout: 15000 });
   const shot = (p, n) => (SHOTS ? p.screenshot({ path: `${SHOTS}/v21-${n}.png` }) : null);
 
   await Promise.all([

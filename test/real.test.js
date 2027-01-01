@@ -123,7 +123,7 @@ test('pages réelles', { concurrency: true }, async (t) => {
     t.test('carte réelle : les 12 régions sont suivies, l’ancienne page ne l’est pas', async () => {
       const p = await open('Concours_', 'medecin', { site: new Proxy(SITE, { get: (s, k) => s[k] || (String(k).startsWith('ConcoursRegion/') && !String(k).includes('Ex_D') ? R.dakhla.replace(/Da(kh|hk)la-Oued Eddahab/g, '') : undefined) }) });
       await p.locator('.choose button', { hasText: 'Directions régionales' }).click();
-      await p.getByRole('button', { name: 'Actualiser' }).waitFor({ timeout: 40000 });
+      await p.getByRole('button', { name: 'Actualiser la rubrique' }).waitFor({ timeout: 40000 });
       await settled(p);
       eq.equal(p.seen.filter((u) => u.startsWith('ConcoursRegion/') && !u.includes('Ex_D')).length, 12);
       eq.ok(!p.seen.includes('Concours_Ex_D') && !p.seen.includes('Concours_Ex_C'));

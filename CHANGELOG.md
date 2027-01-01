@@ -16,6 +16,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [v3.14.0] — 2027-01-01
+_Tested on saved pages only; the owner has not confirmed it on the live site yet. Known good: v3.12.0._
+
+### Added
+- "Actualiser les annonces" at the top of the panel, next to the update button, on every tab. It reads the DRH site again. From a tab that this reading does not feed (Rapport, Données, Liens, Guide), it opens "En ce moment", where the result shows. It waits, greyed out, until a profession is chosen. `(T054)`
+
+### Changed
+- Each button now says what it renews. Symptom: "Mettre à jour" and "Actualiser" were easily taken for each other (owner). Cause: both are French for "refresh", and neither named its object. "Mettre à jour" is now "Mettre à jour le script". "Actualiser" is "Actualiser les annonces" in "En ce moment", and "Actualiser la rubrique" in the report, where it reads the whole section again.
+- The two buttons have their own line under the title, because the longer names do not fit beside it. "Fermer" stays alone at the top right.
+
+---
+
 ## [v3.13.0] — 2027-01-01
 _Tested on saved pages only; the owner has not confirmed it on the live site yet. Known good: v3.12.0._
 
@@ -301,7 +313,8 @@ _First version stored in this repository; no tag yet. "Changed" and "Fixed" comp
 
 ---
 
-[Unreleased]: https://github.com/achma-learning/drh.sante---userscript/compare/v3.13.0...HEAD
+[Unreleased]: https://github.com/achma-learning/drh.sante---userscript/compare/v3.14.0...HEAD
+[v3.14.0]: https://github.com/achma-learning/drh.sante---userscript/releases/tag/v3.14.0
 [v3.13.0]: https://github.com/achma-learning/drh.sante---userscript/releases/tag/v3.13.0
 [v3.12.0]: https://github.com/achma-learning/drh.sante---userscript/releases/tag/v3.12.0
 [v3.11.0]: https://github.com/achma-learning/drh.sante---userscript/releases/tag/v3.11.0
