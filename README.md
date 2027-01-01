@@ -74,7 +74,7 @@ The regional health groups (GST) and university hospitals run contests that are 
 
 ## What's new
 
-**v3.15.0** — the 🔄 button at the top is larger and framed in blue.
+**v3.15.0** — the 🔄 button at the top is wider and framed in blue.
 
 **v3.14.0** — small buttons at the top, on every tab, named when you point at them: 🔄 "Actualiser les annonces" reads the DRH site again, 🔼 "Mettre à jour le script" installs the latest version of this tool, ✕ closes.
 
