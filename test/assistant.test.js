@@ -439,6 +439,8 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
           const tops = await p.locator('h2, .tools > *').evaluateAll((l) => l.map((x) => { const b = x.getBoundingClientRect(); return b.top + b.height / 2; }));
           eq.equal(tops.length, 4);
           eq.ok(Math.max(...tops) - Math.min(...tops) < 3, 'icônes sur la ligne du titre');
+          const wide = await p.locator('.tools > *').evaluateAll((l) => l.map((x) => x.getBoundingClientRect().width));
+          eq.ok(wide[0] > wide[1] && wide[1] === wide[2], '🔄 est le plus grand');
           eq.ok(await fits(p));
         };
         await fab(p).click();
