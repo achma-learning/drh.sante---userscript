@@ -439,6 +439,10 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
           const tops = await p.locator('h2, .tools > *').evaluateAll((l) => l.map((x) => { const b = x.getBoundingClientRect(); return b.top + b.height / 2; }));
           eq.equal(tops.length, 4);
           eq.ok(Math.max(...tops) - Math.min(...tops) < 3, 'icônes sur la ligne du titre');
+          const box = await again.boundingBox();
+          eq.ok(Math.abs(box.width / box.height - (width > 480 ? 3 : 2)) < 0.05, `🔄 3:1 sur ordinateur, 2:1 sur téléphone : ${box.width} × ${box.height}`);
+          const title = await p.locator('h2').evaluate((x) => x.scrollWidth <= x.clientWidth && x.getBoundingClientRect().height);
+          eq.ok(title && title <= 52, `titre sur deux lignes au plus : ${title}`);
           eq.ok(await fits(p));
         };
         await fab(p).click();
@@ -449,6 +453,7 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
         await settled(p);
         for (const name of ['Statistiques', 'Rapport', 'Données', 'Liens', 'Guide']) {
           await p.getByRole('tab', { name }).click();
+          await settled(p); // l'historique redessine le panneau
           await both();
           eq.ok(await again.isEnabled(), name);
         }
@@ -629,7 +634,7 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
         for (const tab of ['Liens', 'Guide', 'Données', 'Rapport', 'En ce moment']) {
           await p.getByRole('tab', { name: tab }).click();
           eq.ok(await fits(p), `${colorScheme} ${tab}`);
-          if (tab === 'Rapport') { await p.locator('.exams').first().scrollIntoViewIfNeeded(); await long(p, `mobile-rapport-${colorScheme}`); }
+          if (tab === 'Rapport') { await settled(p); await p.locator('.exams').first().scrollIntoViewIfNeeded(); await long(p, `mobile-rapport-${colorScheme}`); }
           if (tab === 'Liens') await long(p, `mobile-liens-${colorScheme}`);
         }
       }

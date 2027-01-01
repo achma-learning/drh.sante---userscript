@@ -16,6 +16,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [v3.15.0] — 2027-01-01
+_Tested on saved pages only; the owner has not confirmed it on the live site yet. Known good: v3.12.0._
+
+### Changed
+- 🔄 "Actualiser les annonces", on the title line, is larger than 🔼 and ✕, three times as wide as it is high on a computer and twice on a phone (480 pixels wide or less), and has a blue frame: it is the button used most, and the owner asked for it to stand out. `(T055)`
+
+### Fixed
+- On a phone, 🔄 and ✕ were drawn smaller than 🔼. Cause: a size rule for narrow screens, written for the old text buttons, still applied to them.
+- The test "mobile, clair et sombre" failed now and then: it scrolled the report while the history was still loading and the panel redrew. It now waits for the end of the reading. The script was not at fault.
+
+---
+
 ## [v3.14.0] — 2027-01-01
 _Tested on saved pages only; the owner has not confirmed it on the live site yet. Known good: v3.12.0._
 
@@ -315,7 +327,8 @@ _First version stored in this repository; no tag yet. "Changed" and "Fixed" comp
 
 ---
 
-[Unreleased]: https://github.com/achma-learning/drh.sante---userscript/compare/v3.14.0...HEAD
+[Unreleased]: https://github.com/achma-learning/drh.sante---userscript/compare/v3.15.0...HEAD
+[v3.15.0]: https://github.com/achma-learning/drh.sante---userscript/releases/tag/v3.15.0
 [v3.14.0]: https://github.com/achma-learning/drh.sante---userscript/releases/tag/v3.14.0
 [v3.13.0]: https://github.com/achma-learning/drh.sante---userscript/releases/tag/v3.13.0
 [v3.12.0]: https://github.com/achma-learning/drh.sante---userscript/releases/tag/v3.12.0

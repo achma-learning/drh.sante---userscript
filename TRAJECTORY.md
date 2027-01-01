@@ -1,5 +1,5 @@
 # TRAJECTORY
-_Last synced: 2027-01-01 @ ab67f41 · built from: my requests (chat) + GitHub issues #3, #5 and #7_
+_Last synced: 2027-01-01 @ dafe49f · built from: my requests (chat) + GitHub issues #3, #5 and #7_
 
 ## 🎯 Final Goal
 An "intelligence button for health professionals" on the Ministry of Health's HR site: a guide buddy that knows the current open contests for my profession, gives quick access to the relevant websites, and shows statistics like a statistics professor would, but easy to read. It covers contests, exams, mutations, promotions and management posts, for the central administration and the 12 regions. It shows current and past years, fed by a snapshot without names that comes from the private archive (`drh-sante-docs`).
@@ -32,6 +32,7 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 - [ ] **T007** — Add the medical council (`cnom.ma`) to the useful websites — its hosting was suspended on 2026-12-26 · start when: the site works again · `(chat, 4f3ad05)`
 
 ## ✔️ Done (latest 10)
+- [x] **T055** — 🔄 wider (3:1, 2:1 on a phone) and framed in blue on the title line · v3.15.0 `(chat)`
 - [x] **T054** — 🔄 "Actualiser les annonces", 🔼 "Mettre à jour le script" and ✕ "Fermer" on the title line of every tab, name on hover · v3.14.0 `(chat)`
 - [x] **T051** — List of essential texts in the "Liens" tab, by profession, simple names in French and Arabic, same as the wiki's page · v3.13.0 `(chat)`
 - [x] **T050** — Any AI assistant can take over: `AGENTS.md`, and a January reminder that needs no AI · `(chat)`
@@ -41,7 +42,6 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 - [x] **T045** — Finished years never lose posts, and promotions by selection per year and grade · v3.11.0 `(chat)`
 - [x] **T037** — Administrative and technical contests: checked posts, invited and admitted · v3.11.0 `(chat)`
 - [x] **T044** — Update button in the panel, next to "Fermer" · v3.10.0 `(chat)`
-- [x] **T043** — Posts per year on every page of the site, and the version next to the name · v3.9.0 `(chat)`
 
 ## ❌ Won't Do
 - **T018, T019, T022, T023** — Copying documents, saving missing pages, OCR and its database: moved to the private repo `drh-sante-docs`, as D001 to D008.
