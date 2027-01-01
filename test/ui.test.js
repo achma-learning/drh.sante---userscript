@@ -59,7 +59,7 @@ test('interface', { concurrency: true }, async (t) => {
     t.test('toutes les régions : doublons, échecs, cache, lien piégé', async () => {
       const { page, seen, errors, ctx } = await open(browser, 'ConcoursRegion/Oriental.aspx', { broken: ['Casablanca'] });
       await page.getByRole('button', { name: 'Lire tous les concours' }).click();
-      await page.getByRole('button', { name: 'Actualiser' }).waitFor();
+      await page.getByRole('button', { name: 'Actualiser la rubrique' }).waitFor();
       eq.deepEqual(await tiles(page), ['457', '55', '270']); // seule 2024 est couverte par les trois corps : 127 + 108 + 35
       eq.equal(await line(page, 'Médecin 1er grade'), '267 | 10 | 52 | 53,8 | 46,5 | 0 – 122');
       eq.equal(await line(page, 'Pharmacien 1er grade'), '47 | 6 | 3 | 10 | 2,5 | 0 – 35');
@@ -94,7 +94,7 @@ test('interface', { concurrency: true }, async (t) => {
       await page.getByRole('button', { name: 'Cette page' }).click({ timeout: 20000 });
       const n = seen.length;
       await page.getByRole('button', { name: 'Lire tous les concours' }).click();
-      await page.getByRole('button', { name: 'Actualiser' }).waitFor();
+      await page.getByRole('button', { name: 'Actualiser la rubrique' }).waitFor();
       eq.equal(seen.length, n);
       eq.equal((await tiles(page))[0], '457');
     }),

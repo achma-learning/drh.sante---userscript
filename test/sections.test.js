@@ -101,7 +101,7 @@ test('variantes dans le navigateur', { concurrency: true }, async (t) => {
       eq.equal(await line(p, 'Mouvement régulier'), '2 | 1 | 0,3 | 0');
       eq.deepEqual(await p.getByLabel('Corps').locator('option').allTextContents(), ['Tous les corps', 'Médical', 'Paramédical']);
       await p.getByRole('button', { name: 'Lire toute la rubrique' }).click();
-      await p.getByRole('button', { name: 'Actualiser' }).waitFor();
+      await p.getByRole('button', { name: 'Actualiser la rubrique' }).waitFor();
       eq.equal((await tiles(p))[0], '6'); // ZAD présent sur deux pages : compté une fois
       await shot(p, 'mutation');
       await p.getByRole('tab', { name: 'Guide' }).click();

@@ -16,6 +16,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [v3.14.0] — 2027-01-01
+_Tested on saved pages only; the owner has not confirmed it on the live site yet. Known good: v3.12.0._
+
+### Added
+- Three small buttons on the title line, on every tab: 🔄 "Actualiser les annonces", 🔼 "Mettre à jour le script", ✕ "Fermer". Their name shows when the mouse is over them (owner's drawing).
+- 🔄 is new on most tabs. It reads the DRH site again. From a tab that this reading does not feed (Rapport, Données, Liens, Guide), it opens "En ce moment", where the result shows. It waits, greyed out, until a profession is chosen. `(T054)`
+
+### Changed
+- Each button now says what it renews. Symptom: "Mettre à jour" and "Actualiser" were easily taken for each other (owner). Cause: both are French for "refresh", and neither named its object. "Mettre à jour" is now "Mettre à jour le script". "Actualiser" is "Actualiser les annonces" in "En ce moment", and "Actualiser la rubrique" in the report, where it reads the whole section again.
+- The long buttons, with the same emoji and the full name, are together in the box of "En ce moment".
+- A name shown on hover goes below its button when there is no room above.
+
+---
+
 ## [v3.13.0] — 2027-01-01
 _Tested on saved pages only; the owner has not confirmed it on the live site yet. Known good: v3.12.0._
 
@@ -301,7 +315,8 @@ _First version stored in this repository; no tag yet. "Changed" and "Fixed" comp
 
 ---
 
-[Unreleased]: https://github.com/achma-learning/drh.sante---userscript/compare/v3.13.0...HEAD
+[Unreleased]: https://github.com/achma-learning/drh.sante---userscript/compare/v3.14.0...HEAD
+[v3.14.0]: https://github.com/achma-learning/drh.sante---userscript/releases/tag/v3.14.0
 [v3.13.0]: https://github.com/achma-learning/drh.sante---userscript/releases/tag/v3.13.0
 [v3.12.0]: https://github.com/achma-learning/drh.sante---userscript/releases/tag/v3.12.0
 [v3.11.0]: https://github.com/achma-learning/drh.sante---userscript/releases/tag/v3.11.0

@@ -1,5 +1,5 @@
 # DRH Santé Assistant — AI Context File
-_Last synced: 2027-01-01 @ cc38242 (+ v3.13.0: list of essential texts; the baseline stays v3.12.0: see §7)_
+_Last synced: 2027-01-01 @ ab67f41 (+ v3.14.0: clearer button names; the baseline stays v3.12.0: see §7)_
 
 ## 1. What This Is (Plain English)
 - **In one sentence:** a button added to the HR website of Morocco's Ministry of Health that tells a doctor, pharmacist, nurse or technician which contests and exams are still open for them, and how many posts usually come up each year.
@@ -19,7 +19,7 @@ _Last synced: 2027-01-01 @ cc38242 (+ v3.13.0: list of essential texts; the base
   sh demo/build.sh && python3 -m http.server -d demo/dist 8765
   ```
   Then open http://127.0.0.1:8765.
-- **Run the tests:** `node --test test/*.test.js` (98 tests, about 15 seconds).
+- **Run the tests:** `node --test test/*.test.js` (99 tests, about 15 seconds).
 - **Build / deploy:** none. The `.user.js` file is the product. Userscript managers update from the raw file on `main` (`@updateURL`), and only when `@version` goes up.
 - **Required env vars:** none. No keys, no accounts.
 
@@ -145,7 +145,7 @@ Documented as it is on 2026-12-30. Nothing below is a to-do: change it only when
 
 ## 7. Current State
 - **Baseline:** v3.12.0, commit `8951865`. ✅ Known good: confirmed on the live site by the owner on 2026-12-30, and 97 of 97 tests pass on saved pages. If something breaks later, compare with this commit first. Steps: [`RESCUE.md`](./RESCUE.md).
-- **Last shipped:** v3.13.0: `ESSENTIALS`, 13 basic texts linked to the wiki, filtered by the chosen profession (`essentialsFor`; fifth value = professions, none = everyone). Same list and same names as `docs/essentiel.md` in `msps-data`: change both together. Not yet confirmed on the live site. Before it, v3.12.0: the 98 older contests of 2022 to 2024 that the site cuts off, all read in their notice; contests count as complete from 2023 (`WHOLE` in `snapshot/embed.js`), 2022 stays out of the averages because it starts in the year. v3.11.0: administrative facts, promotions per year, finished years that never drop, browser memory of finished contests. v3.10.0: "Mettre à jour" button (`UPDATE`, a plain link to `@downloadURL`). v3.9.0: "Statistiques" tab on every page, version next to the name. v3.8.1: the national list no longer takes the region of a page that links to it. v3.8.0 (203 checked medical contests, October 2022 settled) was read on the live site by the owner on 2026-12-30.
+- **Last shipped:** v3.14.0: three buttons, three jobs. "Actualiser les annonces" (🔄, `reload`: `scan(true)`), "Actualiser la rubrique" (`readAll`, report and data only), "Mettre à jour le script" (🔼, `update`: link to `UPDATE`). 🔄, 🔼 and ✕ are icons on the title line of every tab, with their name in `data-tip`; the "En bref" box has the first two with the full name. Keep the object in each name: the owner mixed up the short ones. Not yet confirmed on the live site. Before it, v3.13.0: `ESSENTIALS`, 13 basic texts linked to the wiki, filtered by the chosen profession (`essentialsFor`; fifth value = professions, none = everyone). Same list and same names as `docs/essentiel.md` in `msps-data`: change both together. Not yet confirmed on the live site. Before it, v3.12.0: the 98 older contests of 2022 to 2024 that the site cuts off, all read in their notice; contests count as complete from 2023 (`WHOLE` in `snapshot/embed.js`), 2022 stays out of the averages because it starts in the year. v3.11.0: administrative facts, promotions per year, finished years that never drop, browser memory of finished contests. v3.10.0: update button (`UPDATE`, a plain link to `@downloadURL`). v3.9.0: "Statistiques" tab on every page, version next to the name. v3.8.1: the national list no longer takes the region of a page that links to it. v3.8.0 (203 checked medical contests, October 2022 settled) was read on the live site by the owner on 2026-12-30.
 - **Known limits:** people invited and admitted are unknown for those 98 contests. L'Oriental, 2 October and 25 December 2022 (25 doctors, 3 pharmacists each), may be one contest counted twice: no notice proves it, so both are kept.
 - **Archive:** in `drh-sante-docs`, with 4,078 listed documents copied. Every one is read. Medical, paramedical and administrative contest facts and promotions are exported; transfers and management posts are not (T040).
 - **Working on now:** nothing. The hourly review is off; the owner decides what comes next.
