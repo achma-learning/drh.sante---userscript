@@ -1,5 +1,5 @@
 # DRH Santé Assistant — AI Context File
-_Last synced: 2027-01-01 @ 71ccafb (script unchanged since v3.12.0, the baseline: see §7)_
+_Last synced: 2027-01-01 @ e2a76f9 (script unchanged since v3.12.0, the baseline: see §7)_
 
 ## 1. What This Is (Plain English)
 - **In one sentence:** a button added to the HR website of Morocco's Ministry of Health that tells a doctor, pharmacist, nurse or technician which contests and exams are still open for them, and how many posts usually come up each year.
@@ -61,7 +61,7 @@ Open `drh-concours-stats.user.js` first. It has two halves:
 - `snapshot/embed.js`: writes the CSV files into the script. `WHOLE` there names the complete histories and their first complete year. To add new data: run the export in the private repo, then `node snapshot/embed.js`, bump the version, run the tests. It writes nothing if a finished year would lose posts; `--baisse-verifiee` is only for an error proven by a notice.
 - `snapshot/avancements.csv`: 120 rows, promotions by selection, 2017 to 2025. Empty = not published. Also generated.
 - `test/bare.js`: the script with an empty snapshot, for the tests on invented pages.
-- `RESCUE.md`: what to do when it worked before. `CLAUDE.md`: loaded by Claude Code, points here.
+- `RESCUE.md`: what to do when it worked before. `AGENTS.md`: the rules for every AI assistant, points here. `CLAUDE.md` holds one line, `@AGENTS.md`, because Antigravity reads the first and ignores the second.
 - `demo/template.html`, `demo/extract.js`, `demo/build.sh`: offline demo around the unmodified script. `demo/dist/` is generated and not committed.
 
 ## 5. Rules For Editing This Code
