@@ -562,20 +562,24 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       await long(p, 'ma-infirmier');
       eq.deepEqual(p.errors, []);
     }),
-    t.test('l’essentiel : noms en français et en arabe, liens vers le wiki, bouton dès le premier onglet', async () => {
-      const p = await start('EAP_D', { role: 'infirmier', opts: { viewport: { width: 375, height: 760 } } });
-      await fab(p).click();
-      await settled(p);
-      eq.equal(await p.locator('a.btn[data-id=essentials]').getAttribute('href'), 'https://achma-learning.github.io/msps-data/essentiel/');
-      await p.getByRole('tab', { name: 'Liens' }).click();
-      await p.locator('details[data-id=essentials] summary').click();
-      const l = await p.locator('.texts a').evaluateAll((x) => x.map((a) => [a.textContent, a.href, a.rel, a.querySelector('[lang=ar][dir=rtl]')?.textContent || '']));
-      eq.equal(l.length, 13);
-      eq.ok(l.every((x) => /^https:\/\/achma-learning\.github\.io\/msps-data\/documents\/[a-z0-9-]+\/$/.test(x[1]) && x[2].includes('noopener') && /[\u0600-\u06ff]/.test(x[3])));
-      eq.ok(['Médecine', 'Chirurgie', 'Soins infirmiers'].every((n, i) => l[i][0].startsWith(n)));
-      eq.ok(await fits(p));
-      await long(p, 'essentiel');
-      eq.deepEqual(p.errors, []);
+    t.test('l’essentiel : les textes du métier choisi, en français et en arabe, liens vers le wiki', async () => {
+      const own = { medecin: ['Médecine', 'Chirurgie', 'Déontologie du médecin'], infirmier: ['Soins infirmiers', 'Sage-femme'], technicien: [], '': ['Médecine', 'Chirurgie', 'Soins infirmiers', 'Sage-femme', 'Déontologie du médecin'] };
+      const size = { medecin: 11, infirmier: 10, technicien: 7, '': 13 };
+      for (const role of Object.keys(own)) {
+        const p = await start('EAP_D', { role, opts: { viewport: { width: 375, height: 760 } } });
+        await fab(p).click();
+        await settled(p);
+        await p.getByRole('tab', { name: 'Liens' }).click();
+        await p.locator('details[data-id=essentials] summary').click();
+        const l = await p.locator('.texts a').evaluateAll((x) => x.map((a) => [a.textContent.split(' · ')[0], a.href, a.rel, a.querySelector('[lang=ar][dir=rtl]')?.textContent || '']));
+        eq.equal(l.length, size[role], role);
+        eq.deepEqual(l.map((x) => x[0]).filter((n) => own[''].includes(n)), own[role], role);
+        eq.ok(l.every((x) => /^https:\/\/achma-learning\.github\.io\/msps-data\/documents\/[a-z0-9-]+\/$/.test(x[1]) && x[2].includes('noopener') && /[\u0600-\u06ff]/.test(x[3])));
+        eq.equal((await text(p, 'details[data-id=essentials]')).includes('pas encore prêt'), role === 'technicien', role);
+        eq.ok(await fits(p));
+        if (SHOTS) await p.locator('details[data-id=essentials]').screenshot({ path: `${SHOTS}/ess-${role || 'tout'}.png` });
+        eq.deepEqual(p.errors, []);
+      }
     }),
     t.test('mobile, clair et sombre : rien ne déborde', async () => {
       for (const colorScheme of ['light', 'dark']) {

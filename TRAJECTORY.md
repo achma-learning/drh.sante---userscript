@@ -24,13 +24,15 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 - [ ] **T034** — Follow the move from the DRH site to the regional health groups: find the missing GST websites, add each new group when it starts · `(#5, #7)`
 
 ### Later
+- [ ] **T052** — Essential texts for technicians, and for administrators, engineers and architects: choose them from the wiki, then add them to `ESSENTIALS` and to the wiki's page. Until then these professions see the common texts · `(chat)`
+- [ ] **T053** — The "Guide" tab follows the chosen profession: a doctor's, a nurse's, a technician's, an administrator's · start when: the owner likes the list by profession of v3.13.0 · `(chat)`
 - [ ] **T040** — Past years of mutations and management posts from the snapshot — it counts announcements there, not posts · start when: the archive has the post counts · `(chat)`
 - [ ] **T025** — Read `Concours_Ex_D` instead of 13 pages for the current contests — fewer requests on a fragile server · start when: T001 shows it lists the same contests · `(chat)`
 - [ ] **T035** — Read the GST pages inside the panel, next to the DRH rows — needs a new browser permission and one reader per website · start when: several GST publish mostly on their own site · `(#5)`
 - [ ] **T007** — Add the medical council (`cnom.ma`) to the useful websites — its hosting was suspended on 2026-12-26 · start when: the site works again · `(chat, 4f3ad05)`
 
 ## ✔️ Done (latest 10)
-- [x] **T051** — List of essential texts in the "Liens" tab, simple names in French and Arabic, same as the wiki's page · v3.13.0 `(chat)`
+- [x] **T051** — List of essential texts in the "Liens" tab, by profession, simple names in French and Arabic, same as the wiki's page · v3.13.0 `(chat)`
 - [x] **T050** — Any AI assistant can take over: `AGENTS.md`, and a January reminder that needs no AI · `(chat)`
 - [x] **T047** — v3.12.0 confirmed on the live site: the baseline to come back to when something breaks · `(8951865)` `(chat)`
 - [x] **T002** — Each version gets its tag and its release by itself, since v3.11.0 · `(bd50587)` `(chat)`

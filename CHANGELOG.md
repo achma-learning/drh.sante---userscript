@@ -20,7 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 _Tested on saved pages only; the owner has not confirmed it on the live site yet. Known good: v3.12.0._
 
 ### Added (script)
-- "L'essentiel à connaître", first list of the "Liens" tab and a button under "Accès rapide": 13 basic texts (medicine, surgery, nursing, ethics, rights, on-call, sick leave, transfers…), each with a simple name in French and Arabic. They open in the wiki `msps-data`. Asked by the owner: new recruits had no short list of what to read first. `(T051)`
+- "L'essentiel à connaître", a folded list in the "Liens" tab: the basic texts of the chosen profession, each with a simple name in French and Arabic. 11 for a doctor, 10 for a nurse or health technician; the other professions see the 7 common ones, and "Tout voir" all 13. Nothing else in the panel changes. They open in the wiki `msps-data`. Asked by the owner: new recruits had no short list of what to read first. `(T051)`
 
 _The entries below changed the project's files, not the script._
 
