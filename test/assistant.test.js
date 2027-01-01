@@ -119,7 +119,7 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       await fab(p).click();
       eq.equal(p.seen.length, n, 'lecture gardée : rien n’est relu');
       await p.getByRole('tab', { name: 'Liens' }).click();
-      const out = await p.locator('.links:not(.gsts) a[target=_blank]').evaluateAll((l) => l.map((a) => [a.textContent, a.rel, a.protocol]));
+      const out = await p.locator('.links:not(.gsts):not(.texts) a[target=_blank]').evaluateAll((l) => l.map((a) => [a.textContent, a.rel, a.protocol]));
       const ep = await p.locator('.links a[href*="concours-liste"]').evaluateAll((l) => l.map((a) => decodeURIComponent(a.search)));
       eq.deepEqual(ep.slice(0, 2), ['?stat=service_etat&corps=9911&establishment[]=16&procedure=avis',
         '?stat=etab_publics&establishment[]=593&establishment[]=63&establishment[]=61&establishment[]=53&establishment[]=68&establishment[]=246&establishment[]=616&establishment[]=759&establishment[]=763&procedure=avis']);
@@ -560,6 +560,21 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
       eq.deepEqual(await tiles(p), ['8', '0', '—'], 'deux lignes par type : une année vide ne prouve rien');
       eq.ok((await text(p, '.warn')).includes('MA_D_Paramedical (HTTP 404)'));
       await long(p, 'ma-infirmier');
+      eq.deepEqual(p.errors, []);
+    }),
+    t.test('l’essentiel : noms en français et en arabe, liens vers le wiki, bouton dès le premier onglet', async () => {
+      const p = await start('EAP_D', { role: 'infirmier', opts: { viewport: { width: 375, height: 760 } } });
+      await fab(p).click();
+      await settled(p);
+      eq.equal(await p.locator('a.btn[data-id=essentials]').getAttribute('href'), 'https://achma-learning.github.io/msps-data/essentiel/');
+      await p.getByRole('tab', { name: 'Liens' }).click();
+      await p.locator('details[data-id=essentials] summary').click();
+      const l = await p.locator('.texts a').evaluateAll((x) => x.map((a) => [a.textContent, a.href, a.rel, a.querySelector('[lang=ar][dir=rtl]')?.textContent || '']));
+      eq.equal(l.length, 13);
+      eq.ok(l.every((x) => /^https:\/\/achma-learning\.github\.io\/msps-data\/documents\/[a-z0-9-]+\/$/.test(x[1]) && x[2].includes('noopener') && /[\u0600-\u06ff]/.test(x[3])));
+      eq.ok(['Médecine', 'Chirurgie', 'Soins infirmiers'].every((n, i) => l[i][0].startsWith(n)));
+      eq.ok(await fits(p));
+      await long(p, 'essentiel');
       eq.deepEqual(p.errors, []);
     }),
     t.test('mobile, clair et sombre : rien ne déborde', async () => {

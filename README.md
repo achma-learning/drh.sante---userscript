@@ -74,6 +74,8 @@ The regional health groups (GST) and university hospitals run contests that are 
 
 ## What's new
 
+**v3.13.0** — "L'essentiel à connaître": 13 basic texts for new recruits and current staff, with simple names in French and Arabic, in the "Liens" tab. They open in the [wiki](https://achma-learning.github.io/msps-data/essentiel/).
+
 **v3.12.0** — the totals of 2022 to 2024 are complete: 98 older contests (1,467 posts) that the site hides behind its "next" screens are in the script, each read in its official notice. Doctors, pharmacists and dentists: 1,250 posts in 2023 instead of 935, and 791 in 2024 instead of 682.
 
 **v3.11.0** — administrative and technical contests are checked too (259 contests), "Statistiques" shows the promotions by selection per year, and the total of a finished year can no longer go down, even when the site removes its old rows.

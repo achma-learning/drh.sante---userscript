@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DRH Santé – Assistant et statistiques
 // @namespace    drh-concours-stats
-// @version      3.12.0
+// @version      3.13.0
 // @description  Assistant pour les professionnels de santé sur le site de la DRH : ce qui est ouvert en ce moment pour votre métier, statistiques par rubrique, accès rapides et guide.
 // @homepageURL  https://github.com/achma-learning/drh.sante---userscript
 // @updateURL    https://raw.githubusercontent.com/achma-learning/drh.sante---userscript/main/drh-concours-stats.user.js
@@ -1300,6 +1300,26 @@ const DRH_LINKS = [
   ['Plan du site', 'plan_site', 'Toutes les pages du site'],
 ];
 /**
+ * Les textes à connaître, avec un nom simple en français et en arabe : même liste et mêmes noms que la page « L'essentiel »
+ * du wiki msps-data. Quand l'une change, changer l'autre. [français, arabe, à retenir, page du wiki]
+ */
+const WIKI = 'https://achma-learning.github.io/msps-data/';
+const ESSENTIALS = [
+  ['Médecine', 'مزاولة مهنة الطب', "Loi 131-13 : aucun acte médical sans inscription à l'Ordre (article 4)", 'loi-n-131-13-relative-a-l-exercice-de-la-medecine-bo-n-6344'],
+  ['Chirurgie', 'الجراحة', 'La même loi : le spécialiste exerce la spécialité pour laquelle il est inscrit (article 26)', 'loi-n-131-13-relative-a-l-exercice-de-la-medecine-bo-n-6344'],
+  ['Soins infirmiers', 'مزاولة مهن التمريض', "Loi 43-13 : sur prescription, sous l'encadrement d'un médecin, ou seul pour ses actes propres (article 3)", 'dahir-1-16-82-du-22-juin-2016-portant-promulgation-de-la-loi'],
+  ['Sage-femme', 'مزاولة مهنة القبالة', "Loi 44-13 : suivi de la grossesse et accouchement eutocique (article 1)", 'dahir-n-1-16-83-du-22-juin-2016-portant-promulgation-de-la-l'],
+  ['Déontologie du médecin', 'مدونة أخلاقيات مهنة الطب', 'Décret 2-21-225, en arabe', 'decret-n-2-21-225-relatif-au-code-de-deontologie-medicale'],
+  ['Secret professionnel', 'السر المهني', 'Article 446 du Code pénal', 'dahir-n-1-99-18-du-5-fevrier-1999-portant-promulgation-de-la'],
+  ['Prise de service', 'بدء العمل بعد التوظيف', 'Circulaire 49 de 2015, en arabe : 15 jours pour rejoindre son poste', 'drh-circulaire-49-2015-prise-de-service'],
+  ['Mes droits et ma protection', 'الوظيفة الصحية', 'Loi 09-22, en arabe : agressions, faute de service, dans un GST (article 6)', '09-22-loi-n-09-22-fonction-sanitaire'],
+  ['Statut du fonctionnaire', 'النظام الأساسي العام للوظيفة العمومية', "Dahir 1-58-008 : texte d'origine de 1958, modifié depuis", 'dahir-n-1-58-008-du-24-fevrier-1966-portant-statut-general-d'],
+  ['Garde et astreinte', 'الحراسة والخدمة الإلزامية', 'Décret 2-06-623, en arabe', 'decret-n-2-06-623-du-13-avril-2007-relatif-aux-indemnites-de'],
+  ['Congé de maladie', 'رخص المرض', 'Circulaire 16 de 2020, en arabe : types de congé et contrôle médical', 'drh-circulaire-16-2020-controle-medical-conges-maladie'],
+  ['Accident de service', 'حوادث المصلحة', 'Circulaire 14 de 2019, en arabe : les pièces du dossier', 'drh-circulaire-14-2019-accidents-de-service'],
+  ['Mutation', 'الحركة الانتقالية', 'Décret 2-26-340, en arabe : une fois par an, après 12 mois dans son poste', 'decret-2-26-340-mutations-professionnels-sante-gst-ar'],
+];
+/**
  * Sites officiels hors de la DRH, adresses contrôlées en décembre 2026. Quatrième valeur : métiers pour lesquels le lien passe en tête.
  * Absent volontairement : l'Ordre des médecins (cnom.ma), hébergement suspendu et certificat expiré lors du contrôle.
  */
@@ -1375,7 +1395,7 @@ function startApp() {
   if (document.getElementById('drh-stats-host') || !document.body || document.contentType !== 'text/html') return;
 
   const HERE = location.href.split(/[?#]/)[0];
-  const VERSION = '3.12.0';
+  const VERSION = '3.13.0';
   const UPDATE = 'https://raw.githubusercontent.com/achma-learning/drh.sante---userscript/main/drh-concours-stats.user.js'; // comme @downloadURL
   const P = Core.profileOf(HERE); // null hors des rubriques : l'assistant fonctionne quand même, sans rapport
   const T = P && TEXTS[P.id];
@@ -2212,6 +2232,7 @@ function startApp() {
       h('h3', null, 'Accès rapide'),
       h('div', { class: 'quick' }, [DRH_LINKS[0], DRH_LINKS[1]].map(([n, x]) => h('a', { class: 'btn', href: pageUrl(x) }, n)),
         [epLinks(state.role, state.regions)[0], ...sites().filter((x) => x[0] !== 'Emploi public').slice(0, 2)].map(([n, u], i) => h('a', { class: 'btn', href: u, target: '_blank', rel: 'noopener noreferrer' }, i ? n : 'Emploi public, votre métier')),
+        h('a', { class: 'btn', 'data-id': 'essentials', href: `${WIKI}essentiel/`, target: '_blank', rel: 'noopener noreferrer' }, "L'essentiel à connaître"),
         h('button', { onclick: () => goTab('links') }, 'Tous les liens')),
       h('h3', null, 'Les cinq rubriques'),
       h('div', { class: 'cards' }, Core.PROFILES.map((p) => {
@@ -2325,6 +2346,11 @@ function startApp() {
       near.length > 0 && [h('h3', null, 'À partir de cette page'),
         h('div', { class: 'quick' }, near.map((x) => (x.here ? h('span', { class: 'btn on', 'aria-current': 'page' }, x.label) : h('a', { class: `btn${x.corps && x.corps === own ? ' mine' : ''}`, href: x.url }, x.label)))),
         h('p', { class: 'hint' }, 'Boutons repérés sur la page affichée. Le rapport les suit aussi pour compléter ses chiffres.')],
+      h('details', { 'data-id': 'essentials' }, h('summary', null, "L'essentiel à connaître · ", h('span', { lang: 'ar', dir: 'rtl' }, 'الأساسي')),
+        h('ul', { class: 'links texts' }, ESSENTIALS.map(([fr, ar, note, id]) => h('li', null,
+          h('a', { href: `${WIKI}documents/${id}/`, target: '_blank', rel: 'noopener noreferrer' }, fr, ' · ', h('span', { lang: 'ar', dir: 'rtl' }, ar)), h('br'), h('span', { class: 'hint' }, note)))),
+        h('p', { class: 'hint' }, 'Un résumé, pas un avis juridique : le texte fait foi. ',
+          h('a', { href: `${WIKI}essentiel/`, target: '_blank', rel: 'noopener noreferrer' }, 'La page complète, sur le wiki non officiel'), '.')),
       h('h3', null, 'Toutes les rubriques, corps par corps'),
       Core.PROFILES.map((p) => h('details', { open: p === P }, h('summary', null, TEXTS[p.id].heading),
         h('ul', { class: 'links' }, SITE_MAP[p.id].map(([name, x]) => row(pageUrl(x), name, name === own ? '(votre corps)' : ''))),
