@@ -111,3 +111,4 @@ _No license chosen yet._
 - [`CONTEXT.md`](./CONTEXT.md) — for AI assistants joining the project
 - [`CHANGELOG.md`](./CHANGELOG.md) — what shipped when
 - [`TRAJECTORY.md`](./TRAJECTORY.md) — the final goal and the to-do list
+- [`RESCUE.md`](./RESCUE.md) — it worked before, now it doesn't

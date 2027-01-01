@@ -1,5 +1,5 @@
 # DRH Santé Assistant — AI Context File
-_Last synced: 2026-12-30 @ 9750e0f (script unchanged since v3.12.0, the baseline: see §7)_
+_Last synced: 2027-01-01 @ 71ccafb (script unchanged since v3.12.0, the baseline: see §7)_
 
 ## 1. What This Is (Plain English)
 - **In one sentence:** a button added to the HR website of Morocco's Ministry of Health that tells a doctor, pharmacist, nurse or technician which contests and exams are still open for them, and how many posts usually come up each year.
@@ -61,6 +61,7 @@ Open `drh-concours-stats.user.js` first. It has two halves:
 - `snapshot/embed.js`: writes the CSV files into the script. `WHOLE` there names the complete histories and their first complete year. To add new data: run the export in the private repo, then `node snapshot/embed.js`, bump the version, run the tests. It writes nothing if a finished year would lose posts; `--baisse-verifiee` is only for an error proven by a notice.
 - `snapshot/avancements.csv`: 120 rows, promotions by selection, 2017 to 2025. Empty = not published. Also generated.
 - `test/bare.js`: the script with an empty snapshot, for the tests on invented pages.
+- `RESCUE.md`: what to do when it worked before. `CLAUDE.md`: loaded by Claude Code, points here.
 - `demo/template.html`, `demo/extract.js`, `demo/build.sh`: offline demo around the unmodified script. `demo/dist/` is generated and not committed.
 
 ## 5. Rules For Editing This Code
@@ -143,7 +144,7 @@ Documented as it is on 2026-12-30. Nothing below is a to-do: change it only when
 - **Region pages:** all 12 are read live; only Dakhla has a fixture. The other pages were read correctly from the real copies kept in the private archive.
 
 ## 7. Current State
-- **Baseline:** v3.12.0, commit `8951865`. ✅ Known good: confirmed on the live site by the owner on 2026-12-30, and 97 of 97 tests pass on saved pages. If something breaks later, compare with this commit first.
+- **Baseline:** v3.12.0, commit `8951865`. ✅ Known good: confirmed on the live site by the owner on 2026-12-30, and 97 of 97 tests pass on saved pages. If something breaks later, compare with this commit first. Steps: [`RESCUE.md`](./RESCUE.md).
 - **Last shipped:** v3.12.0: the 98 older contests of 2022 to 2024 that the site cuts off, all read in their notice; contests count as complete from 2023 (`WHOLE` in `snapshot/embed.js`), 2022 stays out of the averages because it starts in the year. v3.11.0: administrative facts, promotions per year, finished years that never drop, browser memory of finished contests. v3.10.0: "Mettre à jour" button (`UPDATE`, a plain link to `@downloadURL`). v3.9.0: "Statistiques" tab on every page, version next to the name. v3.8.1: the national list no longer takes the region of a page that links to it. v3.8.0 (203 checked medical contests, October 2022 settled) was read on the live site by the owner on 2026-12-30.
 - **Known limits:** people invited and admitted are unknown for those 98 contests. L'Oriental, 2 October and 25 December 2022 (25 doctors, 3 pharmacists each), may be one contest counted twice: no notice proves it, so both are kept.
 - **Archive:** in `drh-sante-docs`, with 4,078 listed documents copied. Every one is read. Medical, paramedical and administrative contest facts and promotions are exported; transfers and management posts are not (T040).
