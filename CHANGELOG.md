@@ -18,6 +18,7 @@ _Changes since the last version. The script itself has not changed._
 ### Added
 - `RESCUE.md`: how to get back to the known-good version, tell a fault of the script from a change of the site, and find the commit that broke it.
 - `CLAUDE.md`: sends every new Claude Code session to `CONTEXT.md` first. Nothing did before.
+- `AGENTS.md`: the rules for any AI assistant, and how to go on when the owner is away. They were in `CLAUDE.md`, which Antigravity ignores; that file now only points there. The January refresh has a reminder that opens by itself, in `msps-data`.
 
 ### Changed
 - `CONTEXT.md` describes the script as it is at the baseline (v3.12.0, `8951865`): every weak point is in section 6, and outdated lines are corrected. `CHANGELOG.md` cites the commit of every version, and `TRAJECTORY.md` is up to date.

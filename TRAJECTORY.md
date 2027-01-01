@@ -1,5 +1,5 @@
 # TRAJECTORY
-_Last synced: 2026-12-30 @ 9750e0f · built from: my requests (chat) + GitHub issues #3, #5 and #7_
+_Last synced: 2027-01-01 @ e2a76f9 · built from: my requests (chat) + GitHub issues #3, #5 and #7_
 
 ## 🎯 Final Goal
 An "intelligence button for health professionals" on the Ministry of Health's HR site: a guide buddy that knows the current open contests for my profession, gives quick access to the relevant websites, and shows statistics like a statistics professor would, but easy to read. It covers contests, exams, mutations, promotions and management posts, for the central administration and the 12 regions. It shows current and past years, fed by a snapshot without names that comes from the private archive (`drh-sante-docs`).
@@ -14,7 +14,7 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 ## ✅ To Do
 
 ### Now
-- [ ] **T048** — January refresh of the built-in data: export the contests from the browser, add the new ones to the archive, read their notices and results, then `node snapshot/embed.js` and a new version — on 1 January 2026 counts as complete even if its last contests are missing · `(chat, CONTEXT §6, §7)`
+- [ ] **T048** — January refresh of the built-in data: export the contests from the browser, add the new ones to the archive, read their notices and results, then `node snapshot/embed.js` and a new version; the first step needs the owner's browser, and a reminder with the steps opens in `msps-data` in January — on 1 January 2026 counts as complete even if its last contests are missing · `(chat, CONTEXT §6, §7)`
 - [ ] **T036** — Refresh the exam dates in `EAP_NOTICES` when a new promotion exam appears — read by eye in the notice · `(chat)`
 
 ### Next
@@ -30,6 +30,7 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 - [ ] **T007** — Add the medical council (`cnom.ma`) to the useful websites — its hosting was suspended on 2026-12-26 · start when: the site works again · `(chat, 4f3ad05)`
 
 ## ✔️ Done (latest 10)
+- [x] **T050** — Any AI assistant can take over: `AGENTS.md`, and a January reminder that needs no AI · `(chat)`
 - [x] **T047** — v3.12.0 confirmed on the live site: the baseline to come back to when something breaks · `(8951865)` `(chat)`
 - [x] **T002** — Each version gets its tag and its release by itself, since v3.11.0 · `(bd50587)` `(chat)`
 - [x] **T046** — The 98 older contests of 2022 to 2024 checked in their notices, complete years from 2023 · v3.12.0 `(chat)`
@@ -39,7 +40,6 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 - [x] **T043** — Posts per year on every page of the site, and the version next to the name · v3.9.0 `(chat)`
 - [x] **T042** — The four medical contests of October 2022 were postponed to early 2023, counted once; 95 older medical contests checked · v3.8.0
 - [x] **T041** — Nurses and technicians: checked posts, invited, admitted and closing dates, by year, grade and region · v3.7.0
-- [x] **T039** — "Postes par an" and every statistic use the checked notices first, and say where the numbers come from · v3.6.0
 
 ## ❌ Won't Do
 - **T018, T019, T022, T023** — Copying documents, saving missing pages, OCR and its database: moved to the private repo `drh-sante-docs`, as D001 to D008.
