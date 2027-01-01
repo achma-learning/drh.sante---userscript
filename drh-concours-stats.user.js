@@ -2679,7 +2679,7 @@ svg text{font:12px system-ui,sans-serif;fill:var(--ink2);text-anchor:middle} svg
 .steps li{margin:0 0 10px} dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 14px;margin:0;font-size:14px} dd{margin:0}
 details{border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin-top:8px} summary{cursor:pointer} details p{margin:8px 0 0}
 .tip{position:fixed;z-index:2147483002;background:var(--ink);color:var(--bg);font-size:13px;padding:5px 9px;border-radius:6px;pointer-events:none;max-width:280px}
-@media (max-width:480px){.ico[data-id=reload]{height:40px;min-height:0;font-size:24px}header{padding:12px 12px 0}main{padding:14px 12px 40px}h2{font-size:16px}[role=tab]{padding:7px 6px;font-size:14px}.tiles{gap:6px}.tile{padding:9px}.val{font-size:21px}.hb{grid-template-columns:120px 1fr}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}
+@media (max-width:480px){.ico[data-id=reload]{height:40px;min-height:0;aspect-ratio:2;font-size:24px}header{padding:12px 12px 0}main{padding:14px 12px 40px}h2{font-size:16px}[role=tab]{padding:7px 6px;font-size:14px}.tiles{gap:6px}.tile{padding:9px}.val{font-size:21px}.hb{grid-template-columns:120px 1fr}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}
 @media print{:host{display:none}}`;
 
   const host = h('div', { id: 'drh-stats-host' });

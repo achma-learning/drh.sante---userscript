@@ -32,7 +32,7 @@ An "intelligence button for health professionals" on the Ministry of Health's HR
 - [ ] **T007** — Add the medical council (`cnom.ma`) to the useful websites — its hosting was suspended on 2026-12-26 · start when: the site works again · `(chat, 4f3ad05)`
 
 ## ✔️ Done (latest 10)
-- [x] **T055** — 🔄 three times as wide as high and framed in blue on the title line · v3.15.0 `(chat)`
+- [x] **T055** — 🔄 wider (3:1, 2:1 on a phone) and framed in blue on the title line · v3.15.0 `(chat)`
 - [x] **T054** — 🔄 "Actualiser les annonces", 🔼 "Mettre à jour le script" and ✕ "Fermer" on the title line of every tab, name on hover · v3.14.0 `(chat)`
 - [x] **T051** — List of essential texts in the "Liens" tab, by profession, simple names in French and Arabic, same as the wiki's page · v3.13.0 `(chat)`
 - [x] **T050** — Any AI assistant can take over: `AGENTS.md`, and a January reminder that needs no AI · `(chat)`

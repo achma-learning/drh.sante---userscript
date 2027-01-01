@@ -20,7 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 _Tested on saved pages only; the owner has not confirmed it on the live site yet. Known good: v3.12.0._
 
 ### Changed
-- 🔄 "Actualiser les annonces", on the title line, is larger than 🔼 and ✕, three times as wide as it is high (48 pixels high, 40 on a phone), and has a blue frame: it is the button used most, and the owner asked for it to stand out. `(T055)`
+- 🔄 "Actualiser les annonces", on the title line, is larger than 🔼 and ✕, three times as wide as it is high on a computer and twice on a phone (480 pixels wide or less), and has a blue frame: it is the button used most, and the owner asked for it to stand out. `(T055)`
 
 ### Fixed
 - On a phone, 🔄 and ✕ were drawn smaller than 🔼. Cause: a size rule for narrow screens, written for the old text buttons, still applied to them.
