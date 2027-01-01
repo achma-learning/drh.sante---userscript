@@ -74,7 +74,7 @@ The regional health groups (GST) and university hospitals run contests that are 
 
 ## What's new
 
-**v3.14.0** — two buttons at the top, on every tab, each named after what it does: "Actualiser les annonces" reads the DRH site again, "Mettre à jour le script" installs the latest version of this tool.
+**v3.14.0** — small buttons at the top, on every tab, named when you point at them: 🔄 "Actualiser les annonces" reads the DRH site again, 🔼 "Mettre à jour le script" installs the latest version of this tool, ✕ closes.
 
 **v3.13.0** — "L'essentiel à connaître": the basic texts of your profession, with simple names in French and Arabic, in the "Liens" tab. A doctor sees the doctor's texts, a nurse the nurse's. They open in the [wiki](https://achma-learning.github.io/msps-data/essentiel/).
 

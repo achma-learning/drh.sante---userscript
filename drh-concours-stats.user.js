@@ -2165,11 +2165,17 @@ function startApp() {
       try { localStorage.setItem(NOW_KEY, JSON.stringify({ at: now.at, rows: now.rows, past: now.past, failed, seen: now.seen, log: now.log })); } catch (_) { /* quota */ }
     }
     badge();
-    if (onNow()) render(); else head.querySelector('[data-id=reload]')?.replaceWith(reload('reload'));
+    if (onNow()) render(); else head.querySelector('[data-id=reload]')?.replaceWith(reload(true));
   }
-  /** Relit les annonces (pas le script). Depuis un onglet que cette lecture ne nourrit pas, montre « En ce moment ». */
-  const reload = (key) => h('button', { 'data-id': key, disabled: now.busy || state.role === null || !!state.asking, title: 'Relit le site de la DRH pour trouver les nouvelles annonces.',
-    onclick: () => { if (!onNow()) { state.tab = 'now'; body.scrollTop = 0; } scan(true); } }, now.busy ? 'Lecture en cours…' : 'Actualiser les annonces');
+  /**
+   * Deux actions à ne pas confondre : relire les annonces, mettre à jour le script. `small` : icône de la première ligne, sinon bouton avec le nom entier.
+   * Depuis un onglet que la lecture ne nourrit pas, « Actualiser » montre « En ce moment ».
+   */
+  const face = (small, name) => (small ? { class: 'ico', 'aria-label': name, 'data-tip': name } : { class: 'btn' });
+  const reload = (small) => h('button', { ...face(small, now.busy ? 'Lecture en cours…' : 'Actualiser les annonces'), 'data-id': small ? 'reload' : 'refresh', disabled: now.busy || state.role === null || !!state.asking,
+    onclick: () => { if (!onNow()) { state.tab = 'now'; body.scrollTop = 0; } scan(true); } }, small ? '🔄' : now.busy ? 'Lecture en cours…' : '🔄 Actualiser les annonces');
+  // Un simple lien : l'extension reconnaît un fichier .user.js et ouvre sa propre page de mise à jour. Le script ne se connecte à rien.
+  const update = (small) => h('a', { ...face(small, 'Mettre à jour le script'), 'data-id': small ? 'update' : 'update-long', href: UPDATE, target: '_blank', rel: 'noopener noreferrer' }, small ? '🔼' : '🔼 Mettre à jour le script');
   const clock = (t) => { const d = new Date(t); return `${d.toDateString() === new Date().toDateString() ? "aujourd'hui" : `le ${d.toLocaleDateString('fr-FR')}`} à ${d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`; };
   const nowLine = () => (now.busy ? `Lecture du site : ${now.done} / ${now.total} pages…` : now.at ? `Site lu ${clock(now.at)}` : 'Le site n\'a pas encore été lu');
   /** Nombre d'annonces à vérifier, tiré de la dernière lecture si elle a moins d'un jour. */
@@ -2226,7 +2232,7 @@ function startApp() {
           h('button', { class: 'link', 'data-id': 'anygrade', onclick: () => { saveGrade(null); settle(); } }, 'Voir tous les grades')),
         away > 0 && h('p', { class: 'hint' }, `Hors de votre choix de régions : ${plural(away, 'autre annonce', 'autres annonces')} à vérifier. `,
           h('button', { class: 'link', 'data-id': 'everywhere', onclick: () => { setRegions([], true); settle(); } }, 'Tout afficher')),
-        h('div', { class: 'row' }, reload('refresh'))),
+        h('div', { class: 'row' }, reload(), update())),
       failed.length > 0 && !now.busy && h('details', { class: 'miss' }, h('summary', null, `${plural(failed.length, 'page')} non ${failed.length > 1 ? 'lues' : 'lue'} : des annonces peuvent manquer`),
         h('p', { class: 'hint' }, `${failed.map((f) => `${fileOf(f.url)} (${f.why})`).join(', ')}. Ce qui s'affiche pour ces pages vient de la lecture précédente, s'il y en a eu une.`)),
       live.length > 0 && [h('h3', null, 'À vérifier maintenant'),
@@ -2506,9 +2512,9 @@ function startApp() {
         ['Vos régions', 'Le bouton « Régions » en haut limite les annonces, le rapport et les données aux régions cochées.'],
         ['Statistiques', 'Le nombre de postes par an, pour votre métier et vos régions. Cet onglet est sur toutes les pages du site.'],
         ["Ouvrez l'avis", "Conditions, pièces et date limite n'y sont écrites que là."],
-        ['Actualiser les annonces', 'Le bouton en haut relit le site pour trouver les nouvelles annonces. Il ne change pas le script.'],
-        ['Mettre à jour le script', "L'autre bouton en haut ouvre la dernière version du script dans votre extension (Tampermonkey ou Violentmonkey). Confirmez, puis rechargez la page du site."],
-        ['Revenez voir', `Le bouton affiche le nombre d'annonces à vérifier. La lecture est gardée ${CACHE_MS / 3600000} heures dans votre navigateur ; « Actualiser les annonces » la refait.`],
+        ['🔄 Actualiser les annonces', 'Relit le site pour trouver les nouvelles annonces. Il ne change pas le script.'],
+        ['🔼 Mettre à jour le script', "Ouvre la dernière version du script dans votre extension (Tampermonkey ou Violentmonkey). Confirmez, puis rechargez la page du site."],
+        ['Revenez voir', `Le bouton affiche le nombre d'annonces à vérifier. La lecture est gardée ${CACHE_MS / 3600000} heures dans votre navigateur ; 🔄 la refait.`],
       ].map(([a, b]) => h('li', null, h('strong', null, a), h('br'), b))),
       P && [h('h3', null, `${T.heading} : que faire, dans l’ordre`),
         h('ol', { class: 'steps' }, T.steps.map(([a, b]) => h('li', null, h('strong', null, a), h('br'), b)))],
@@ -2626,7 +2632,7 @@ button:hover:not(:disabled){background:var(--soft)} button:disabled{opacity:.6;c
 .panel{position:fixed;inset:0 0 0 auto;z-index:2147483001;width:min(600px,100vw);background:var(--bg);border-left:1px solid var(--line);box-shadow:-6px 0 24px #0003;display:flex;flex-direction:column}
 [hidden]{display:none!important}
 header{padding:14px 18px 0;border-bottom:1px solid var(--line)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px} .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px} .tools:last-child{padding-bottom:14px} .tools>*{min-height:34px;padding:4px 11px;font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px} .solo{padding-bottom:14px} .tools{display:flex;gap:8px;flex:none} .ico{display:grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:18px;line-height:1;text-decoration:none} .ico:hover:not(:disabled){background:var(--soft)}
 h2{font-size:18px;margin:0} .ver{white-space:nowrap;color:var(--ink2);font-size:14px;font-weight:400} h3{font-size:15px;margin:26px 0 8px} p{margin:0 0 8px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .row select{flex:1 1 190px;min-width:0}
@@ -2705,6 +2711,7 @@ details{border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin-
   const ask = (what) => { state.asking = what; render(); body.scrollTop = 0; body.focus(); };
   function render() {
     if (!state.open) return;
+    tip.hidden = true;
     const keepFocus = shadow.activeElement?.dataset?.id;
     const section = onSection();
     const title = section ? T.heading : 'Assistant DRH';
@@ -2717,17 +2724,15 @@ details{border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin-
     const all = state.scope === 'all';
 
     const asking = state.role === null || state.asking;
-    const close = h('button', { 'data-id': 'close', onclick: () => toggle(false) }, 'Fermer');
-    // Un simple lien : l'extension reconnaît un fichier .user.js et ouvre sa propre page de mise à jour. Le script ne se connecte à rien.
-    const tools = h('div', { class: 'tools' }, reload('reload'), h('a', { class: 'btn', 'data-id': 'update', href: UPDATE, target: '_blank', rel: 'noopener noreferrer', title: `Version installée : ${VERSION}. Ouvre la dernière version dans votre extension.` }, 'Mettre à jour le script'));
+    const close = h('button', { class: 'ico', 'data-id': 'close', 'aria-label': 'Fermer', 'data-tip': 'Fermer', onclick: () => toggle(false) }, '✕');
+    const tools = h('div', { class: 'tools' }, reload(true), update(true), close);
     if (asking) {
-      head.replaceChildren(h('div', { class: 'top' }, h('h2', null, title), close), tools);
+      head.replaceChildren(h('div', { class: 'top solo' }, h('h2', null, title), tools));
       body.replaceChildren(...(state.role === null || state.asking === 'role' ? roleChooser() : state.asking === 'grade' ? gradeChooser() : regionChooser()).filter(Boolean));
       return;
     }
     head.replaceChildren(
-      h('div', { class: 'top' }, h('h2', null, title, !section && h('span', { class: 'ver' }, ` - ver : ${VERSION.replace(/\.0$/, '')}`)), close),
-      tools,
+      h('div', { class: 'top' }, h('h2', null, title, !section && h('span', { class: 'ver' }, ` - ver : ${VERSION.replace(/\.0$/, '')}`)), tools),
       h('div', { class: 'acts' },
         h('button', { 'data-id': 'role', title: 'Changer de métier', onclick: () => ask('role') }, `Métier : ${shortRole()}`),
         state.role && h('button', { 'data-id': 'mygrade', title: 'Choisir votre grade actuel', onclick: () => ask('grade') }, `Grade : ${shortGrade()}`),
@@ -2760,12 +2765,15 @@ details{border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin-
     tip.hidden = false;
     const w = tip.offsetWidth;
     tip.style.left = `${Math.max(6, Math.min(innerWidth - w - 6, b.left + b.width / 2 - w / 2))}px`;
-    tip.style.top = `${Math.max(6, b.top - tip.offsetHeight - 4)}px`;
+    const up = b.top - tip.offsetHeight - 4;
+    tip.style.top = `${up < 6 ? b.bottom + 4 : up}px`; // pas de place au-dessus des icônes de la première ligne
   }
-  body.addEventListener('pointerover', showTip);
-  body.addEventListener('focusin', showTip);
+  for (const x of [head, body]) {
+    x.addEventListener('pointerover', showTip);
+    x.addEventListener('focusin', showTip);
+    x.addEventListener('pointerleave', () => { tip.hidden = true; });
+  }
   body.addEventListener('scroll', () => { tip.hidden = true; });
-  body.addEventListener('pointerleave', () => { tip.hidden = true; });
   root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.open) toggle(false); });
 
   recall();

@@ -416,7 +416,7 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
         const p = await start(file, { role: 'medecin', site });
         await fab(p).click();
         eq.equal(await text(p, 'h2'), `Assistant DRH - ver : ${version}`);
-        const up = p.getByRole('link', { name: 'Mettre à jour le script' });
+        const up = p.locator('[data-id=update]');
         eq.equal(await up.getAttribute('href'), fs.readFileSync(SRC, 'utf8').match(/@downloadURL\s+(\S+)/)[1], 'le bouton suit @downloadURL');
         eq.equal(await up.getAttribute('target'), '_blank');
         await p.getByRole('tab', { name: 'Statistiques' }).click();
@@ -431,11 +431,16 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
         await p.context().close();
       }
     }),
-    t.test('actualiser et mettre à jour : deux boutons en haut, sur chaque onglet et au choix du métier', async () => {
+    t.test('actualiser et mettre à jour : icônes en haut, nom au survol, sur chaque onglet et au choix du métier', async () => {
       for (const width of [1280, 360]) {
         const p = await start('EAP_D', { role: null, opts: { viewport: { width, height: 800 } } });
         const again = p.locator('[data-id=reload]');
-        const both = async () => { eq.ok(await p.getByRole('link', { name: 'Mettre à jour le script' }).isVisible()); eq.ok(await again.isVisible()); eq.ok(await fits(p)); };
+        const both = async () => { 
+          const tops = await p.locator('h2, .tools > *').evaluateAll((l) => l.map((x) => { const b = x.getBoundingClientRect(); return b.top + b.height / 2; }));
+          eq.equal(tops.length, 4);
+          eq.ok(Math.max(...tops) - Math.min(...tops) < 3, 'icônes sur la ligne du titre');
+          eq.ok(await fits(p));
+        };
         await fab(p).click();
         await both();
         eq.ok(await again.isDisabled(), 'rien à relire avant le choix du métier');
@@ -445,12 +450,19 @@ test('assistant et pages réelles', { concurrency: true }, async (t) => {
         for (const name of ['Statistiques', 'Rapport', 'Données', 'Liens', 'Guide']) {
           await p.getByRole('tab', { name }).click();
           await both();
-          eq.equal(await again.textContent(), 'Actualiser les annonces', name);
+          eq.ok(await again.isEnabled(), name);
+        }
+        for (const [k, name] of [['reload', 'Actualiser les annonces'], ['update', 'Mettre à jour le script'], ['close', 'Fermer']]) {
+          await p.locator(`[data-id=${k}]`).hover();
+          eq.equal(await text(p, '.tip'), name);
+          const [icon, tip] = [await p.locator(`[data-id=${k}]`).boundingBox(), await p.locator('.tip').boundingBox()];
+          eq.ok(tip.y >= icon.y + icon.height && tip.x + tip.width <= width, 'le nom ne cache pas l’icône');
         }
         const n = p.seen.length;
         await again.click(); // depuis « Guide » : la lecture se voit dans « En ce moment »
         eq.equal(await p.getByRole('tab', { name: 'En ce moment' }).getAttribute('aria-selected'), 'true');
         eq.ok(await again.isDisabled());
+        eq.equal(await p.locator('.brief [data-id=update-long]').textContent(), '🔼 Mettre à jour le script');
         await p.getByRole('tab', { name: 'Liens' }).click();
         await again.and(p.locator(':enabled')).waitFor({ timeout: 40000 }); // la fin de lecture rend le bouton, même sur un autre onglet
         eq.ok(p.seen.length > n, 'le site est relu');
